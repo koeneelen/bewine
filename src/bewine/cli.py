@@ -26,7 +26,9 @@ from bewine.delta import (
 )
 from bewine.export_wine import build_wine_site
 from bewine.ratings import vivino
+from bewine.schema import normalize_listing, validate_listing
 from bewine.stores import collect_store, stores_for_drink
+from bewine.stores.registry import STORES
 
 
 def _drinks_from_arg(drink: str) -> list[str]:
@@ -140,14 +142,17 @@ def cmd_collect(args: argparse.Namespace) -> int:
             status_lines.append({"store": store, "drink": drink, "error": msg})
             continue
 
-        # Group by actual record store (e.g. AH wine produces both `ah` and `gall_ah`).
-        by_store: dict[str, list[dict[str, Any]]] = {}
+        by_store: dict[str, list[dict[str, Any]]] = {store: []}  # an all-invalid scrape still meets the guard
         for r in rows:
-            by_store.setdefault(str(r["store"]), []).append(r)
+            problems = validate_listing(r)
+            if problems:
+                print(f"[collect] SKIP {store}/{r.get('sku')}: {'; '.join(problems)}", file=sys.stderr)
+                continue
+            by_store.setdefault(str(r["store"]), []).append(normalize_listing(r))
 
         for actual_store, srows in sorted(by_store.items()):
             prev_cnt = prev_counts.get((actual_store, drink), 0)
-            min_ok = 10
+            min_ok = STORES[actual_store].min_ok if actual_store in STORES else 10
             ok, reason = check_shrink_guard(prev_cnt, len(srows), min_ok=min_ok)
             if not ok and not args.no_shrink_guard:
                 failures += 1
@@ -407,6 +412,7 @@ def build_parser() -> argparse.ArgumentParser:
     c = sub.add_parser("collect", help="Scrape store catalogues and append daily listing deltas")
     c.add_argument("--drink", choices=["wine"], default="wine")
     c.add_argument("--store", action="append", dest="stores", default=None, help="Limit to specific store(s)")
+    c.add_argument("--mode", choices=["auto"], default="auto", help="Which stores to run: auto = all built-in collectors")
     c.add_argument("--date", default=None, help="Override YYYY-MM-DD delta date")
     c.add_argument("--workers", type=int, default=24, help="Concurrent store collectors (default: 24)")
     c.add_argument("--no-cache", action="store_true", help="Disable static metadata reuse from delta history")

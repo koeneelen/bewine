@@ -78,12 +78,12 @@ def test_cmd_collect_runs_stores_in_parallel_and_passes_cached_records(monkeypat
         "2026-12-01",
         {
             ("ah", "wine", "1"): {"store": "ah", "drink": "wine", "sku": "1", "title": "A", "price_eur": 7.0},
-            ("dirk", "wine", "2"): {"store": "dirk", "drink": "wine", "sku": "2", "title": "D", "price_eur": 6.0},
+            ("aldi", "wine", "2"): {"store": "aldi", "drink": "wine", "sku": "2", "title": "D", "price_eur": 6.0},
         },
-        touched_scopes={("ah", "wine"), ("dirk", "wine")},
+        touched_scopes={("ah", "wine"), ("aldi", "wine")},
         status_lines=[
             {"store": "ah", "drink": "wine", "seen": 1},
-            {"store": "dirk", "drink": "wine", "seen": 1},
+            {"store": "aldi", "drink": "wine", "seen": 1},
         ],
     )
 
@@ -107,11 +107,11 @@ def test_cmd_collect_runs_stores_in_parallel_and_passes_cached_records(monkeypat
         ]
 
     monkeypatch.setattr(cli, "collect_store", fake_collect)
-    monkeypatch.setattr(cli, "stores_for_drink", lambda drink: ("ah", "dirk"))
+    monkeypatch.setattr(cli, "stores_for_drink", lambda drink: ("ah", "aldi"))
     rc = cli.cmd_collect(
         argparse.Namespace(
             drink="wine",
-            stores=["ah", "dirk"],
+            stores=["ah", "aldi"],
             date="2026-12-02",
             data_dir=str(tmp_path),
             workers=4,
@@ -121,6 +121,6 @@ def test_cmd_collect_runs_stores_in_parallel_and_passes_cached_records(monkeypat
     )
     assert rc == 0
     assert max_active == 2
-    assert received_caches == {"ah": {"1"}, "dirk": {"2"}}
+    assert received_caches == {"ah": {"1"}, "aldi": {"2"}}
 
 
