@@ -317,6 +317,21 @@ def cmd_build(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_ingest(args: argparse.Namespace) -> int:
+    from bewine.ingest import ingest_dir
+
+    data_dir = Path(args.data_dir) if args.data_dir else default_data_dir()
+    incoming = Path(args.incoming)
+    if not incoming.is_dir():
+        print(f"[ingest] nothing to do: {incoming} does not exist", file=sys.stderr)
+        return 0
+    rep = ingest_dir(incoming, data_dir, day=args.date)
+    for f, n, why in rep.rejected:
+        print(f"[ingest] REJECT {f}:{n}: {why}", file=sys.stderr)
+    print(f"[ingest] accepted {rep.accepted}, rejected {len(rep.rejected)}", file=sys.stderr)
+    return 1 if rep.rejected and not rep.accepted else 0
+
+
 def cmd_serve(args: argparse.Namespace) -> int:
     root = default_repo_root()
     site_dir = root / "sites" / "bewine"
@@ -426,6 +441,11 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--site", choices=["wine", "all"], default="all")
     b.add_argument("--out-dir", default=None, help="Override output directory when building a single site")
     b.set_defaults(func=cmd_build)
+
+    ig = sub.add_parser("ingest", help="Validate and ingest drop-in files from external collectors")
+    ig.add_argument("--incoming", default="incoming", help="Folder with <store>/<YYYY-MM-DD>.jsonl files")
+    ig.add_argument("--date", default=None)
+    ig.set_defaults(func=cmd_ingest)
 
     s = sub.add_parser("serve", help="Serve a built static site locally")
     s.add_argument("--site", choices=["wine"], default="wine")

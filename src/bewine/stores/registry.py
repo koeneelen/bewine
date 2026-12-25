@@ -1,0 +1,31 @@
+"""Belgian stores bewine knows about."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Literal
+
+
+@dataclass(frozen=True)
+class Store:
+    id: str
+    name: str
+    mode: Literal["auto", "external"]
+    branch_aware: bool
+    module: str | None
+    url: str
+    min_ok: int = 10  # shrink-guard floor: fewer listings than this is treated as a broken scrape
+
+
+STORES: dict[str, Store] = {
+    s.id: s
+    for s in (
+        Store("aldi", "Aldi", "auto", False, "bewine.stores.be.aldi", "https://www.aldi.be"),
+        Store("lidl", "Lidl", "auto", False, "bewine.stores.be.lidl", "https://www.lidl.be", min_ok=0),
+        Store("ah", "Albert Heijn", "external", False, None, "https://www.ah.be"),
+        Store("colruyt", "Colruyt", "external", True, None, "https://www.colruyt.be"),
+        Store("delhaize", "Delhaize", "external", False, None, "https://www.delhaize.be"),
+        Store("carrefour", "Carrefour", "external", False, None, "https://www.carrefour.be"),
+    )
+}
+KNOWN_STORES = set(STORES)

@@ -1,0 +1,5 @@
+{"store": "aldi", "sku": "1001", "title": "Cotes du Rhone 75 cl", "price_eur": 4.99}
+{"store": "aldi", "sku": "1002", "title": "Rioja Crianza 75 cl", "price_eur": "7,99"}
+{"store": "aldi", "sku": "1003", "title": "Chateauneuf-du-Pape 75 cl", "price_eur": 16.99, "regular_price_eur": 17.99, "promo_type": "amount", "promo_end": "2026-12-27"}
+{"store": "jumbo", "sku": "1004", "title": "Merlot", "price_eur": 3.49}
+{"store": "aldi", "sku": "1005", "title": "Cava Brut 75 cl", "price_eur": 5.49, "wine_type": "sparkling"}

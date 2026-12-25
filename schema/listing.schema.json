@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "bewine listing",
+  "type": "object",
+  "required": [
+    "store",
+    "sku",
+    "title",
+    "price_eur"
+  ],
+  "properties": {
+    "store": {
+      "enum": [
+        "ah",
+        "aldi",
+        "carrefour",
+        "colruyt",
+        "delhaize",
+        "lidl"
+      ]
+    },
+    "sku": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "brand": {
+      "type": "string",
+      "minLength": 1
+    },
+    "wine_type": {
+      "enum": [
+        "red",
+        "white",
+        "rose",
+        "sparkling",
+        "sweet",
+        "fortified",
+        "other"
+      ]
+    },
+    "is_alcohol_free": {
+      "type": "boolean"
+    },
+    "size": {
+      "type": "string",
+      "minLength": 1
+    },
+    "volume_ml": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "price_eur": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "regular_price_eur": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "in_stock": {
+      "type": "boolean"
+    },
+    "branch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "branch_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vintage": {
+      "type": "integer",
+      "minimum": 1900,
+      "maximum": 2100
+    },
+    "country": {
+      "type": "string",
+      "minLength": 1
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "grape": {
+      "type": "string",
+      "minLength": 1
+    },
+    "abv": {
+      "type": "number"
+    },
+    "image_url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "product_url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "promo_type": {
+      "enum": [
+        "multibuy",
+        "percent",
+        "amount",
+        "price",
+        "volume_price"
+      ]
+    },
+    "promo_label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "promo_min_qty": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "effective_unit_price_eur": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "promo_start": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "promo_end": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "promo_card_required": {
+      "type": "boolean"
+    },
+    "promo_counted": {
+      "type": "boolean"
+    }
+  }
+}
