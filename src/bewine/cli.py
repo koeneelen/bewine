@@ -152,8 +152,9 @@ def cmd_collect(args: argparse.Namespace) -> int:
 
         for actual_store, srows in sorted(by_store.items()):
             prev_cnt = prev_counts.get((actual_store, drink), 0)
-            min_ok = STORES[actual_store].min_ok if actual_store in STORES else 10
-            ok, reason = check_shrink_guard(prev_cnt, len(srows), min_ok=min_ok)
+            spec = STORES.get(actual_store)
+            ok, reason = check_shrink_guard(prev_cnt, len(srows), min_ok=spec.min_ok if spec else 10,
+                                            min_ratio=spec.min_ratio if spec else 0.5)
             if not ok and not args.no_shrink_guard:
                 failures += 1
                 print(f"[collect] GUARD {actual_store}/{drink} ({elapsed:.1f}s): {reason}", file=sys.stderr)
@@ -330,7 +331,7 @@ def cmd_ingest(args: argparse.Namespace) -> int:
     if not incoming.is_dir():
         print(f"[ingest] nothing to do: {incoming} does not exist", file=sys.stderr)
         return 0
-    rep = ingest_dir(incoming, data_dir, day=args.date)
+    rep = ingest_dir(incoming, data_dir, day=args.date, shrink_guard=not args.no_shrink_guard)
     for f, n, why in rep.rejected:
         print(f"[ingest] REJECT {f}:{n}: {why}", file=sys.stderr)
     print(f"[ingest] accepted {rep.accepted}, rejected {len(rep.rejected)}", file=sys.stderr)
@@ -364,6 +365,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             workers=args.workers,
             no_cache=args.no_cache,
             no_shrink_guard=args.no_shrink_guard,
+            allow_partial=True,  # one failing store must not stop the others from being published
         )
     )
     if rc != 0:
@@ -450,7 +452,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     ig = sub.add_parser("ingest", help="Validate and ingest drop-in files from external collectors")
     ig.add_argument("--incoming", default="incoming", help="Folder with <store>/<YYYY-MM-DD>.jsonl files")
-    ig.add_argument("--date", default=None)
+    ig.add_argument("--date", default=None, help="Day for files whose name is not a YYYY-MM-DD date")
+    ig.add_argument("--no-shrink-guard", action="store_true", help="Accept a file even if it is much smaller than the last one")
     ig.set_defaults(func=cmd_ingest)
 
     s = sub.add_parser("serve", help="Serve a built static site locally")

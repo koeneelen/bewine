@@ -130,6 +130,8 @@ def _from_bewine_schema(raw: dict[str, Any]) -> dict[str, Any]:
     out["discount_desc"] = raw.get("promo_label")
     out["bonus_start_date"] = raw.get("promo_start")
     out["bonus_end_date"] = raw.get("promo_end")
+    if raw.get("promo_card_required"):
+        out["promo_eligibility"] = "CARD_ONLY"
     if qty > 1:
         out.update(is_multibuy=True, min_qualifying_qty=qty, multibuy_desc=raw.get("promo_label"),
                    multibuy_effective_unit_eur=eff)
@@ -240,7 +242,7 @@ def build_wine_site(
         else:
             is_offer = bool(raw.get("is_offer") or (reg and reg > price) or promo_label)
 
-        vol = c.get("volume_ml") or raw.get("volume_ml")
+        vol = raw.get("volume_ml") or c.get("volume_ml")  # the store states the size; the LLM guesses
         vol = int(vol) if isinstance(vol, (int, float)) and vol > 0 else 750
         is_75cl = vol == 750
         mb_eff = raw.get("multibuy_effective_unit_eur") if is_multibuy else None

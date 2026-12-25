@@ -15,13 +15,14 @@ class Store:
     module: str | None
     url: str
     min_ok: int = 10  # shrink-guard floor: fewer listings than this is treated as a broken scrape
+    min_ratio: float = 0.5  # shrink guard: below this share of the previous count is a broken scrape
 
 
 STORES: dict[str, Store] = {
     s.id: s
     for s in (
         Store("aldi", "Aldi", "auto", False, "bewine.stores.be.aldi", "https://www.aldi.be"),
-        Store("lidl", "Lidl", "auto", False, "bewine.stores.be.lidl", "https://www.lidl.be", min_ok=0),
+        Store("lidl", "Lidl", "auto", False, "bewine.stores.be.lidl", "https://www.lidl.be", min_ok=0, min_ratio=0.0),  # promos only: count swings
         Store("ah", "Albert Heijn", "external", False, None, "https://www.ah.be"),
         Store("colruyt", "Colruyt", "external", True, None, "https://www.colruyt.be"),
         Store("delhaize", "Delhaize", "external", False, None, "https://www.delhaize.be"),

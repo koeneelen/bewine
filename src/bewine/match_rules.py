@@ -9,8 +9,9 @@ from typing import Any
 VIVINO_TYPES = {1: "red", 2: "white", 3: "sparkling", 4: "rose", 7: "sweet", 24: "fortified"}
 _ROSE = re.compile(r"\b(ros[eé]|rosado|rosato)\b", re.I)
 _AF = re.compile(r"(?<![\d.,])0[,.]?0?\s*%|alcohol.?free|alcoholvrij|sans alcool|alkoholfrei|non.?alcoholic|\bzero\b", re.I)
-_STYLES = ["brut nature", "extra brut", "extra dry", "demi-sec", "semi-seco", "brut", "dolce", "doux"]
-_TIERS = ["gran reserva", "reserva", "riserva", "grand cru", "premier cru", "1er cru", "vieilles vignes", "reserve"]
+# Terms are in folded form (see _fold): lower case ASCII, hyphens as spaces.
+_STYLES = ["brut nature", "extra brut", "extra dry", "demi sec", "semi seco", "brut", "dolce", "doux"]
+_TIERS = ["gran reserva", "reserva", "riserva", "grand cru", "premier cru", "vieilles vignes", "reserve"]
 
 # Words that say where/what a wine is but not who made it. Title left empty after removing them = appellation-only.
 _GENERIC = set("""
@@ -31,6 +32,9 @@ douro dao vinho verde alentejo porto port mosel rheinhessen pfalz
 merlot cabernet sauvignon franc pinot noir grigio gris blanc chardonnay syrah shiraz grenache garnacha tempranillo
 malbec carmenere zinfandel sangiovese nero davola negroamaro montepulciano viognier riesling gewurztraminer
 chenin semillon muscat moscato verdejo albarino macabeo viura monastrell mourvedre cinsault carignan gamay
+crianza superieur villages sevre maine lie petit spumante frizzante dosage zero millesime vintage selection
+france italie italia italy espana spain spanje frankrijk italie portugal chile chili argentina argentinie
+australia australie usa california zuid afrika south africa duitsland germany
 """.split())
 
 
@@ -49,7 +53,7 @@ def _first(terms: list[str], text: str) -> str | None:
 
 
 def _tiers(text: str) -> set[str]:
-    t = f" {_fold(text)} "
+    t = f" {_fold(text)} ".replace(" 1er cru ", " premier cru ")
     found = set()
     for x in _TIERS:  # longest first, so "gran reserva" is not also counted as "reserva"
         if f" {x} " in t:

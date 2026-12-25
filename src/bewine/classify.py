@@ -37,7 +37,7 @@ Return a JSON object: {"results": [ ... ]} with one entry per input `(store, sku
 Each entry MUST have:
 - "store": string (exact input store)
 - "sku": string (exact input sku)
-- "sellable_wine": bool (true for single wine bottles and 2L-3L box wines; false for multi-bottle cases/packs, gift sets with glasses, 0.0% alcohol-free, cooking wine, cocktails/gluhwein/sangria, non-wine)
+- "sellable_wine": bool (true for single wine bottles, packs of the same wine sold as one item such as "2 x 75 cl", and 2L-3L box wines; false for mixed cases, gift sets with glasses, 0.0% alcohol-free, cooking wine, cocktails/gluhwein/sangria, non-wine)
 - "color": one of "red", "white", "rose", "sparkling", "fortified", "dessert", "other" (use the wine's true color, fixing shop mis-tags)
 - "volume_ml": integer or null (e.g. 750, 375, 1500, 3000)
 - "own_label": bool (true if generic supermarket own-label / unbranded house wine with no matching Vivino wine)
@@ -305,8 +305,9 @@ def classify_pending_wines(
                     pass
                 vid = None
             lst = listing_by[(st, sku)]
-            if cand and r.get("confidence") != "high" and is_appellation_only(lst.get("title") or "", lst.get("brand")):
-                cand, reason = None, "appellation-only listing, match not high confidence"
+            if cand and is_appellation_only(lst.get("title") or "", lst.get("brand")):
+                # No producer in the listing, so none can appear in the candidate (spec 5.3): never match.
+                cand, reason = None, "appellation-only listing: producer unknown"
 
             cand_grapes = cand.get("grapes") if cand and isinstance(cand.get("grapes"), list) else []
             raw_main_grape = r.get("main_grape")

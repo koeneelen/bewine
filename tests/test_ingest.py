@@ -75,15 +75,15 @@ def test_ingest_rejects_shrunk_store(tmp_path: Path):
     ingest_dir(_incoming(tmp_path), tmp_path / "data", day="2026-12-24", min_ok=1)
     inc = tmp_path / "incoming2" / "aldi"
     inc.mkdir(parents=True)
-    (inc / "2026-12-25.jsonl").write_text(
+    (inc / "2026-12-26.jsonl").write_text(
         '{"store": "aldi", "sku": "1001", "title": "Cotes du Rhone", "price_eur": 4.99}\n', encoding="utf-8"
     )
-    rep = ingest_dir(tmp_path / "incoming2", tmp_path / "data", day="2026-12-25", min_ok=1)
+    rep = ingest_dir(tmp_path / "incoming2", tmp_path / "data", day="2026-12-26", min_ok=1)
     assert rep.accepted == 0
     assert "shrank" in rep.rejected[0][2]
     state, _ = replay_deltas(tmp_path / "data" / "listings")
     assert len(state) == 3
-    assert (inc / "2026-12-25.jsonl").exists()  # left in place for a look
+    assert (inc / "2026-12-26.jsonl").exists()  # left in place for a look
 
 
 def test_example_collector_roundtrip(tmp_path: Path):
