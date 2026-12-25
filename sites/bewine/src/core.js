@@ -25,36 +25,15 @@ export const ALL_STORES_AXIS_CAP = 500;
 
 export const STORE_GROUPS = [
   { id: "supermarket", label: "Supermarkets", defaultOn: true },
-  { id: "wholesale", label: "Wholesale", defaultOn: false },
-  { id: "specialist", label: "Specialists", defaultOn: false },
 ];
 
 export const STORES = [
-  // Supermarkets (default ON)
-  { id: "ah", group: "supermarket", shortLabel: "AH", label: "Albert Heijn", buyLabel: "AH ↗", priority: 1 },
-  { id: "gall", group: "supermarket", shortLabel: "Gall", label: "Gall & Gall", buyLabel: "Gall ↗", priority: 2 },
-  { id: "jumbo", group: "supermarket", shortLabel: "Jumbo", label: "Jumbo", buyLabel: "Jumbo ↗", priority: 3 },
-  { id: "picnic", group: "supermarket", shortLabel: "Picnic", label: "Picnic", buyLabel: "Picnic app ↗", priority: 4 },
-  { id: "plus", group: "supermarket", shortLabel: "PLUS", label: "PLUS", buyLabel: "PLUS ↗", priority: 5 },
-  { id: "dirk", group: "supermarket", shortLabel: "Dirk", label: "Dirk", buyLabel: "Dirk ↗", priority: 6 },
-  { id: "hoogvliet", group: "supermarket", shortLabel: "Hoogvliet", label: "Hoogvliet", buyLabel: "Hoogvliet ↗", priority: 7 },
-  { id: "dekamarkt", group: "supermarket", shortLabel: "DekaMarkt", label: "DekaMarkt", buyLabel: "DekaMarkt ↗", priority: 8 },
-  { id: "vomar", group: "supermarket", shortLabel: "Vomar", label: "Vomar", buyLabel: "Vomar ↗", priority: 9 },
-  { id: "aldi", group: "supermarket", shortLabel: "Aldi", label: "Aldi", buyLabel: "Aldi ↗", priority: 10 },
-  { id: "lidl", group: "supermarket", shortLabel: "Lidl", label: "Lidl", buyLabel: "Lidl ↗", priority: 11 },
-  { id: "hema", group: "supermarket", shortLabel: "HEMA", label: "HEMA", buyLabel: "HEMA ↗", priority: 12 },
-  // Wholesale (opt-in)
-  { id: "hanos", group: "wholesale", shortLabel: "HANOS", label: "HANOS", buyLabel: "HANOS ↗", priority: 13 },
-  { id: "makro", group: "wholesale", shortLabel: "Makro", label: "Makro", buyLabel: "Makro ↗", priority: 14 },
-  // Specialists (opt-in)
-  { id: "valkwijn", group: "specialist", shortLabel: "Valk Wijn", label: "Valk Wijn", buyLabel: "Valk Wijn ↗", priority: 15 },
-  { id: "colaris", group: "specialist", shortLabel: "Colaris", label: "Colaris", buyLabel: "Colaris ↗", priority: 16 },
-  { id: "okhuysen", group: "specialist", shortLabel: "Okhuysen", label: "Okhuysen", buyLabel: "Okhuysen ↗", priority: 17 },
-  { id: "mitra", group: "specialist", shortLabel: "Mitra", label: "Mitra", buyLabel: "Mitra ↗", priority: 18 },
-  { id: "dirckiii", group: "specialist", shortLabel: "DirckIII", label: "DirckIII", buyLabel: "DirckIII ↗", priority: 19 },
-  { id: "wijnbeurs", group: "specialist", shortLabel: "Wijnbeurs", label: "Wijnbeurs", buyLabel: "Wijnbeurs ↗", priority: 20 },
-  { id: "wijnvoordeel", group: "specialist", shortLabel: "Wijnvoordeel", label: "Wijnvoordeel", buyLabel: "Wijnvoordeel ↗", priority: 21 },
-  { id: "bovino", group: "specialist", shortLabel: "Bovino", label: "Bovino", buyLabel: "Bovino ↗", priority: 22 },
+  { id: "delhaize", group: "supermarket", shortLabel: "Delhaize", label: "Delhaize", buyLabel: "Delhaize ↗", priority: 1 },
+  { id: "colruyt", group: "supermarket", shortLabel: "Colruyt", label: "Colruyt", buyLabel: "Colruyt ↗", priority: 2 },
+  { id: "carrefour", group: "supermarket", shortLabel: "Carrefour", label: "Carrefour", buyLabel: "Carrefour ↗", priority: 3 },
+  { id: "ah", group: "supermarket", shortLabel: "AH", label: "Albert Heijn", buyLabel: "AH ↗", priority: 4 },
+  { id: "aldi", group: "supermarket", shortLabel: "Aldi", label: "Aldi", buyLabel: "Aldi ↗", priority: 5 },
+  { id: "lidl", group: "supermarket", shortLabel: "Lidl", label: "Lidl", buyLabel: "Lidl ↗", priority: 6 },
 ];
 
 export const STORE_MAP = Object.fromEntries(STORES.map((s) => [s.id, s]));

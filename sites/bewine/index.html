@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Albert Wine — Dutch supermarket wines rated on Vivino</title>
+  <title>bewine: Belgian supermarket wines rated on Vivino</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234d0b1d'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ff7900'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles/fonts.css" />
   <link rel="stylesheet" href="./shared/base.css" />
@@ -24,13 +24,9 @@
               <line x1="6.8" y1="23.5" x2="15.2" y2="23.5" class="brand-glass-stroke" />
             </svg>
           </span>
-          <span>Albert Wine</span>
+          <span>bewine</span>
         </h1>
         <div class="topbar-mobile-actions">
-          <div class="site-switch site-switch-mobile" role="navigation" aria-label="Switch between Wine and Beer">
-            <span class="site-switch-active" aria-current="page">Wine</span>
-            <a class="site-switch-link" href="https://beerculator.jjpcodes.com" title="Open beer prices">Beer</a>
-          </div>
           <button
             type="button"
             class="saved-nav-btn saved-nav-btn-mobile"
@@ -65,10 +61,6 @@
       <nav class="type-nav" id="type-nav" role="tablist" aria-label="Wine type"></nav>
 
       <div class="topbar-right">
-        <div class="site-switch site-switch-desktop" role="navigation" aria-label="Switch between Wine and Beer">
-          <span class="site-switch-active" aria-current="page">Wine</span>
-          <a class="site-switch-link" href="https://beerculator.jjpcodes.com" title="Open beer prices">Beer</a>
-        </div>
         <button
           type="button"
           class="saved-nav-btn"
@@ -277,6 +269,10 @@
         <p id="empty-msg"></p>
         <button type="button" class="btn-quiet" id="reset-range-btn">Show all prices</button>
       </div>
+      <footer class="site-footer">
+        <p>Prices and stock come from each store's website. Your local store's shelf may not have every bottle.</p>
+        <p>A Belgian fork of <a href="https://github.com/joshp123/albertwine" rel="noopener">Albert Wine</a> (MIT). Ratings from Vivino.</p>
+      </footer>
     </main>
 
   </div>

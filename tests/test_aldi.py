@@ -28,7 +28,7 @@ def test_aldi_parse_fixture():
 def test_aldi_pack_of_two():
     r = {r["sku"]: r for r in _parse("rode-wijn.html")}["3001670"]
     assert (r["price_eur"], r["regular_price_eur"], r["volume_ml"]) == (23.98, 31.98, 1500)
-    assert r["effective_unit_price_eur"] == 11.99
+    assert "effective_unit_price_eur" not in r  # price / volume_ml gives 11.99 per 75 cl
     assert r["promo_label"] == "2e aan -50%"
 
 

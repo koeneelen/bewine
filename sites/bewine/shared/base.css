@@ -3241,3 +3241,13 @@ body.has-basket-dock .page {
     width: 30px;
   }
 }
+
+.site-footer {
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+  padding: var(--space-4) 0;
+}
+
+.site-footer a {
+  color: inherit;
+}

@@ -6,7 +6,7 @@ import re
 import time
 from datetime import date
 
-from bewine.stores.be.common import get, is_alcohol_free, pack_count, parse_volume_ml, strip_tags
+from bewine.stores.be.common import get, is_alcohol_free, parse_volume_ml, strip_tags
 
 BASE = "https://www.aldi.be/"
 PAGES = {  # path -> wine_type (None: the seasonal page mixes types; a typed page wins)
@@ -67,8 +67,6 @@ def parse_tiles(page: str, wine_type: str | None, *, today: date | None = None) 
             rec["size"] = unit
         if vol := parse_volume_ml(unit or title):
             rec["volume_ml"] = vol
-        if (n := pack_count(unit)) > 1:
-            rec["effective_unit_price_eur"] = round(price / n, 2)
         if wine_type:
             rec["wine_type"] = wine_type
         if img := re.search(r'src="(https://[^"?]+\.(?:jpg|jpeg|png|webp))', tile):

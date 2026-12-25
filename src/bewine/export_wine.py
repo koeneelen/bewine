@@ -1,4 +1,4 @@
-"""Build static Albert Wine JSON exports from `data/listings` + `data/matches`."""
+"""Build static bewine JSON exports from `data/listings` + `data/matches`."""
 
 from __future__ import annotations
 
@@ -11,20 +11,7 @@ from typing import Any
 
 from bewine.delta import brussels_today, default_data_dir, default_repo_root, replay_deltas
 
-SUPERMARKETS = {
-    "ah",
-    "gall",
-    "jumbo",
-    "dirk",
-    "picnic",
-    "plus",
-    "hoogvliet",
-    "hema",
-    "dekamarkt",
-    "vomar",
-    "aldi",
-    "lidl",
-}
+SUPERMARKETS = {"aldi", "lidl", "ah", "colruyt", "delhaize", "carrefour"}
 VALID_CHART_TYPES = {"red", "white", "rose", "sparkling"}
 MIN_REVIEWS = 100
 BAND_DELTA = 0.15
@@ -54,6 +41,10 @@ DUTCH_COUNTRIES = {
     "zwitserland": "Switzerland",
     "nederland": "Netherlands",
     "belgië": "Belgium",
+    "france": "France",
+    "italie": "Italy",
+    "espagne": "Spain",
+    "afrique du sud": "South Africa",
     "luxemburg": "Luxembourg",
     "engeland": "United Kingdom",
     "verenigd koninkrijk": "United Kingdom",
@@ -129,6 +120,25 @@ def _clean_promo(text: str | None) -> str | None:
     return s.strip() or None
 
 
+def _from_bewine_schema(raw: dict[str, Any]) -> dict[str, Any]:
+    """Translate bewine listing promo fields (schema/listing.schema.json) to the names this exporter uses."""
+    if raw.get("promo_counted") is False or not raw.get("promo_type"):
+        return {k: v for k, v in raw.items() if not k.startswith("promo_") and k != "effective_unit_price_eur"}
+    out = dict(raw)
+    qty = int(raw.get("promo_min_qty") or 1)
+    eff = raw.get("effective_unit_price_eur")
+    out["discount_desc"] = raw.get("promo_label")
+    out["bonus_start_date"] = raw.get("promo_start")
+    out["bonus_end_date"] = raw.get("promo_end")
+    if qty > 1:
+        out.update(is_multibuy=True, min_qualifying_qty=qty, multibuy_desc=raw.get("promo_label"),
+                   multibuy_effective_unit_eur=eff)
+    elif eff and eff < raw["price_eur"]:  # one-unit promo (e.g. starting Monday): promo price + shelf price
+        out["regular_price_eur"] = max(raw.get("regular_price_eur") or 0, raw["price_eur"])
+        out["price_eur"] = eff
+    return out
+
+
 def build_wine_site(
     *,
     data_dir: Path | None = None,
@@ -158,6 +168,7 @@ def build_wine_site(
             unclassified_count += 1
             c = {}
 
+        raw = _from_bewine_schema(raw)
         color = (c.get("color") or raw.get("wine_type") or "other").lower()
         price = raw.get("price_eur")
         if price is None and raw.get("price_now_cents") is not None:
@@ -232,7 +243,9 @@ def build_wine_site(
         vol = c.get("volume_ml") or raw.get("volume_ml")
         vol = int(vol) if isinstance(vol, (int, float)) and vol > 0 else 750
         is_75cl = vol == 750
-        p75 = round(price * 750.0 / vol, 2) if vol and vol != 750 else price
+        mb_eff = raw.get("multibuy_effective_unit_eur") if is_multibuy else None
+        unit = float(mb_eff) if mb_eff else price
+        p75 = round(unit * 750.0 / vol, 2) if vol and vol != 750 else round(unit, 2)
 
         vid = c.get("vivino_wine_id")
         rating = c.get("vivino_rating")
@@ -245,8 +258,8 @@ def build_wine_site(
         match_status = "matched" if vid else ("private_label" if c.get("own_label") else "unmatched")
         # Keep gall_ah listings under Albert Heijn (their actual storefront, URL, and basket)
         store_out = "ah" if st == "gall_ah" else st
-        ah_sku = int(sku) if st in ("ah", "gall_ah") and sku.isdigit() else (raw.get("ah_sku") if st == "ah" else None)
-        url = raw.get("product_url") or (f"https://www.ah.nl{raw['web_path']}" if raw.get("web_path") else None)
+        ah_sku = None  # the AH basket button targets ah.nl
+        url = raw.get("product_url")
         img = raw.get("image_url") or raw.get("primary_image_url")
 
         raw_grapes = [str(g) for g in c.get("vivino_grapes") if g] if isinstance(c.get("vivino_grapes"), list) else []
@@ -312,6 +325,7 @@ def build_wine_site(
         row = {k: v for k, v in row.items() if v is not None and v is not False}
         row["is_standard_75cl"] = is_75cl
         row["match_status"] = match_status
+        row["in_stock"] = raw.get("in_stock", True) is not False
         raw_rows.append(row)
 
     def chart_eligible(w: dict[str, Any]) -> bool:
@@ -362,8 +376,14 @@ def build_wine_site(
         st: {k: v for k, v in info.items() if k not in ("store", "drink")}
         for (st, _dr), info in sorted(store_freshness.items())
     }
+    rated_by_store = Counter(w["store"] for w in rated_rows)
     summary = {
         "generated_at": now_iso,
+        "stores": {
+            st: {"count": by_store.get(st, 0), "rated": rated_by_store.get(st, 0),
+                 "last_updated": (store_freshness.get((st, "wine")) or {}).get("last_ok")}
+            for st in sorted(SUPERMARKETS) if by_store.get(st) or (st, "wine") in store_freshness
+        },
         "total_active_skus": len(raw_rows),
         "unclassified_skus": unclassified_count,
         "total_matched_eligible": sum(sum(c.values()) for c in store_elig.values()),
