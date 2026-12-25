@@ -62,7 +62,7 @@ def select_refresh_skus(
       so detail-page changes under the same SKU (ABV, origin, PDP stock) are caught over time.
     - Pure function of `(day, skus)` so same-day reruns pick the exact same SKUs (idempotent).
     """
-    day_str = day or amsterdam_today()
+    day_str = day or brussels_today()
     day_ord = date.fromisoformat(day_str).toordinal()
     chosen: set[str] = set()
 
@@ -87,7 +87,7 @@ def select_refresh_skus(
 
     return chosen
 
-AMSTERDAM_TZ = ZoneInfo("Europe/Amsterdam")
+BRUSSELS_TZ = ZoneInfo("Europe/Brussels")
 
 USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -210,12 +210,12 @@ def utcnow() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def amsterdam_today() -> str:
-    return datetime.now(AMSTERDAM_TZ).strftime("%Y-%m-%d")
+def brussels_today() -> str:
+    return datetime.now(BRUSSELS_TZ).strftime("%Y-%m-%d")
 
 
-def amsterdam_today_date() -> date:
-    return datetime.now(AMSTERDAM_TZ).date()
+def brussels_today_date() -> date:
+    return datetime.now(BRUSSELS_TZ).date()
 
 
 def connect_store_db(db_path: str) -> sqlite3.Connection:
@@ -379,7 +379,7 @@ def parse_dutch_day_month(day: int | None, month_short: str | None, ref: date | 
     month = DUTCH_MONTHS.get(m_key)
     if not month:
         return None
-    today = ref or amsterdam_today_date()
+    today = ref or brussels_today_date()
     year = today.year
     # Handle year rollover around Dec <-> Jan (within +/- 180 days of today)
     candidates = []

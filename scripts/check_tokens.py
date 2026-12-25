@@ -3,16 +3,16 @@
 Structural design-token, separator, ownership, and data-schema gate across all sites.
 
 Enforces four deterministic structural contracts (no semantic heuristics):
-1. Closed design-token contract across `sites/shared/base.css` and every shared-system site
-   (sites that symlink `shared -> ../shared`, i.e. bewine and beerculator):
-   - Geometry tokens (--text-*, --radius-*, --space-*, --control-h) live ONLY in `sites/shared/base.css`.
+1. Closed design-token contract across `sites/bewine/shared/base.css` and every shared-system site
+   (sites/bewine):
+   - Geometry tokens (--text-*, --radius-*, --space-*, --control-h) live ONLY in `sites/bewine/shared/base.css`.
    - Raw colour/shadow literals (#hex, rgb(), rgba()) live ONLY in per-site `styles/tokens.css`.
    - Zero raw font-size px, border-radius px, #hex, or rgb()/rgba() outside those contracts.
 2. Strict separator ban across ALL sites under `sites/` (HTML, CSS, JS):
    - Zero literal or escaped middot/bullet separators (`·`, `•`, `‣`, `∙`, `●`, `・`,
      `\\u00b7`, `\\u2022`, `\\xb7`, `&middot;`, `&bull;`, `&#183;`, `&#8226;`, CSS `\\00b7`/`\\b7`).
 3. Shared-renderer ownership contract on shared-system sites:
-   - Row, mobile card, price, store-also, KV, and tooltip markup live in `sites/shared/`
+   - Row, mobile card, price, store-also, KV, and tooltip markup live in `sites/bewine/shared/`
      (`render.js` and `chart.js`). Per-site `app.js` files must NOT hand-roll shared row/card/price/tooltip
      classes (`m-meta`, `price-main`, `store-also`, `kv-row`, `tt-meta`) or tooltip overrides
      (`formatClusterTooltip`, `formatLowerTooltip`).
@@ -37,7 +37,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITES_DIR = os.path.join(ROOT, "sites")
-SHARED_DIR = os.path.join(SITES_DIR, "shared")
+SHARED_DIR = os.path.join(SITES_DIR, "bewine", "shared")
 BASE_CSS_PATH = os.path.join(SHARED_DIR, "base.css")
 
 EXPECTED_FONT_TOKENS = {
@@ -80,15 +80,15 @@ RE_BANNED_SOURCE_SEP = re.compile(
 RE_BANNED_DATA_SEP = re.compile(r"[·•‣∙●・]|\s\|\s")
 RE_PACK_LABEL = re.compile(r"^(\d+ × \d+ ml|\d+ ml|\d+(?:\.\d+)? L)$")
 
-# Shared markup classes and tooltip overrides that belong exclusively in sites/shared/
+# Shared markup classes and tooltip overrides that belong exclusively in sites/bewine/shared/
 FORBIDDEN_SITE_APP_PATTERNS = [
-    (re.compile(r"\bm-meta\b"), "mobile card meta markup belongs in sites/shared/render.js"),
-    (re.compile(r"\bprice-main\b"), "price block markup belongs in sites/shared/render.js"),
-    (re.compile(r"\bstore-also\b"), "also-at markup belongs in sites/shared/render.js"),
-    (re.compile(r"\bkv-row\b"), "drawer KV markup belongs in sites/shared/render.js"),
-    (re.compile(r"\btt-meta\b"), "tooltip markup belongs in sites/shared/chart.js"),
-    (re.compile(r"\bformatClusterTooltip\b"), "tooltip rendering belongs in sites/shared/chart.js"),
-    (re.compile(r"\bformatLowerTooltip\b"), "tooltip rendering belongs in sites/shared/chart.js"),
+    (re.compile(r"\bm-meta\b"), "mobile card meta markup belongs in sites/bewine/shared/render.js"),
+    (re.compile(r"\bprice-main\b"), "price block markup belongs in sites/bewine/shared/render.js"),
+    (re.compile(r"\bstore-also\b"), "also-at markup belongs in sites/bewine/shared/render.js"),
+    (re.compile(r"\bkv-row\b"), "drawer KV markup belongs in sites/bewine/shared/render.js"),
+    (re.compile(r"\btt-meta\b"), "tooltip markup belongs in sites/bewine/shared/chart.js"),
+    (re.compile(r"\bformatClusterTooltip\b"), "tooltip rendering belongs in sites/bewine/shared/chart.js"),
+    (re.compile(r"\bformatLowerTooltip\b"), "tooltip rendering belongs in sites/bewine/shared/chart.js"),
 ]
 
 
@@ -139,19 +139,19 @@ def check_base_css() -> list[str]:
 
     if text_tokens != EXPECTED_FONT_TOKENS:
         errors.append(
-            f"sites/shared/base.css font-size tokens mismatch: got {text_tokens}, expected {EXPECTED_FONT_TOKENS}"
+            f"sites/bewine/shared/base.css font-size tokens mismatch: got {text_tokens}, expected {EXPECTED_FONT_TOKENS}"
         )
     if radius_tokens != EXPECTED_RADIUS_TOKENS:
         errors.append(
-            f"sites/shared/base.css radius tokens mismatch: got {radius_tokens}, expected {EXPECTED_RADIUS_TOKENS}"
+            f"sites/bewine/shared/base.css radius tokens mismatch: got {radius_tokens}, expected {EXPECTED_RADIUS_TOKENS}"
         )
     if space_tokens != EXPECTED_SPACE_TOKENS:
         errors.append(
-            f"sites/shared/base.css spacing tokens mismatch: got {space_tokens}, expected {EXPECTED_SPACE_TOKENS}"
+            f"sites/bewine/shared/base.css spacing tokens mismatch: got {space_tokens}, expected {EXPECTED_SPACE_TOKENS}"
         )
     if "34px" not in control_h_values or "36px" not in control_h_values:
         errors.append(
-            f"sites/shared/base.css --control-h must declare 34px (desktop) and 36px (mobile), got {control_h_values}"
+            f"sites/bewine/shared/base.css --control-h must declare 34px (desktop) and 36px (mobile), got {control_h_values}"
         )
 
     errors.extend(check_css_file(BASE_CSS_PATH, check_seps=False))
@@ -170,7 +170,7 @@ def check_site_tokens_file(path: str) -> list[str]:
         m = RE_GEOMETRY_TOKEN_DECL.search(line)
         if m:
             errors.append(
-                f"{rel}:{lineno}: geometry token '{m.group(1)}' belongs in sites/shared/base.css -> {line.strip()}"
+                f"{rel}:{lineno}: geometry token '{m.group(1)}' belongs in sites/bewine/shared/base.css -> {line.strip()}"
             )
         if RE_RAW_FONT_SIZE.search(line):
             errors.append(f"{rel}:{lineno}: raw font-size px literal -> {line.strip()}")
@@ -281,7 +281,7 @@ def check_data_dir(data_dir: str) -> list[str]:
 
 def is_shared_system_site(site_name: str) -> bool:
     shared_link = os.path.join(SITES_DIR, site_name, "shared")
-    return os.path.islink(shared_link) and os.path.realpath(shared_link) == os.path.realpath(SHARED_DIR)
+    return os.path.realpath(shared_link) == os.path.realpath(SHARED_DIR)
 
 
 def check_site(site_name: str, *, check_data: bool = True) -> tuple[list[str], int]:
@@ -365,7 +365,7 @@ def main(argv: list[str] | None = None) -> int:
 
     shared_js_files = sorted(glob.glob(os.path.join(SHARED_DIR, "*.js")))
     if not shared_js_files:
-        errors.append("No shared JS files matched: sites/shared/*.js")
+        errors.append("No shared JS files matched: sites/bewine/shared/*.js")
     for path in shared_js_files:
         errors.extend(check_js_file(path))
 
@@ -386,7 +386,7 @@ def main(argv: list[str] | None = None) -> int:
 
     sites_label = ", ".join(target_sites)
     print(
-        f"OK: Contract verified (sites/shared + {len(shared_js_files)} shared JS + [{sites_label}] {total_site_js} JS files, 0 violations)."
+        f"OK: Contract verified (sites/bewine/shared + {len(shared_js_files)} shared JS + [{sites_label}] {total_site_js} JS files, 0 violations)."
     )
     return 0
 

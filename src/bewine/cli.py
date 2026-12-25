@@ -16,7 +16,7 @@ from typing import Any
 
 from bewine.classify import classify_main_grapes, classify_pending_wines
 from bewine.delta import (
-    amsterdam_today,
+    brussels_today,
     check_shrink_guard,
     default_data_dir,
     default_repo_root,
@@ -58,7 +58,7 @@ def _collect_one_store(
 def cmd_collect(args: argparse.Namespace) -> int:
     t_total = time.perf_counter()
     data_dir = Path(args.data_dir) if args.data_dir else default_data_dir()
-    day = args.date or amsterdam_today()
+    day = args.date or brussels_today()
     drinks = _drinks_from_arg(args.drink)
     store_filter = {s.strip() for s in (args.stores or []) if s.strip()}
     workers = max(1, int(getattr(args, "workers", 24) or 24))
@@ -180,7 +180,7 @@ def cmd_collect(args: argparse.Namespace) -> int:
 
 def cmd_classify(args: argparse.Namespace) -> int:
     data_dir = Path(args.data_dir) if args.data_dir else default_data_dir()
-    day = args.date or amsterdam_today()
+    day = args.date or brussels_today()
     stores = set(args.stores) if args.stores else None
     drinks = _drinks_from_arg(args.drink)
     summary: dict[str, Any] = {}
@@ -208,7 +208,7 @@ def cmd_classify(args: argparse.Namespace) -> int:
 
 def cmd_classify_grapes(args: argparse.Namespace) -> int:
     data_dir = Path(args.data_dir) if args.data_dir else default_data_dir()
-    day = args.date or amsterdam_today()
+    day = args.date or brussels_today()
     summary = classify_main_grapes(
         data_dir=data_dir,
         day=day,
@@ -287,7 +287,7 @@ def _refresh_one_drink(data_dir: Path, day: str, drink: str) -> tuple[str, dict[
 def cmd_refresh_ratings(args: argparse.Namespace) -> int:
     """Refresh Vivino ratings and origin/grape metadata in bulk."""
     data_dir = Path(args.data_dir) if args.data_dir else default_data_dir()
-    day = args.date or amsterdam_today()
+    day = args.date or brussels_today()
     drinks = _drinks_from_arg(args.drink)
     report: dict[str, Any] = {}
 
@@ -333,7 +333,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
 def cmd_run(args: argparse.Namespace) -> int:
     """End-to-end daily job: collect -> classify -> refresh ratings -> build -> optional git commit."""
     data_dir = Path(args.data_dir) if args.data_dir else default_data_dir()
-    day = args.date or amsterdam_today()
+    day = args.date or brussels_today()
 
     rc = cmd_collect(
         argparse.Namespace(

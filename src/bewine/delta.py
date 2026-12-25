@@ -14,7 +14,6 @@ or `{"store": ..., "drink": ..., "error": "..."}`).
 
 from __future__ import annotations
 
-import fcntl
 import hashlib
 import json
 import os
@@ -39,15 +38,41 @@ def _delta_write_lock(kind_dir: Path) -> Iterator[None]:
     lock_dir.mkdir(parents=True, exist_ok=True)
     lock_path = lock_dir / f"{kind_dir.name}.lock"
     with lock_path.open("a+", encoding="utf-8") as lock_fh:
-        fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
+        _lock(lock_fh.fileno())
         try:
             yield
         finally:
-            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
+            _unlock(lock_fh.fileno())
 
 
-def amsterdam_today() -> str:
-    return datetime.now(ZoneInfo("Europe/Amsterdam")).strftime("%Y-%m-%d")
+if os.name == "nt":
+    import msvcrt
+
+    def _lock(fd: int) -> None:
+        os.lseek(fd, 0, os.SEEK_SET)
+        while True:
+            try:
+                msvcrt.locking(fd, msvcrt.LK_LOCK, 1)  # retries ~10 s, then raises
+                return
+            except OSError:
+                continue
+
+    def _unlock(fd: int) -> None:
+        os.lseek(fd, 0, os.SEEK_SET)
+        msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+
+else:
+    import fcntl
+
+    def _lock(fd: int) -> None:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+
+    def _unlock(fd: int) -> None:
+        fcntl.flock(fd, fcntl.LOCK_UN)
+
+
+def brussels_today() -> str:
+    return datetime.now(ZoneInfo("Europe/Brussels")).strftime("%Y-%m-%d")
 
 
 def default_repo_root() -> Path:

@@ -40,7 +40,7 @@ import {
   persistSelectedStores,
   reduce,
 } from "../src/state.js";
-import { buildChartLegendHtml } from "../../shared/render.js";
+import { buildChartLegendHtml } from "../shared/render.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, "..", "data");

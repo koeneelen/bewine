@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from bewine.delta import (
-    amsterdam_today,
+    brussels_today,
     default_data_dir,
     listing_identity_hash,
     replay_deltas,
@@ -126,7 +126,7 @@ def classify_pending_wines(
 ) -> dict[str, int]:
     """Classify unseen or identity-changed wine listings and write daily match deltas."""
     data_dir = data_dir or default_data_dir()
-    day = day or amsterdam_today()
+    day = day or brussels_today()
 
     listings, _ = replay_deltas(data_dir / "listings", drink="wine")
     matches, _ = replay_deltas(data_dir / "matches", drink="wine")
@@ -332,7 +332,7 @@ def classify_main_grapes(
     Single-grape wines are assigned deterministically without an LLM call.
     """
     data_dir = data_dir or default_data_dir()
-    day = day or amsterdam_today()
+    day = day or brussels_today()
 
     matches, _ = replay_deltas(data_dir / "matches", drink="wine")
     updated = {k: dict(v) for k, v in matches.items()}

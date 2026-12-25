@@ -934,7 +934,7 @@ function renderSortHeaders() {
 }
 
 /* ============================================================
-   Typed row/price model builders (rendered by sites/shared/render.js)
+   Typed row/price model builders (rendered by sites/bewine/shared/render.js)
    ============================================================ */
 function formatCardOfferNote(w, cardPrice) {
   if (w?.promo_eligibility === "GALL_CARD") {

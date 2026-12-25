@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from bewine.delta import amsterdam_today, default_data_dir, default_repo_root, replay_deltas
+from bewine.delta import brussels_today, default_data_dir, default_repo_root, replay_deltas
 
 SUPERMARKETS = {
     "ah",
@@ -138,7 +138,7 @@ def build_wine_site(
     """Replay `data/listings` + `data/matches` and write Albert Wine static JSON."""
     data_dir = data_dir or default_data_dir()
     out_dir = out_dir or (default_repo_root() / "sites" / "bewine" / "data")
-    today_nl = today_nl or amsterdam_today()
+    today_nl = today_nl or brussels_today()
 
     listings, store_freshness = replay_deltas(data_dir / "listings", drink="wine")
     matches, _ = replay_deltas(data_dir / "matches", drink="wine")
