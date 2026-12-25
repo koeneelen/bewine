@@ -25,7 +25,9 @@ def _seed_listings(tmp_path, store, n, day="2026-12-20"):
 
 # 1 personal paths
 def test_no_personal_paths_committed():
-    out = subprocess.run(["git", "grep", "-n", "-i", r"Users\\user\|Users/user", "--", ".", ":!data"],
+    # any Windows home path (C:\\Users\\<name>); built from pieces so this file doesn't match itself
+    pattern = "[A-Za-z]:[\\\\/]" + "Users[\\\\/][A-Za-z]"
+    out = subprocess.run(["git", "grep", "-n", "-E", pattern, "--", ".", ":!data"],
                          cwd=ROOT, capture_output=True, text=True).stdout
     assert out == ""
 
