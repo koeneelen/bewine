@@ -27,9 +27,10 @@ from bewine.delta import (
     replay_deltas,
     write_daily_delta,
 )
+from bewine.match_rules import is_appellation_only, rule_violation
 from bewine.ratings import vivino
 
-SYSTEM_PROMPT = """You are classifying Dutch supermarket and wine-shop product listings for a wine value-for-money site.
+SYSTEM_PROMPT = """You are classifying Belgian supermarket wine listings for a wine value-for-money site. A wrong match is worse than no match.
 For each input item (which includes top Vivino search candidates), determine what the product actually is and which exact Vivino wine ID (if any) it matches.
 
 Return a JSON object: {"results": [ ... ]} with one entry per input `(store, sku)`.
@@ -40,7 +41,7 @@ Each entry MUST have:
 - "color": one of "red", "white", "rose", "sparkling", "fortified", "dessert", "other" (use the wine's true color, fixing shop mis-tags)
 - "volume_ml": integer or null (e.g. 750, 375, 1500, 3000)
 - "own_label": bool (true if generic supermarket own-label / unbranded house wine with no matching Vivino wine)
-- "vivino_wine_id": integer or null (ONLY an exact `id` from that item's provided `vivino_candidates` list; never match plain regional wines to Premier/Grand Cru or different cuvees; null if not found or own_label or not sellable_wine)
+- "vivino_wine_id": integer or null (ONLY an exact `id` from that item's provided `vivino_candidates` list; never match plain regional wines to Premier/Grand Cru or different cuvees; return null when the producer is not identifiable from the listing or the cuvee/tier differs; null if not found or own_label or not sellable_wine)
 - "main_grape": string or null (ONLY an exact grape string from the matched candidate's `grapes` list; pick the single dominant/primary grape variety for that wine or appellation, or null if unmatched, no grapes listed, or a truly equal blend with no dominant grape)
 - "promo_english": short plain English promo label if the input has a discount/multibuy description, else null
 - "style": for red pick one of "Smooth & easy", "Bold & dry", "Rich & fruity"; for white pick one of "Crisp & dry", "Full & rich", "Off-dry & sweet"; for rose or sparkling pick "Dry" or "Sweet"; else null
@@ -58,6 +59,26 @@ Each entry MUST have:
   - MUST be either an EXACT string from that wine's `grapes` list, or null.
   - Pick the single dominant grape variety when one leads by title, producer cuvee, or classic appellation blend (e.g. Left Bank Bordeaux -> Cabernet Sauvignon; Saint-Emilion/Pomerol/Right Bank -> Merlot; Rioja -> Tempranillo; Chianti/Brunello/Rosso di Montalcino -> Sangiovese; Valpolicella/Ripasso/Amarone -> Corvina; Chateauneuf-du-Pape/Cotes du Rhone/Gigondas -> Grenache; Cava -> Macabeo; Port -> Touriga Nacional; Vinho Verde -> Loureiro or Alvarinho if named; Primitivo/Appassimento -> Primitivo if listed).
   - Return null ONLY when it is a truly equal or unidentifiable blend with no clear leading grape."""
+
+
+def llm_config() -> tuple[str, str, str | None]:
+    """(url, model, key) for any OpenAI-compatible API; defaults to GitHub Models, free with a GITHUB_TOKEN."""
+    url = os.environ.get("BEWINE_LLM_URL", "").strip() or "https://models.github.ai/inference"
+    model = os.environ.get("BEWINE_LLM_MODEL", "").strip() or "openai/gpt-4.1-mini"
+    key = os.environ.get("BEWINE_LLM_API_KEY") or os.environ.get("GITHUB_TOKEN")
+    return url, model, key
+
+
+def load_overrides(data_dir: Path) -> dict[tuple[str, str], int | None]:
+    """data/overrides.jsonl: {"store", "sku", "vivino_id" (int or null), "reason"} per line; hand decisions win."""
+    path = data_dir / "overrides.jsonl"
+    out: dict[tuple[str, str], int | None] = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                o = json.loads(line)
+                out[(str(o["store"]), str(o["sku"]))] = int(o["vivino_id"]) if o.get("vivino_id") else None
+    return out
 
 
 def _candidate_queries(listing: dict[str, Any]) -> list[str]:
@@ -131,43 +152,58 @@ def classify_pending_wines(
     listings, _ = replay_deltas(data_dir / "listings", drink="wine")
     matches, _ = replay_deltas(data_dir / "matches", drink="wine")
 
+    overrides = load_overrides(data_dir)
+    overridden: list[tuple[tuple[str, str, str], str]] = []
     pending: list[tuple[tuple[str, str, str], dict[str, Any], str]] = []
     for key, listing in sorted(listings.items()):
-        store, _drink, _sku = key
+        store, _drink, sku = key
         if stores and store not in stores:
             continue
         lhash = listing_identity_hash(listing)
         prev = matches.get(key)
+        if (store, sku) in overrides:
+            if prev is None or prev.get("reason") != "override" or prev.get("vivino_wine_id") != overrides[(store, sku)]:
+                overridden.append((key, lhash))
+            continue
         if prev is not None and (prev.get("listing_hash") in (None, lhash)):
             continue
         pending.append((key, listing, lhash))
 
     if limit > 0:
         pending = pending[:limit]
+    updated_matches = {k: dict(v) for k, v in matches.items()}
+    touched_scopes: set[tuple[str, str]] = set()
+    if overridden:
+        fresh = vivino.fetch_wines_by_ids([v for k, _ in overridden if (v := overrides[(k[0], k[2])])])
+        for key, lhash in overridden:
+            vid = overrides[(key[0], key[2])]
+            c = fresh.get(vid, {}) if vid else {}
+            rec = {"store": key[0], "drink": "wine", "sku": key[2], "listing_hash": lhash, "sellable_wine": True,
+                   "vivino_wine_id": vid, "vivino_winery": c.get("winery"), "vivino_name": c.get("name"),
+                   "vivino_country": c.get("country"), "vivino_region": c.get("region"),
+                   "vivino_grapes": c.get("grapes") or None, "vivino_rating": c.get("rating"),
+                   "vivino_ratings_count": c.get("ratings_count"), "confidence": "high", "reason": "override"}
+            updated_matches[key] = {k: v for k, v in rec.items() if v is not None}
+            touched_scopes.add((key[0], "wine"))
     if not pending:
-        return {"pending": 0, "classified": 0, "matched": 0}
+        if touched_scopes:
+            _write_matches(data_dir, day, updated_matches, touched_scopes)
+        return {"pending": 0, "classified": 0, "matched": 0, "overridden": len(overridden)}
 
-    api_url = os.environ.get("BEWINE_LLM_URL", "https://api.openai.com/v1").strip()
-    model = os.environ.get("BEWINE_LLM_MODEL", "").strip()
-    api_key = os.environ.get("BEWINE_LLM_API_KEY") or os.environ.get("OPENAI_API_KEY")
-    if not model:
-        raise RuntimeError(
-            f"{len(pending)} new/changed wine listings need classification, but BEWINE_LLM_MODEL is not set. "
-            "Set BEWINE_LLM_URL, BEWINE_LLM_MODEL, and BEWINE_LLM_API_KEY (any OpenAI-compatible API)."
-        )
+    api_url, model, api_key = llm_config()
 
     all_queries: list[str] = []
     for _, listing, _ in pending:
         all_queries.extend(_candidate_queries(listing))
     cand_by_query = vivino.search_batch(all_queries, hits=8)
 
-    updated_matches = {k: dict(v) for k, v in matches.items()}
-    touched_scopes: set[tuple[str, str]] = set()
     classified = 0
     matched = 0
     failed_batches = 0
 
     chunks_data: list[tuple[int, list[tuple[tuple[str, str, str], dict[str, Any], str]], list[dict[str, Any]], dict[tuple[str, str], dict[int, dict[str, Any]]]]] = []
+    vetoed: dict[tuple[str, str], dict[int, str]] = {}  # candidates removed by a hard rule -> reason
+    listing_by: dict[tuple[str, str], dict[str, Any]] = {}
     for idx, i in enumerate(range(0, len(pending), batch_size)):
         chunk = pending[i : i + batch_size]
         batch_payload: list[dict[str, Any]] = []
@@ -179,6 +215,12 @@ def classify_pending_wines(
                 for h in cand_by_query.get(q, []):
                     if isinstance(h, dict) and h.get("id"):
                         cands_by_id.setdefault(int(h["id"]), h)
+            listing_by[(store, sku)] = listing
+            vetoed[(store, sku)] = {}
+            for cid in list(cands_by_id):
+                if why := rule_violation(listing, cands_by_id[cid]):
+                    vetoed[(store, sku)][cid] = why
+                    del cands_by_id[cid]
             allowed_cands[(store, sku)] = cands_by_id
             batch_payload.append(
                 {
@@ -254,9 +296,17 @@ def classify_pending_wines(
                     cand = allowed_cands[(st, sku)].get(int(vid))
                 except (TypeError, ValueError):
                     cand = None
+            reason = r.get("reason")
             if vid and not cand:
-                # Never accept hallucinated Vivino IDs not returned by Algolia search.
+                # Never accept hallucinated Vivino IDs not returned by Algolia search, nor vetoed ones.
+                try:
+                    reason = vetoed[(st, sku)].get(int(vid), reason)
+                except (TypeError, ValueError):
+                    pass
                 vid = None
+            lst = listing_by[(st, sku)]
+            if cand and r.get("confidence") != "high" and is_appellation_only(lst.get("title") or "", lst.get("brand")):
+                cand, reason = None, "appellation-only listing, match not high confidence"
 
             cand_grapes = cand.get("grapes") if cand and isinstance(cand.get("grapes"), list) else []
             raw_main_grape = r.get("main_grape")
@@ -290,7 +340,7 @@ def classify_pending_wines(
                 "style": r.get("style"),
                 "taste_note": r.get("taste_note"),
                 "confidence": r.get("confidence") or "medium",
-                "reason": r.get("reason"),
+                "reason": reason,
             }
             updated_matches[(st, "wine", sku)] = {k: v for k, v in rec.items() if v is not None}
             touched_scopes.add((st, "wine"))
@@ -299,23 +349,18 @@ def classify_pending_wines(
                 matched += 1
 
     if touched_scopes:
-        status_lines = [
-            {
-                "store": st,
-                "drink": dr,
-                "seen": sum(1 for k in updated_matches if (k[0], k[1]) == (st, dr)),
-            }
-            for st, dr in sorted(touched_scopes)
-        ]
-        write_daily_delta(
-            data_dir / "matches",
-            day,
-            updated_matches,
-            touched_scopes=touched_scopes,
-            status_lines=status_lines,
-        )
+        _write_matches(data_dir, day, updated_matches, touched_scopes)
 
-    return {"pending": len(pending), "classified": classified, "matched": matched, "failed_batches": failed_batches}
+    return {"pending": len(pending), "classified": classified, "matched": matched, "failed_batches": failed_batches,
+            "overridden": len(overridden)}
+
+
+def _write_matches(data_dir: Path, day: str, updated: dict, touched_scopes: set[tuple[str, str]]) -> None:
+    status_lines = [
+        {"store": st, "drink": dr, "seen": sum(1 for k in updated if (k[0], k[1]) == (st, dr))}
+        for st, dr in sorted(touched_scopes)
+    ]
+    write_daily_delta(data_dir / "matches", day, updated, touched_scopes=touched_scopes, status_lines=status_lines)
 
 
 def classify_main_grapes(
@@ -382,15 +427,7 @@ def classify_main_grapes(
     failed_batches = 0
 
     if pending_vids:
-        api_url = os.environ.get("BEWINE_LLM_URL", "https://api.openai.com/v1").strip()
-        model = os.environ.get("BEWINE_LLM_MODEL", "").strip()
-        api_key = os.environ.get("BEWINE_LLM_API_KEY") or os.environ.get("OPENAI_API_KEY")
-        if not model:
-            raise RuntimeError(
-                f"{len(pending_vids)} multi-grape Vivino wines need main_grape classification, "
-                "but BEWINE_LLM_MODEL is not set."
-            )
-
+        api_url, model, api_key = llm_config()
         chunks = [
             [blends_by_vid[v] for v in pending_vids[i : i + batch_size]]
             for i in range(0, len(pending_vids), batch_size)
