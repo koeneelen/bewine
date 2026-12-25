@@ -1,0 +1,114 @@
+{
+ "enriched": [
+  {
+   "store": "Aldi",
+   "url": "https://www.aldi.be/product/grande-alberone-primitivo-igt-puglia-0656.html",
+   "img": "https://prd.an-pcm.com/dam/products/pds-asset-migration/0656/be/0656_grande_alberone_primitivo_igt_puglia-kanjer-prim_23-5.png",
+   "p": {
+    "technicalArticleNumber": "A0656",
+    "LongName": "Grande Alberone Primitivo IGT Puglia 75 cl",
+    "brand": "",
+    "price": {
+     "basicPrice": 7.99
+    }
+   },
+   "eff": 7.99,
+   "promo": "",
+   "ends": "",
+   "qty": null,
+   "v": {
+    "score": 0.67,
+    "type": "Red",
+    "v_id": 7151891,
+    "v_name": "Grande Alberone Platinum Collection Primitivo",
+    "v_type": 1,
+    "rating": 4,
+    "nrat": 6498,
+    "region": "Puglia",
+    "grape_ids": [
+     92
+    ]
+   },
+   "ml": 750,
+   "per75": 7.99,
+   "norm75": 7.99,
+   "grapes": "Primitivo"
+  },
+  {
+   "store": "Aldi",
+   "url": "https://www.aldi.be/product/lalande-de-pomerol-chateau-chaigneau-4981.html",
+   "img": "https://prd.an-pcm.com/dam/products/01_alcoholic-beverages/01-03_wine/01-03-01_red-wine/be_lu/49810000/0/4981_lalande_de_pomerol_2023-kanjer-hln-gg-prim_26-1a.png",
+   "p": {
+    "technicalArticleNumber": "A4981",
+    "LongName": "Lalande de Pomerol 'Château Chaigneau' 75 cl",
+    "brand": "",
+    "price": {
+     "basicPrice": 9.99
+    }
+   },
+   "eff": 9.99,
+   "promo": "",
+   "ends": "",
+   "qty": null,
+   "v": {
+    "score": 0.8,
+    "type": "Red",
+    "v_id": 1221559,
+    "v_name": "Château Haut-Chaigneau Lalande-de-Pomerol",
+    "v_type": 1,
+    "rating": 4,
+    "nrat": 3930,
+    "region": "Lalande-de-Pomerol",
+    "grape_ids": [
+     3,
+     10
+    ],
+    "v_avg_eur": 43.56,
+    "be_median75": 25.33,
+    "be_offers": 8
+   },
+   "ml": 750,
+   "per75": 9.99,
+   "norm75": 9.99,
+   "grapes": "Cabernet Franc, Merlot"
+  },
+  {
+   "store": "Lidl",
+   "url": "https://www.lidl.be/p/nl-BE/martini-prosecco-doc/p10034352",
+   "img": "https://imgproxy-retcat.assets.schwarz/e7oNn7255a6opnB7_4ZfkQlHEr36EfpCwKqt6u7sdWw/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvaW50LzJFMjBENDkxNTU4OTgzOTQzMDY1NzIzNk/Q4QjQzNjIxM0VBMEFEREEyMUZENEVGQjM0QjM3NUE0QTE2RkE2QzAucG5n.png",
+   "p": {
+    "technicalArticleNumber": "L10034352",
+    "LongName": "MARTINI Prosecco DOC 75cl",
+    "brand": "MARTINI",
+    "price": {
+     "basicPrice": 9.99
+    }
+   },
+   "eff": 4.995,
+   "promo": "2 voor €9,99 (vanaf 26/12, enkel in de winkel)",
+   "ends": "",
+   "qty": 2,
+   "lidl_desc": "11,5% vol. - € 19,98 - € 9,99 voor 2 flessen - max.12 flessen per klant - € 5 per fles bij aankoop van 2 flessen - * Alcoholmisbruik schaadt de gezondheid.",
+   "v": {
+    "score": 1.0,
+    "type": "Sparkling",
+    "v_id": 1163785,
+    "v_name": "Martini Prosecco",
+    "v_type": 3,
+    "rating": 3.7,
+    "nrat": 15228,
+    "region": "Prosecco",
+    "grape_ids": [
+     1697
+    ]
+   },
+   "ml": 750,
+   "per75": 4.995,
+   "norm75": 9.99,
+   "grapes": "Glera"
+  }
+ ],
+ "wrong": [
+  "A4981"
+ ]
+}

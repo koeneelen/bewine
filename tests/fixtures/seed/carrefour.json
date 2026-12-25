@@ -1,0 +1,114 @@
+{
+ "enriched": [
+  {
+   "store": "Carrefour",
+   "url": "https://www.carrefour.be/nl/petit-chablis-victor-blachet-wit-75cl/07141616.html",
+   "img": "",
+   "p": {
+    "technicalArticleNumber": "CF07141616",
+    "LongName": "Petit Chablis Victor Blachet Wit 75cl",
+    "brand": "",
+    "price": {
+     "basicPrice": 9.99
+    }
+   },
+   "eff": 9.99,
+   "promo": "-10% voor 24",
+   "ends": "31/12/2027",
+   "qty": null,
+   "ml": 750,
+   "stock": "available",
+   "v": {
+    "score": 1.0,
+    "type": "White",
+    "v_id": 12994665,
+    "v_name": "Victor Blachet Grande Réserve Petit Chablis",
+    "v_type": 2,
+    "rating": 3.9,
+    "nrat": 153,
+    "region": "Petit Chablis",
+    "grape_ids": [
+     5
+    ]
+   },
+   "per75": 9.99,
+   "norm75": 9.99,
+   "grapes": "Chardonnay"
+  },
+  {
+   "store": "Carrefour",
+   "url": "https://www.carrefour.be/nl/san-pedro-chardonnay-wit-75cl/05119154.html",
+   "img": "https://cdn.carrefour.eu/420_05119154_T1.webp",
+   "p": {
+    "technicalArticleNumber": "CF05119154",
+    "LongName": "San Pedro Chardonnay Wit 75cl",
+    "brand": "Gato Negro",
+    "price": {
+     "basicPrice": 5.99
+    }
+   },
+   "eff": 3.99,
+   "promo": "2 + 1 gratis",
+   "ends": "05/01/2027",
+   "qty": 3,
+   "ml": 750,
+   "stock": "available",
+   "v": {
+    "score": 0.6,
+    "type": "White",
+    "v_id": 5956,
+    "v_name": "Gato Negro Chardonnay",
+    "v_type": 2,
+    "rating": 3.2,
+    "nrat": 8815,
+    "region": "Central Valley",
+    "grape_ids": [
+     5
+    ]
+   },
+   "per75": 3.99,
+   "norm75": 5.99,
+   "grapes": "Chardonnay"
+  },
+  {
+   "store": "Carrefour",
+   "url": "https://www.carrefour.be/nl/grande-arche-saint-emilion-grand-cru-75-cl/05056794.html",
+   "img": "",
+   "p": {
+    "technicalArticleNumber": "CF05056794",
+    "LongName": "Grande Arche Saint Emilion Grand Cru 75 cl",
+    "brand": "",
+    "price": {
+     "basicPrice": 14.99
+    }
+   },
+   "eff": 14.99,
+   "promo": "-10% voor 24",
+   "ends": "31/12/2027",
+   "qty": null,
+   "ml": 750,
+   "stock": "unavailable",
+   "v": {
+    "score": 0.86,
+    "type": "Red",
+    "v_id": 1138781,
+    "v_name": "Grande Arche Saint-Émilion Grand Cru",
+    "v_type": 1,
+    "rating": 3.7,
+    "nrat": 7694,
+    "region": "Saint-Émilion Grand Cru",
+    "grape_ids": [
+     3,
+     9,
+     10,
+     42,
+     2
+    ]
+   },
+   "per75": 14.99,
+   "norm75": 14.99,
+   "grapes": "Cabernet Franc, Malbec, Merlot, Petit Verdot, Cabernet Sauvignon"
+  }
+ ],
+ "wrong": []
+}

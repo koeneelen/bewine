@@ -1,0 +1,116 @@
+{
+ "enriched": [
+  {
+   "store": "Albert Heijn",
+   "url": "https://www.ah.be/producten/product/wi139788/fantini-puglia-primitivo",
+   "img": "https://static.ah.nl/dam/product/AHI_434d50303739373339?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+   "future": true,
+   "p": {
+    "technicalArticleNumber": "AH139788",
+    "LongName": "Fantini Puglia primitivo 0,75 l",
+    "brand": "",
+    "price": {
+     "basicPrice": 6.49
+    }
+   },
+   "eff": 3.99,
+   "promo": "voor 3.99 (vanaf maandag 28/12)",
+   "ends": "",
+   "qty": null,
+   "ml": 750,
+   "v": {
+    "score": 0.75,
+    "type": "Red",
+    "v_id": 1709031,
+    "v_name": "Fantini Fantini Primitivo Puglia",
+    "v_type": 1,
+    "rating": 3.6,
+    "nrat": 9477,
+    "region": "Puglia",
+    "grape_ids": [
+     92
+    ],
+    "v_avg_eur": 8.7
+   },
+   "per75": 3.99,
+   "norm75": 6.49,
+   "grapes": "Primitivo"
+  },
+  {
+   "store": "Albert Heijn",
+   "url": "https://www.ah.be/producten/product/wi30538/undurraga-cabernet-sauvignon",
+   "img": "https://static.ah.nl/dam/product/AHI_4354523130323037373234?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+   "future": false,
+   "p": {
+    "technicalArticleNumber": "AH30538",
+    "LongName": "Undurraga Cabernet sauvignon 0,75 l",
+    "brand": "",
+    "price": {
+     "basicPrice": 5.59
+    }
+   },
+   "eff": 2.79,
+   "promo": "1+1 gratis",
+   "ends": "",
+   "qty": 2,
+   "ml": 750,
+   "v": {
+    "score": 0.75,
+    "type": "Red",
+    "v_id": 1263785,
+    "v_name": "Undurraga Cabernet Sauvignon (U)",
+    "v_type": 1,
+    "rating": 3.4,
+    "nrat": 15864,
+    "region": "Central Valley",
+    "grape_ids": [
+     2
+    ],
+    "v_avg_eur": 15.31,
+    "be_median75": 16.57,
+    "be_offers": 2
+   },
+   "per75": 2.79,
+   "norm75": 5.59,
+   "grapes": "Cabernet Sauvignon"
+  },
+  {
+   "store": "Albert Heijn",
+   "url": "https://www.ah.be/producten/product/wi34376/spaanse-wijn-vino-tinto-dulce",
+   "img": "https://static.ah.nl/dam/product/AHI_4354523130313734333336?revLabel=1&rendition=200x200_WEBP&fileType=binary",
+   "future": false,
+   "p": {
+    "technicalArticleNumber": "AH34376",
+    "LongName": "Spaanse wijn vino tinto dulce 0,75 l",
+    "brand": "",
+    "price": {
+     "basicPrice": 3.99
+    }
+   },
+   "eff": 3.99,
+   "promo": "",
+   "ends": "",
+   "qty": null,
+   "ml": 750,
+   "v": {
+    "score": 0.6,
+    "type": "Red",
+    "v_id": 10629293,
+    "v_name": "Tres Amigos Semi Dulce Tinto",
+    "v_type": 1,
+    "rating": 3.5,
+    "nrat": 109,
+    "region": "Vino de España",
+    "grape_ids": [
+     88
+    ]
+   },
+   "per75": 3.99,
+   "norm75": 3.99,
+   "grapes": "Monastrell"
+  }
+ ],
+ "wrong": [
+  "AH34376"
+ ]
+}
