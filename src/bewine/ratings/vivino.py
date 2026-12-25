@@ -15,11 +15,10 @@ import urllib.request
 from functools import lru_cache
 from typing import Any
 
-USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/126.0.0.0 Safari/537.36"
-)
+USER_AGENT = "bewine/0.1 (+https://github.com/bewine)"
+# Vivino's public search-only Algolia key (shipped in its web bundle). vivino.com pages refuse
+# non-browser clients, so the key is not scraped; override with VIVINO_ALGOLIA_* if it changes.
+DEFAULT_ALGOLIA = ("9TAKGWJUXL", "60c11b2f1068885161d95ca068d3a6ae", "WINES_prod")
 
 ISO_COUNTRY_NAMES: dict[str, str] = {
     "al": "Albania",
@@ -188,15 +187,7 @@ def discover_algolia_config() -> tuple[str, str, str]:
     if app_id and api_key:
         return app_id, api_key, index_name
 
-    page = _http_get_text("https://www.vivino.com/explore", accept="text/html")
-    m_nav = re.search(r'src="(/packs/navigation-[a-f0-9]+\.js)"', page)
-    if not m_nav:
-        raise RuntimeError("Could not locate Vivino navigation bundle")
-    js = _http_get_text("https://www.vivino.com" + m_nav.group(1))
-    m_cfg = re.search(r'e\.default\("([A-Z0-9]+)","([a-f0-9]+)"\).*?initIndex\("([^"]+)"\)', js)
-    if not m_cfg:
-        raise RuntimeError("Could not extract public search index config from Vivino bundle")
-    return m_cfg.group(1), m_cfg.group(2), m_cfg.group(3)
+    return DEFAULT_ALGOLIA[0], DEFAULT_ALGOLIA[1], index_name
 
 
 def _headers(app_id: str, api_key: str) -> dict[str, str]:
