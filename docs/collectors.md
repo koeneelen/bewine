@@ -68,7 +68,7 @@ Example: "1+1 gratis" on a €9.98 bottle → `price_eur: 9.98`, `promo_type: "m
 
 | Store | Where the data is |
 |---|---|
-| Albert Heijn BE | web shop answers 403 to plain HTTP. The AH app API (`api.ah.be`) answers, but returns Dutch prices; see `docs/notes/ah-belgium.md`. |
+| Albert Heijn BE | web shop answers 403 to plain HTTP, but the AH API at `api.ah.be` with `X-Application: AHBEWEBSHOP` returns Belgian prices; a built-in collector is planned (see `docs/notes/ah-belgium.md`). |
 | Colruyt | `apip.colruyt.be ... product-search-prs`, needs the page's API key and cookies; per shop via `placeId`. |
 | Delhaize | Akamai-protected; GraphQL `GetCategoryProductSearch` from inside the page. |
 | Carrefour BE | SFCC `Search-ShowAjax?cgid=ros016009` (wine) and `ros016010` (bubbles) from inside the page. |
