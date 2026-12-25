@@ -1,15 +1,15 @@
 # Static Sites
 
-`sites/albertwine/` and `sites/beerculator/` are zero-build-step static sites sharing a common design system and chart/table renderer in `sites/shared/` via committed relative symlinks (`sites/<site>/shared -> ../shared`).
+`sites/bewine/` and `sites/beerculator/` are zero-build-step static sites sharing a common design system and chart/table renderer in `sites/shared/` via committed relative symlinks (`sites/<site>/shared -> ../shared`).
 
 ## Build and preview
 
 Generated JSON files under `sites/*/data/` are gitignored and built from `data/` on demand:
 
 ```sh
-albertwine build --site all
-albertwine serve --site wine --port 8000
-albertwine serve --site beer --port 8001
+bewine build --site all
+bewine serve --site wine --port 8000
+bewine serve --site beer --port 8001
 ```
 
 ## Contract rules

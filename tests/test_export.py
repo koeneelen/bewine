@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from albertwine.delta import write_daily_delta
-from albertwine.export_beer import build_beer_site
-from albertwine.export_wine import build_wine_site
-from albertwine.ratings import vivino
+from bewine.delta import write_daily_delta
+from bewine.export_beer import build_beer_site
+from bewine.export_wine import build_wine_site
+from bewine.ratings import vivino
 
 
 def test_wine_export_drops_unrated_and_keeps_gall_ah_separate(tmp_path: Path) -> None:

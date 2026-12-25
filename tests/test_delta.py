@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from albertwine.delta import (
+from bewine.delta import (
     check_shrink_guard,
     listing_identity_hash,
     replay_deltas,

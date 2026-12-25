@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 BEERCULATOR_DATA = ROOT / "sites" / "beerculator" / "data" / "beers.json"
-ALBERTWINE_DATA = ROOT / "sites" / "albertwine" / "data" / "wines-supermarkets.json"
+BEWINE_DATA = ROOT / "sites" / "bewine" / "data" / "wines-supermarkets.json"
 
 
 class _QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -220,7 +220,7 @@ def test_beerculator_detail_drawer_saves_and_removes_both_ah_packs_independently
         context.close()
 
 
-def test_albertwine_detail_drawer_saves_and_removes_other_shops_independently(browser_and_server):
+def test_bewine_detail_drawer_saves_and_removes_other_shops_independently(browser_and_server):
     browser, base_url = browser_and_server
     context = browser.new_context(viewport={"width": 1280, "height": 900})
     page = context.new_page()
@@ -268,7 +268,7 @@ def test_albertwine_detail_drawer_saves_and_removes_other_shops_independently(br
         page.clock.set_fixed_time("2026-12-04T17:59:00Z")
         page.route("**/data/wines*.json", lambda route: route.fulfill(json=fixed_wines))
         page.route("**/data/summary.json", lambda route: route.fulfill(json={}))
-        page.goto(f"{base_url}/albertwine/", wait_until="networkidle")
+        page.goto(f"{base_url}/bewine/", wait_until="networkidle")
         page.locator("[data-preset-id=all]").click()
         page.wait_for_selector("#wine-tbody tr")
 
@@ -358,7 +358,7 @@ def test_adding_gall_compares_baglio_at_the_selected_weeks_price(browser_and_ser
         ]
         page.route("**/data/wines*.json", lambda route: route.fulfill(json={"wines": wines}))
         page.route("**/data/summary.json", lambda route: route.fulfill(json={}))
-        page.goto(f"{base_url}/albertwine/", wait_until="networkidle")
+        page.goto(f"{base_url}/bewine/", wait_until="networkidle")
         page.locator("[data-preset-id=all]").click()
         page.locator("#country-dropdown-btn").click()
         page.locator('[data-focus-key="country:Italy"]').check()

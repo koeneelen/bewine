@@ -4,7 +4,7 @@ Structural design-token, separator, ownership, and data-schema gate across all s
 
 Enforces four deterministic structural contracts (no semantic heuristics):
 1. Closed design-token contract across `sites/shared/base.css` and every shared-system site
-   (sites that symlink `shared -> ../shared`, i.e. albertwine and beerculator):
+   (sites that symlink `shared -> ../shared`, i.e. bewine and beerculator):
    - Geometry tokens (--text-*, --radius-*, --space-*, --control-h) live ONLY in `sites/shared/base.css`.
    - Raw colour/shadow literals (#hex, rgb(), rgba()) live ONLY in per-site `styles/tokens.css`.
    - Zero raw font-size px, border-radius px, #hex, or rgb()/rgba() outside those contracts.

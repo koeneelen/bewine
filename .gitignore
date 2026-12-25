@@ -12,7 +12,7 @@ build/
 *.sqlite-shm
 .DS_Store
 node_modules/
-sites/albertwine/data/
+sites/bewine/data/
 sites/beerculator/data/
-.albertwine-cache/
+.bewine-cache/
 data/.locks/
