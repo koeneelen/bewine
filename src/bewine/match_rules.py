@@ -33,6 +33,7 @@ merlot cabernet sauvignon franc pinot noir grigio gris blanc chardonnay syrah sh
 malbec carmenere zinfandel sangiovese nero davola negroamaro montepulciano viognier riesling gewurztraminer
 chenin semillon muscat moscato verdejo albarino macabeo viura monastrell mourvedre cinsault carignan gamay
 crianza superieur villages sevre maine lie petit spumante frizzante dosage zero millesime vintage selection
+belgie belgique belgium hongarije hungary oostenrijk austria griekenland greece
 france italie italia italy espana spain spanje frankrijk italie portugal chile chili argentina argentinie
 australia australie usa california zuid afrika south africa duitsland germany
 """.split())

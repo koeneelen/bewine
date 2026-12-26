@@ -23,10 +23,10 @@ STORES: dict[str, Store] = {
     for s in (
         Store("aldi", "Aldi", "auto", False, "bewine.stores.be.aldi", "https://www.aldi.be"),
         Store("lidl", "Lidl", "auto", False, "bewine.stores.be.lidl", "https://www.lidl.be", min_ok=0, min_ratio=0.0),  # promos only: count swings
-        Store("ah", "Albert Heijn", "external", False, None, "https://www.ah.be"),
+        Store("ah", "Albert Heijn", "auto", False, "bewine.stores.be.ah", "https://www.ah.be"),
+        Store("carrefour", "Carrefour", "auto", False, "bewine.stores.be.carrefour", "https://www.carrefour.be"),
         Store("colruyt", "Colruyt", "external", True, None, "https://www.colruyt.be"),
         Store("delhaize", "Delhaize", "external", False, None, "https://www.delhaize.be"),
-        Store("carrefour", "Carrefour", "external", False, None, "https://www.carrefour.be"),
     )
 }
 KNOWN_STORES = set(STORES)

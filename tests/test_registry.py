@@ -19,9 +19,9 @@ def _args(tmp_path: Path, **kw) -> argparse.Namespace:
 
 def test_registry_ids():
     assert set(STORES) == {"aldi", "lidl", "ah", "colruyt", "delhaize", "carrefour"}
-    assert {k for k, s in STORES.items() if s.mode == "auto"} == {"aldi", "lidl"}
+    assert {k for k, s in STORES.items() if s.mode == "auto"} == {"aldi", "lidl", "ah", "carrefour"}
     assert STORES["colruyt"].branch_aware
-    assert stores_for_drink("wine") == ("aldi", "lidl")
+    assert stores_for_drink("wine") == ("aldi", "lidl", "ah", "carrefour")
 
 
 def test_collect_external_raises():
@@ -62,7 +62,7 @@ def test_collect_mode_auto_skips_external(monkeypatch, tmp_path):
     seen = []
     monkeypatch.setattr(cli, "collect_store", lambda store, drink="wine", **kw: seen.append(store) or [])
     cli.cmd_collect(_args(tmp_path, mode="auto", no_shrink_guard=True))
-    assert sorted(seen) == ["aldi", "lidl"]
+    assert sorted(seen) == ["ah", "aldi", "carrefour", "lidl"]
 
 
 def test_collect_all_invalid_rows_fails(monkeypatch, tmp_path):
