@@ -87,7 +87,7 @@ def multibuy_deal(label: str | None) -> tuple[int, Decimal] | None:
         return (x + y, Decimal(x) / Decimal(x + y)) if x and y else None
     if re.search(r"\b2e?d?e\s+gratis", low):
         return 2, Decimal("0.5")
-    if m := re.search(r"\b2e?d?e\s+(?:aan|à)\s+-?(\d+)\s*%", low):
+    if m := re.search(r"\b2e?d?e\s+(?:aan|à|tegen)\s+-?(\d+)\s*%", low):
         return 2, 1 - Decimal(int(m[1])) / 200
     return None
 
