@@ -25,7 +25,7 @@ STORES: dict[str, Store] = {
         Store("lidl", "Lidl", "auto", False, "bewine.stores.be.lidl", "https://www.lidl.be", min_ok=0, min_ratio=0.0),  # promos only: count swings
         Store("ah", "Albert Heijn", "auto", False, "bewine.stores.be.ah", "https://www.ah.be"),
         Store("carrefour", "Carrefour", "auto", False, "bewine.stores.be.carrefour", "https://www.carrefour.be"),
-        Store("colruyt", "Colruyt", "external", True, None, "https://www.colruyt.be"),
+        Store("colruyt", "Colruyt", "auto", True, "bewine.stores.be.colruyt", "https://www.colruyt.be"),
         Store("delhaize", "Delhaize", "auto", False, "bewine.stores.be.delhaize", "https://www.delhaize.be"),
     )
 }

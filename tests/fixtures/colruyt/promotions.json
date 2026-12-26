@@ -1,0 +1,147 @@
+{
+ "promotions": [
+  {
+   "promotionId": "100665COLR",
+   "commercialPromotionId": "100665",
+   "promotionKind": "promo_place",
+   "publicationStartDate": "2026-12-16",
+   "publicationEndDate": "2026-12-31",
+   "activeStartDate": "2026-12-16",
+   "activeEndDate": "2026-12-31",
+   "maxTimes": 1,
+   "benefit": [
+    {
+     "benefitPercentage": 20,
+     "minLimit": 3,
+     "maxLimit": 5,
+     "limitUnit": "S",
+     "sequence": 1
+    },
+    {
+     "benefitPercentage": 25,
+     "minLimit": 6,
+     "limitUnit": "S",
+     "sequence": 2
+    }
+   ],
+   "linkedProducts": [
+    {
+     "productId": 305100,
+     "technicalArticleNumber": "3711752"
+    },
+    {
+     "productId": 15450,
+     "technicalArticleNumber": "1636230"
+    },
+    {
+     "productId": 15920,
+     "technicalArticleNumber": "1458767"
+    },
+    {
+     "productId": 116457,
+     "technicalArticleNumber": "3007783"
+    },
+    {
+     "productId": 131520,
+     "technicalArticleNumber": "3190091"
+    },
+    {
+     "productId": 266067,
+     "technicalArticleNumber": "3653744"
+    },
+    {
+     "productId": 315490,
+     "technicalArticleNumber": "3745065"
+    },
+    {
+     "productId": 756473,
+     "technicalArticleNumber": "4531489"
+    },
+    {
+     "productId": 840646,
+     "technicalArticleNumber": "4684751"
+    },
+    {
+     "productId": 1261726,
+     "technicalArticleNumber": "4883926"
+    },
+    {
+     "productId": 1261732,
+     "technicalArticleNumber": "4883932"
+    },
+    {
+     "productId": 1261733,
+     "technicalArticleNumber": "4883933"
+    }
+   ],
+   "promotionType": "4",
+   "personalized": false
+  },
+  {
+   "promotionId": "100574COLR",
+   "commercialPromotionId": "100574",
+   "promotionKind": "promo_place",
+   "publicationStartDate": "2026-12-16",
+   "publicationEndDate": "2026-12-31",
+   "activeStartDate": "2026-12-16",
+   "activeEndDate": "2026-12-31",
+   "maxTimes": 1,
+   "benefit": [
+    {
+     "benefitPercentage": 25,
+     "minLimit": 2,
+     "limitUnit": "S",
+     "sequence": 1
+    }
+   ],
+   "linkedProducts": [
+    {
+     "productId": 1306,
+     "technicalArticleNumber": "17879"
+    },
+    {
+     "productId": 1304812,
+     "technicalArticleNumber": "4937052"
+    }
+   ],
+   "promotionType": "3",
+   "personalized": false,
+   "secondItemHalfPrice": true
+  },
+  {
+   "promotionId": "1807COLR",
+   "commercialPromotionId": "1807",
+   "promotionKind": "promo_place",
+   "publicationStartDate": "2026-12-17",
+   "publicationEndDate": "2026-12-31",
+   "activeStartDate": "2026-12-17",
+   "activeEndDate": "2026-12-31",
+   "maxTimes": 1,
+   "benefit": [
+    {
+     "benefitPercentage": 33.34,
+     "minLimit": 3,
+     "limitUnit": "S",
+     "sequence": 1
+    }
+   ],
+   "text": [
+    {
+     "textType": "P",
+     "text": "2+1",
+     "sequence": 1,
+     "position": "P",
+     "destination": "E"
+    }
+   ],
+   "linkedProducts": [
+    {
+     "productId": 83215,
+     "technicalArticleNumber": "2954520"
+    }
+   ],
+   "promotionType": "3",
+   "personalized": false
+  }
+ ]
+}
