@@ -2,6 +2,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+import pytest
+
 from bewine.schema import validate_listing
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,6 +80,7 @@ def test_aldi_lidl_matches_only():
 
 
 def test_delhaize_by_header_and_producer_check():
+    pytest.importorskip("openpyxl")  # one-off seed import; CI installs only pytest
     pairs = seed.from_delhaize_xlsx(FIX / "delhaize.xlsx")
     by = {lst["sku"]: (lst, m) for lst, m in pairs}
     assert set(by) == {"S2021072700313850097", "S2026071500979630000", "S2023041200695290000"}
