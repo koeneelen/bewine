@@ -152,13 +152,14 @@ export const CSV_COLUMNS = [
   ["Vivino rating", (w) => dec(w.rating > 0 ? w.rating : null, 1)],
   ["Ratings", (w) => (w.ratings_count > 0 ? w.ratings_count : "")],
   ["In stock", (w) => (w.in_stock === false ? "no" : "yes")],
-  ["Shop link", (w) => w.product_url],
-  ["Vivino link", (w) => (w.vivino_wine_id ? `https://www.vivino.com/w/${w.vivino_wine_id}` : "")],
+  ["Shop link", (w) => safeUrl(w.product_url) || ""],
+  ["Vivino link", (w) => (Number.isInteger(w.vivino_wine_id) ? `https://www.vivino.com/w/${w.vivino_wine_id}` : "")],
   ["Data from", (w, t, dates) => dates?.[w.store] || ""],
 ];
 
 function csvField(v) {
-  const s = v === null || v === undefined ? "" : String(v);
+  let s = v === null || v === undefined ? "" : String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; // Excel would read "-25% vanaf 6 st" or "=..." as a formula
   return /[;"\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
@@ -188,4 +189,16 @@ export function formatFreshLine(entries) {
     return e.stale ? `<span class="fresh-stale">${text}</span>` : text;
   });
   return `Prices from: ${parts.join(" / ")}`;
+}
+
+// Store-supplied links: only http(s), so a "javascript:" URL can never become a link.
+export function safeUrl(u) {
+  return typeof u === "string" && /^https?:\/\//i.test(u.trim()) ? u.trim() : null;
+}
+
+// A shared link may name countries/grapes that aren't in today's data; the page has one
+// picker each, so keep at most one known value.
+export function cleanFilters(f, rows) {
+  const known = (key, vals) => vals.filter((v) => rows.some((w) => w[key] === v)).slice(0, 1);
+  return { ...f, countries: known("country", f.countries || []), grapes: known("main_grape", f.grapes || []) };
 }

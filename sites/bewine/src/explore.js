@@ -3,7 +3,7 @@
 import { STORES, STORE_MAP, WINE_TYPES, getAmsterdamToday, formatReviews } from "./core.js";
 import {
   DEFAULT_FILTERS, EXPLORE_TYPES, parseQuery, toQuery, isPromoNow, shelfPer75, dealPer75, discountPct,
-  filterRows, sortRows, toCsv, freshness, formatFreshLine,
+  filterRows, sortRows, toCsv, freshness, formatFreshLine, safeUrl, cleanFilters,
 } from "./explore-core.js";
 
 const PAGE = 100;
@@ -56,7 +56,7 @@ function cell(w, i) {
     case 11: return `<td class="ex-num">${w.rating > 0 ? `${w.rating.toFixed(1)}★` : ""}</td>`;
     case 12: return `<td class="ex-num">${w.ratings_count > 0 ? formatReviews(w.ratings_count) : ""}</td>`;
     case 13: return `<td>${w.in_stock === false ? "Out" : "In"}</td>`;
-    case 14: return `<td class="ex-links">${w.product_url ? `<a href="${esc(w.product_url)}" rel="noopener" target="_blank">Shop</a>` : ""}${w.vivino_wine_id ? `<a href="https://www.vivino.com/w/${w.vivino_wine_id}" rel="noopener" target="_blank">Vivino</a>` : ""}</td>`;
+    case 14: return `<td class="ex-links">${safeUrl(w.product_url) ? `<a href="${esc(safeUrl(w.product_url))}" rel="noopener" target="_blank">Shop</a>` : ""}${Number.isInteger(w.vivino_wine_id) ? `<a href="https://www.vivino.com/w/${w.vivino_wine_id}" rel="noopener" target="_blank">Vivino</a>` : ""}</td>`;
     default: return "<td></td>";
   }
 }
@@ -182,6 +182,7 @@ async function main() {
   $("explore-count").textContent = "Loading…";
   const [winesRes, summaryRes] = await Promise.all([fetch("./data/wines-all.json"), fetch("./data/summary.json").catch(() => null)]);
   all = (await winesRes.json()).wines || [];
+  filters = cleanFilters(filters, all);
   summaryStores = summaryRes && summaryRes.ok ? (await summaryRes.json()).stores || {} : {};
   $("explore-fresh").innerHTML = formatFreshLine(freshness(summaryStores, today));
   renderFilters();

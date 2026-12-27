@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   DEFAULT_FILTERS, parseQuery, toQuery, isPromoNow, shelfPer75, dealPer75, discountPct,
-  filterRows, sortRows, toCsv, freshness, formatFreshLine,
+  filterRows, sortRows, toCsv, freshness, formatFreshLine, safeUrl, cleanFilters,
 } from "../src/explore-core.js";
 
 const TODAY = "2026-12-27";
@@ -111,4 +111,28 @@ test("formatFreshLine", () => {
   ]);
   assert.equal(line, 'Prices from: Delhaize 26/12 / <span class="fresh-stale">Colruyt 23/12</span>');
   assert.equal(formatFreshLine([]), "");
+});
+
+test("CSV cells that Excel would read as formulas stay text", () => {
+  const rows = [{ ...ROWS[0], title: "=1+1", discount_desc: "-25% vanaf 6 st" }];
+  const line = toCsv(rows, TODAY).slice(1).split("\r\n")[1];
+  assert.ok(line.startsWith("'=1+1;"), line);
+  assert.ok(line.includes(";'-25% vanaf 6 st;"), line);
+  assert.ok(line.includes(";6,74;"), "numbers untouched");
+});
+
+test("safeUrl only allows http(s)", () => {
+  assert.equal(safeUrl("https://www.delhaize.be/x"), "https://www.delhaize.be/x");
+  assert.equal(safeUrl("javascript:alert(1)"), null);
+  assert.equal(safeUrl(" JavaScript:alert(1)"), null);
+  assert.equal(safeUrl(undefined), null);
+  const csv = toCsv([{ ...ROWS[0], product_url: "javascript:alert(1)" }], TODAY);
+  assert.ok(!csv.includes("javascript:"));
+});
+
+test("cleanFilters drops countries and grapes that aren't in the data", () => {
+  const f = cleanFilters({ ...DEFAULT_FILTERS, countries: ["Narnia"], grapes: ["Tempranillo", "Nope"] }, ROWS);
+  assert.deepEqual(f.countries, []);
+  assert.deepEqual(f.grapes, ["Tempranillo"]);
+  assert.deepEqual(cleanFilters({ ...DEFAULT_FILTERS, countries: ["Spain", "Chile"] }, ROWS).countries, ["Spain"]);
 });
