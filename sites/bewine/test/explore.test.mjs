@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   DEFAULT_FILTERS, parseQuery, toQuery, isPromoNow, shelfPer75, dealPer75, discountPct,
-  filterRows, sortRows, toCsv, freshness,
+  filterRows, sortRows, toCsv, freshness, formatFreshLine,
 } from "../src/explore-core.js";
 
 const TODAY = "2026-12-27";
@@ -88,4 +88,26 @@ test("freshness marks stores older than 2 days", () => {
   const f = freshness({ delhaize: { last_updated: "2026-12-25" }, colruyt: { last_updated: "2026-12-24" } }, TODAY);
   assert.deepEqual(f.map((x) => [x.id, x.stale]), [["delhaize", false], ["colruyt", true]]);
   assert.deepEqual(freshness(undefined, TODAY), []);
+});
+
+test("explore page wiring", () => {
+  const html = readFileSync(new URL("../explore.html", import.meta.url), "utf8");
+  assert.match(html, /<script type="module" src="\.\/src\/explore\.js"><\/script>/);
+  for (const id of ["explore-filters", "explore-count", "explore-table", "explore-more", "explore-csv", "explore-fresh", "explore-empty"]) {
+    assert.ok(html.includes(`id="${id}"`), id);
+  }
+  assert.ok(html.includes("A Belgian fork of"));
+  assert.ok(!html.includes("\u00b7"));
+  const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(index.includes('href="./explore.html"'));
+  for (const page of [html, index]) assert.ok(page.includes("site-switch site-switch-mobile"), "phone-size switch");
+});
+
+test("formatFreshLine", () => {
+  const line = formatFreshLine([
+    { id: "delhaize", name: "Delhaize", date: "2026-12-26", stale: false },
+    { id: "colruyt", name: "Colruyt", date: "2026-12-23", stale: true },
+  ]);
+  assert.equal(line, 'Prices from: Delhaize 26/12 / <span class="fresh-stale">Colruyt 23/12</span>');
+  assert.equal(formatFreshLine([]), "");
 });

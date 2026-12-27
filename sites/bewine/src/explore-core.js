@@ -178,3 +178,14 @@ export function freshness(stores, today) {
     return { id: s.id, name: s.shortLabel, date, stale: dayDiff(date, today) > STALE_AFTER_DAYS };
   });
 }
+
+// "Prices from: Delhaize 26/12 / Colruyt 25/12" (HTML; stale stores in the warning style).
+export function formatFreshLine(entries) {
+  if (!entries?.length) return "";
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+  const parts = entries.map((e) => {
+    const text = `${esc(e.name)} ${e.date.slice(8, 10)}/${e.date.slice(5, 7)}`;
+    return e.stale ? `<span class="fresh-stale">${text}</span>` : text;
+  });
+  return `Prices from: ${parts.join(" / ")}`;
+}
