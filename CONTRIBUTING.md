@@ -18,7 +18,7 @@ Run the full verification suite:
 pytest
 bewine build --site all
 python3 scripts/check_tokens.py
-node --test sites/bewine/test/core.test.mjs
+node --test sites/bewine/test/core.test.mjs sites/bewine/test/explore.test.mjs
 ```
 
 ## Adding or fixing a store collector
