@@ -1,13 +1,13 @@
 # Scraped data (`data/`)
 
-The MIT licence in the repository root covers the source code only, not third-party retailer prices, product images, Vivino/Untappd ratings, or model-written tasting notes.
+The MIT licence in the repository root covers the source code only, not third-party retailer prices, product images, Vivino ratings, or model-written tasting notes.
 
 ## Daily delta format
 
 Daily scrapes are stored as immutable, sorted JSONL delta files:
 
-- `data/listings/YYYY/YYYY-MM-DD.jsonl` — supermarket and merchant product listings (wine and beer)
-- `data/matches/YYYY/YYYY-MM-DD.jsonl` — matched wine/beer identities and ratings
+- `data/listings/YYYY/YYYY-MM-DD.jsonl` — supermarket and merchant wine listings
+- `data/matches/YYYY/YYYY-MM-DD.jsonl` — Vivino matches and ratings
 
 Rules:
 
