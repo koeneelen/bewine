@@ -25,5 +25,5 @@ Never add code that disguises automation or gets past bot protection (TLS impers
 python -m pytest
 bewine build
 python scripts/check_tokens.py
-node --test sites/bewine/test/core.test.mjs sites/bewine/test/explore.test.mjs
+node --test sites/bewine/test/core.test.mjs sites/bewine/test/explore.test.mjs sites/bewine/test/xlsx.test.mjs
 ```

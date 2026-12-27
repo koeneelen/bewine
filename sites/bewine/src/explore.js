@@ -3,8 +3,9 @@
 import { STORES, STORE_MAP, WINE_TYPES, getAmsterdamToday, formatReviews } from "./core.js";
 import {
   DEFAULT_FILTERS, EXPLORE_TYPES, parseQuery, toQuery, isPromoNow, shelfPer75, dealPer75, discountPct,
-  filterRows, sortRows, toCsv, freshness, formatFreshLine, safeUrl, cleanFilters,
+  filterRows, sortRows, toCsv, freshness, formatFreshLine, safeUrl, cleanFilters, wineWorkbook,
 } from "./explore-core.js";
+import { buildXlsx } from "./xlsx.js";
 
 const PAGE = 100;
 const today = getAmsterdamToday();
@@ -167,14 +168,20 @@ function wire() {
     apply();
   });
   $("explore-more").addEventListener("click", () => { shown += PAGE; renderTable(); });
-  $("explore-csv").addEventListener("click", () => {
-    const dates = Object.fromEntries(Object.entries(summaryStores).map(([k, v]) => [k, v.last_updated]));
-    const blob = new Blob([toCsv(current, today, dates)], { type: "text/csv;charset=utf-8" });
-    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `bewine-${today}.csv` });
+  const dates = () => Object.fromEntries(Object.entries(summaryStores).filter(([, v]) => v?.last_updated).map(([k, v]) => [k, v.last_updated]));
+  const save = (blob, name) => {
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name });
     document.body.append(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $("explore-csv").addEventListener("click", () => {
+    save(new Blob([toCsv(current, today, dates())], { type: "text/csv;charset=utf-8" }), `bewine-${today}.csv`);
+  });
+  $("explore-xlsx").addEventListener("click", () => {
+    const bytes = buildXlsx(wineWorkbook(current, today, dates(), location.href));
+    save(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), `bewine-${today}.xlsx`);
   });
 }
 

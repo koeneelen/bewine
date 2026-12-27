@@ -202,3 +202,60 @@ export function cleanFilters(f, rows) {
   const known = (key, vals) => vals.filter((v) => rows.some((w) => w[key] === v)).slice(0, 1);
   return { ...f, countries: known("country", f.countries || []), grapes: known("main_grape", f.grapes || []) };
 }
+
+// Excel download: same rows as the table, real numbers, plus an "About" sheet.
+const XLSX_COLUMNS = [
+  ["Wine", 44, null, (w) => w.title],
+  ["Store", 11, null, (w) => STORE_MAP[w.store]?.label || w.store],
+  ["Colour", 10, null, (w) => typeLabel(w.wine_type)],
+  ["Country", 13, null, (w) => w.country],
+  ["Region", 18, null, (w) => w.region],
+  ["Grape", 20, null, (w) => w.main_grape],
+  ["Size (ml)", 9, "int", (w) => w.volume_ml || null],
+  ["Price", 10, "eur", (w) => w.price_eur || null],
+  ["Regular price", 12, "eur", (w) => (w.regular_price_eur > w.price_eur ? w.regular_price_eur : null)],
+  ["Promo", 22, null, (w, t) => (isPromoNow(w, t) ? w.discount_desc || w.multibuy_desc || "yes" : null)],
+  ["Promo ends", 11, null, (w, t) => (isPromoNow(w, t) ? w.bonus_end_date : null)],
+  ["Price per 75 cl", 13, "eur", (w) => shelfPer75(w)],
+  ["Deal per 75 cl", 13, "eur", (w, t) => dealPer75(w, t)],
+  ["Discount %", 11, "pct", (w, t) => discountPct(w, t) || null],
+  ["Vivino rating", 12, "rating", (w) => (w.rating > 0 ? w.rating : null)],
+  ["Ratings", 10, "int", (w) => (w.ratings_count > 0 ? w.ratings_count : null)],
+  ["In stock", 9, null, (w) => (w.in_stock === false ? "no" : "yes")],
+  ["Shop", 8, "link", (w) => (safeUrl(w.product_url) ? { url: safeUrl(w.product_url), text: "Shop" } : null)],
+  ["Vivino", 8, "link", (w) => (Number.isInteger(w.vivino_wine_id) ? { url: `https://www.vivino.com/w/${w.vivino_wine_id}`, text: "Vivino" } : null)],
+  ["Data from", 11, null, (w, t, dates) => dates?.[w.store] || null],
+];
+
+export function wineWorkbook(rows, today, dates = {}, pageUrl = "") {
+  const at = (label) => XLSX_COLUMNS.findIndex(([l]) => l === label);
+  const wines = {
+    name: "Wines",
+    columns: XLSX_COLUMNS.map(([label, width, style]) => ({ label, width, style })),
+    rows: rows.map((w) => XLSX_COLUMNS.map(([, , , get]) => get(w, today, dates) ?? null)),
+    freeze: true,
+    filter: true,
+    colorScales: [at("Discount %"), at("Vivino rating")],
+  };
+  const fresh = freshness(Object.fromEntries(Object.entries(dates).map(([k, v]) => [k, { last_updated: v }])), today);
+  const lines = [
+    ["bewine: Belgian supermarket wines rated on Vivino", "title"],
+    [`Downloaded ${today}, ${rows.length} wines.`],
+    [],
+    ["These filters on the website:", "bold"],
+    [pageUrl ? { url: pageUrl, text: pageUrl } : "(all wines)"],
+    [],
+    ["Prices from (store website, collected on):", "bold"],
+    ...fresh.map((f) => [`${f.name}: ${f.date.slice(8, 10)}/${f.date.slice(5, 7)}${f.stale ? " (older than 2 days)" : ""}`]),
+    [],
+    ["Columns", "bold"],
+    ["Price is the shelf price today; Regular price is shown when a promo lowers it."],
+    ["Deal per 75 cl is what one 75 cl bottle costs with the promo applied (multibuys spread over the bottles you must buy)."],
+    ["Discount % compares the deal price with the regular price. Vivino rating and Ratings come from vivino.com."],
+    ["Your local shop may not stock every bottle. Ratings are matched by name and can occasionally be wrong."],
+    [],
+    [{ url: "https://github.com/koeneelen/bewine", text: "A Belgian fork of Albert Wine (MIT), github.com/koeneelen/bewine" }],
+  ];
+  const about = { name: "About", columns: [{ label: "", width: 110 }], rows: lines.map(([v]) => [v ?? null]), rowStyles: lines.map(([, s]) => s) };
+  return [wines, about];
+}

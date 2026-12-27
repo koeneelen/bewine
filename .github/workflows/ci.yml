@@ -32,4 +32,4 @@ jobs:
         run: python3 scripts/check_tokens.py
 
       - name: Run frontend unit tests
-        run: node --test sites/bewine/test/core.test.mjs sites/bewine/test/explore.test.mjs
+        run: node --test sites/bewine/test/core.test.mjs sites/bewine/test/explore.test.mjs sites/bewine/test/xlsx.test.mjs

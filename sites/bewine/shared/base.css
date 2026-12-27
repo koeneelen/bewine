@@ -3511,3 +3511,18 @@ body.has-basket-dock .page {
 .explore-page .site-footer {
   color: var(--outer-muted);
 }
+
+.explore-downloads {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.explore-btn-primary {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--outer-ink-bright);
+}
+
+.explore-btn-primary:hover {
+  background: var(--wine-hover);
+}

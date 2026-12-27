@@ -93,7 +93,7 @@ test("freshness marks stores older than 2 days", () => {
 test("explore page wiring", () => {
   const html = readFileSync(new URL("../explore.html", import.meta.url), "utf8");
   assert.match(html, /<script type="module" src="\.\/src\/explore\.js"><\/script>/);
-  for (const id of ["explore-filters", "explore-count", "explore-table", "explore-more", "explore-csv", "explore-fresh", "explore-empty"]) {
+  for (const id of ["explore-filters", "explore-count", "explore-table", "explore-more", "explore-csv", "explore-xlsx", "explore-fresh", "explore-empty"]) {
     assert.ok(html.includes(`id="${id}"`), id);
   }
   assert.ok(html.includes("A Belgian fork of"));
