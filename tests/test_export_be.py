@@ -89,3 +89,12 @@ def test_aldi_two_pack_price_per_75cl(tmp_path):
     pack = next(r for r in aldi.parse_tiles(page, "red", today=date(2026, 12, 25)) if r["sku"] == "3001670")
     _, rows = _build(tmp_path, [pack], [_match("aldi", "3001670", 8)])
     assert rows[("aldi", "3001670")]["price_per_75cl_eur"] == 11.99
+
+
+def test_wines_all_includes_unrated(tmp_path):
+    summary, _ = _build(tmp_path, [{"store": "aldi", "sku": "1", "title": "Primitivo", "price_eur": 7.99, "volume_ml": 750},
+                                   {"store": "aldi", "sku": "2", "title": "Unknown red", "price_eur": 4.99, "volume_ml": 750}],
+                        [_match("aldi", "1", 7)])
+    rows = {str(r["sku"]): r for r in json.loads((tmp_path / "out" / "wines-all.json").read_text(encoding="utf-8"))["wines"]}
+    assert set(rows) == {"1", "2"} and rows["1"]["rating"] == 3.9 and "rating" not in rows["2"]
+    assert summary["all_skus"] == 2

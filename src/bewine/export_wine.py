@@ -401,11 +401,14 @@ def build_wine_site(
         "frontier_skus": len(tier1),
         "supermarket_skus": len(tier2),
         "extra_skus": len(ext_rows),
+        "all_skus": len(raw_rows),
     }
 
     atomic_write_json(out_dir / "wines-frontier.json", {"generated_at": now_iso, "wines": tier1}, compact=True)
     atomic_write_json(out_dir / "wines-supermarkets.json", {"generated_at": now_iso, "wines": tier2}, compact=True)
     atomic_write_json(out_dir / "wines-extra.json", {"generated_at": now_iso, "wines": ext_rows}, compact=True)
     atomic_write_json(out_dir / "wines.json", {"generated_at": now_iso, "wines": sup_rows}, compact=True)
+    # every active listing, rated or not: the Explore page and data downloads
+    atomic_write_json(out_dir / "wines-all.json", {"generated_at": now_iso, "wines": raw_rows}, compact=True)
     atomic_write_json(out_dir / "summary.json", summary, compact=False)
     return summary
