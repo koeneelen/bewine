@@ -13,7 +13,7 @@ dependencies = ["tzdata; sys_platform == 'win32'"]
 
 [project.optional-dependencies]
 pdf = ["pypdf>=4.0"]
-all = ["playwright>=1.48", "websockets>=13.0", "curl-cffi>=0.7", "pypdf>=4.0"]
+all = ["playwright>=1.48", "pypdf>=4.0"]
 dev = ["pytest>=8.0"]
 
 [project.scripts]
