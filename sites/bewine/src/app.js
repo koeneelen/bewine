@@ -5,6 +5,8 @@
  * - HiDPI Canvas + SVG band chart (`chart.js`)
  */
 
+import { formatFreshLine, freshness } from "./explore-core.js";
+import { getAmsterdamToday } from "./core.js";
 import {
   LOG_MIN_PRICE,
   PRICE_PRESETS,
@@ -2182,6 +2184,8 @@ async function init() {
     fetch("./data/summary.json").catch(() => null),
   ]);
   const summary = summaryRes && summaryRes.ok ? await summaryRes.json() : null;
+  const freshEl = document.getElementById("data-fresh");
+  if (freshEl) freshEl.innerHTML = formatFreshLine(freshness(summary?.stores, getAmsterdamToday()));
 
   if (frontierRes && frontierRes.ok) {
     const frontierJson = await frontierRes.json();

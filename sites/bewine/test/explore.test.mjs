@@ -100,6 +100,7 @@ test("explore page wiring", () => {
   assert.ok(!html.includes("\u00b7"));
   const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.ok(index.includes('href="./explore.html"'));
+  assert.ok(index.includes('id="data-fresh"'), "main page date line");
   for (const page of [html, index]) assert.ok(page.includes("site-switch site-switch-mobile"), "phone-size switch");
 });
 
