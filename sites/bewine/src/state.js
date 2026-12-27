@@ -1,5 +1,5 @@
 /**
- * Explicit finite state machine and pure reducer for Albert Wine.
+ * Explicit finite state machine and pure reducer for bewine.
  *
  * Enforced invariants:
  * - `selectedStores` is ALWAYS a non-empty subset of `catalog.availableStores`
@@ -18,7 +18,7 @@ import {
   STORES,
   canAddToAhBasket,
   findSavedKeyForWine,
-  getAmsterdamToday,
+  getBrusselsToday,
   getListingKey,
   getListingUrlKey,
   getSavedTillPrice,
@@ -50,7 +50,7 @@ export function safeHttpUrl(url) {
   if (!url || typeof url !== "string") return null;
   try {
     const origin =
-      typeof window !== "undefined" && window.location ? window.location.origin : "https://bewine.jjpcodes.com";
+      typeof window !== "undefined" && window.location ? window.location.origin : "https://koeneelen.github.io";
     const parsed = new URL(url, origin);
     if (parsed.protocol === "https:" || parsed.protocol === "http:") {
       return parsed.href;
@@ -641,10 +641,10 @@ export function reduce(state, action) {
       }
       const key = action.key || getListingKey(w);
       if (!key) return state;
-      const todayNl = action.todayNl || getAmsterdamToday();
+      const todayLocal = action.todayLocal || getBrusselsToday();
       // Always record today's till price for this shop and SKU, whichever week the chart is showing
       const raw = state.catalog.byListingId?.get(key) || w;
-      const resolvedToday = raw ? resolveActivePricing(raw, todayNl, "current") : null;
+      const resolvedToday = raw ? resolveActivePricing(raw, todayLocal, "current") : null;
       const next = new Map(state.savedWines);
       next.set(key, {
         key,
@@ -654,7 +654,7 @@ export function reduce(state, action) {
         wine_type: raw?.wine_type || w?.wine_type || null,
         product_url: raw?.product_url || raw?.ah_url || w?.buy_url || null,
         saved_price_eur: getSavedTillPrice(resolvedToday || w),
-        saved_at: todayNl,
+        saved_at: todayLocal,
       });
       return { ...state, savedWines: next };
     }

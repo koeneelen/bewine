@@ -1,5 +1,5 @@
 /**
- * Pure domain core for Albert Wine (zero DOM dependencies, zero raw colours).
+ * Pure domain core for bewine (zero DOM dependencies, zero raw colours).
  *
  * Single source of truth for:
  * - Eligibility & volume validation (375 ml to 1500 ml + 3 L box wines)
@@ -55,7 +55,7 @@ export const PRICE_PRESETS = [
   { id: "all", label: "All", min: null, max: null },
 ];
 
-// Plain-English style labels accepted by Josh.
+// Plain-English style labels (from upstream Albert Wine).
 // Uses explicit `w.style_id` from frontier-model classification when present,
 // falling back to Vivino taste scores only when `style_id` is absent.
 function matchStyle(w, id, fallbackFn) {
@@ -353,7 +353,7 @@ export function isAhProductUrl(w) {
   const raw = w?.buy_url || w?.product_url || w?.ah_url || "";
   if (!raw || typeof raw !== "string") return false;
   try {
-    const host = new URL(raw, "https://bewine.jjpcodes.com").hostname.toLowerCase();
+    const host = new URL(raw, "https://koeneelen.github.io").hostname.toLowerCase();
     return host === "ah.nl" || host.endsWith(".ah.nl");
   } catch {
     return false;
@@ -405,9 +405,9 @@ export function getWineTypeMeta(id) {
   return WINE_TYPES[0];
 }
 
-export function getAmsterdamToday() {
+export function getBrusselsToday() {
   return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Europe/Amsterdam",
+    timeZone: "Europe/Brussels",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
@@ -415,13 +415,13 @@ export function getAmsterdamToday() {
 }
 
 /**
- * Re-evaluate offer start/end dates dynamically in Europe/Amsterdam time.
+ * Re-evaluate offer start/end dates dynamically in Europe/Brussels time.
  * Enforces BOTH `bonus_start_date` and `bonus_end_date` (as well as
  * `upcoming_bonus.start_date` and `upcoming_bonus.end_date`) so expired
  * discounts or stale preview snapshots never apply.
  */
-export function getNextWeekMonday(todayNl = getAmsterdamToday()) {
-  const [y, m, d] = String(todayNl).split("-").map(Number);
+export function getNextWeekMonday(todayLocal = getBrusselsToday()) {
+  const [y, m, d] = String(todayLocal).split("-").map(Number);
   const dt = new Date(Date.UTC(y, (m || 1) - 1, d || 1));
   const dow = dt.getUTCDay(); // 0=Sun, 1=Mon ... 6=Sat
   const daysToMon = dow === 0 ? 1 : 8 - dow;
@@ -429,7 +429,7 @@ export function getNextWeekMonday(todayNl = getAmsterdamToday()) {
   return dt.toISOString().slice(0, 10);
 }
 
-export function resolveActivePricing(w, todayNl = getAmsterdamToday(), bonusMode = "current") {
+export function resolveActivePricing(w, todayLocal = getBrusselsToday(), bonusMode = "current") {
   const regular =
     w.regular_price_eur ??
     (w.price_was_eur && w.price_was_eur > w.price_eur ? w.price_was_eur : w.price_eur);
@@ -444,8 +444,8 @@ export function resolveActivePricing(w, todayNl = getAmsterdamToday(), bonusMode
     elig === "GALL_CARD" || elig === "CARD_ONLY" || (w.card_price_eur != null && !w.is_offer);
   const isOnlineOnly = elig === "ONLINE_ONLY" || Boolean(w.is_online_only_offer);
 
-  const isFuture = Boolean(start && start > todayNl);
-  const isExpired = Boolean(end && end < todayNl);
+  const isFuture = Boolean(start && start > todayLocal);
+  const isExpired = Boolean(end && end < todayLocal);
   const isActive = !isFuture && !isExpired;
   const hasDrop = promo != null && regular != null && promo < regular - 0.001;
 
@@ -460,7 +460,7 @@ export function resolveActivePricing(w, todayNl = getAmsterdamToday(), bonusMode
   let multibuy_effective_unit_eur = null;
 
   // Discard expired upcoming_bonus snapshots immediately
-  if (upcoming_bonus && upcoming_bonus.end_date && upcoming_bonus.end_date < todayNl) {
+  if (upcoming_bonus && upcoming_bonus.end_date && upcoming_bonus.end_date < todayLocal) {
     upcoming_bonus = null;
   }
 
@@ -490,8 +490,8 @@ export function resolveActivePricing(w, todayNl = getAmsterdamToday(), bonusMode
   }
 
   // Promote upcoming_bonus to active offer ONLY if today is within [start_date, end_date]
-  if (upcoming_bonus && upcoming_bonus.start_date && upcoming_bonus.start_date <= todayNl) {
-    const upExpired = Boolean(upcoming_bonus.end_date && upcoming_bonus.end_date < todayNl);
+  if (upcoming_bonus && upcoming_bonus.start_date && upcoming_bonus.start_date <= todayLocal) {
+    const upExpired = Boolean(upcoming_bonus.end_date && upcoming_bonus.end_date < todayLocal);
     if (!upExpired && !is_offer && regular != null && upcoming_bonus.price_eur < regular - 0.001) {
       price_eur = upcoming_bonus.price_eur;
       price_was_eur = regular;
@@ -502,7 +502,7 @@ export function resolveActivePricing(w, todayNl = getAmsterdamToday(), bonusMode
   }
 
   if (bonusMode === "next_week") {
-    const nextMonday = getNextWeekMonday(todayNl);
+    const nextMonday = getNextWeekMonday(todayLocal);
     if (upcoming_bonus && regular != null && upcoming_bonus.price_eur < regular - 0.001) {
       price_eur = upcoming_bonus.price_eur;
       price_was_eur = regular;
@@ -679,7 +679,7 @@ export function isSavedWineCheaperNow(w, savedMap, catalog = null) {
   return savedPrice != null && currentTill != null && currentTill < savedPrice - 0.005;
 }
 
-export function computeSavedSummary(state, todayNl = getAmsterdamToday()) {
+export function computeSavedSummary(state, todayLocal = getBrusselsToday()) {
   const savedMap = state.savedWines;
   if (!savedMap || savedMap.size === 0) {
     return {
@@ -706,8 +706,8 @@ export function computeSavedSummary(state, todayNl = getAmsterdamToday()) {
 
   for (const [key, meta] of savedMap.entries()) {
     const raw = resolveSavedListingRaw(key, meta, state.catalog);
-    const wNow = raw ? resolveActivePricing(raw, todayNl, "current") : null;
-    const wNext = raw ? resolveActivePricing(raw, todayNl, "next_week") : null;
+    const wNow = raw ? resolveActivePricing(raw, todayLocal, "current") : null;
+    const wNext = raw ? resolveActivePricing(raw, todayLocal, "next_week") : null;
 
     const inSelectedStores = Boolean(wNow && selectedStores.has(wNow.store));
 
@@ -806,13 +806,13 @@ let savedSumCacheKey = "";
 let savedSumMapRef = null;
 let savedSumValue = null;
 
-export function getCachedSavedSummary(state, todayNl = getAmsterdamToday()) {
+export function getCachedSavedSummary(state, todayLocal = getBrusselsToday()) {
   const storesKey = [...(state.selectedStores || [])].sort().join(",");
-  const cacheKey = `${state.catalog.version}|${todayNl}|${storesKey}`;
+  const cacheKey = `${state.catalog.version}|${todayLocal}|${storesKey}`;
   if (savedSumValue && savedSumCacheKey === cacheKey && savedSumMapRef === state.savedWines) {
     return savedSumValue;
   }
-  const value = computeSavedSummary(state, todayNl);
+  const value = computeSavedSummary(state, todayLocal);
   savedSumCacheKey = cacheKey;
   savedSumMapRef = state.savedWines;
   savedSumValue = value;
@@ -948,7 +948,7 @@ function matchesBonus(w, bonusMode) {
 let vmCacheKey = "";
 let vmCacheValue = null;
 
-export function getViewModelCacheKey(state, todayNl = getAmsterdamToday()) {
+export function getViewModelCacheKey(state, todayLocal = getBrusselsToday()) {
   const storesKey = [...state.selectedStores].sort().join(",");
   const countriesKey = [...(state.selectedCountries || [])].sort().join(",");
   const regionsKey = [...(state.selectedRegions || [])].sort().join(",");
@@ -959,7 +959,7 @@ export function getViewModelCacheKey(state, todayNl = getAmsterdamToday()) {
       : "";
   return [
     state.catalog.version,
-    todayNl,
+    todayLocal,
     state.wineType,
     state.styleId,
     state.bonusMode,
@@ -975,10 +975,10 @@ export function getViewModelCacheKey(state, todayNl = getAmsterdamToday()) {
   ].join("|");
 }
 
-export function getCachedViewModel(state, todayNl = getAmsterdamToday()) {
-  const key = getViewModelCacheKey(state, todayNl);
+export function getCachedViewModel(state, todayLocal = getBrusselsToday()) {
+  const key = getViewModelCacheKey(state, todayLocal);
   if (key === vmCacheKey && vmCacheValue) return vmCacheValue;
-  const vm = computeViewModel(state, todayNl);
+  const vm = computeViewModel(state, todayLocal);
   vmCacheKey = key;
   vmCacheValue = vm;
   return vm;
@@ -1004,7 +1004,7 @@ function buildSortedFacetOptions(countsMap, selectedSet) {
     .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
 }
 
-export function computeViewModel(state, todayNl = getAmsterdamToday()) {
+export function computeViewModel(state, todayLocal = getBrusselsToday()) {
   const allWines = state.catalog.wines;
   const bonusMode = state.bonusMode || "all";
   const selectedStores = state.selectedStores;
@@ -1013,7 +1013,7 @@ export function computeViewModel(state, todayNl = getAmsterdamToday()) {
   const selectedGrapes = state.selectedGrapes || new Set();
 
   const hasExtraStores = [...selectedStores].some((id) => getStoreMeta(id).group !== "supermarket");
-  const resolvedAll = allWines.map((w) => resolveActivePricing(w, todayNl, bonusMode));
+  const resolvedAll = allWines.map((w) => resolveActivePricing(w, todayLocal, bonusMode));
 
   const styleDefs = STYLE_FILTERS[state.wineType] || STYLE_FILTERS.red;
   const activeStyleDef = styleDefs.find((d) => d.id === state.styleId) || styleDefs[0];
@@ -1284,7 +1284,7 @@ export function computeViewModel(state, todayNl = getAmsterdamToday()) {
       if (!raw || !selectedStores.has(raw.store)) continue;
       const lid = getListingKey(raw);
       if (!lid || plottedKeys.has(lid)) continue;
-      const resolved = resolveActivePricing(raw, todayNl, bonusMode);
+      const resolved = resolveActivePricing(raw, todayLocal, bonusMode);
       if (!isChartEligible(resolved) || resolved.wine_type !== state.wineType) continue;
       if (
         !activeStyleDef.match(resolved) ||

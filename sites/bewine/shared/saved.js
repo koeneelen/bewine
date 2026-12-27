@@ -1,6 +1,6 @@
 /**
  * Shared first-party chunked cookie storage and exact-listing lookup helpers
- * for Albert Wine (`aw_saved_*`) and Beerculator (`bc_saved_*`).
+ * for bewine (storage keys keep upstream's `aw_saved_*` prefix).
  */
 
 export const SAVED_COOKIE_CHUNK_LEN = 3500;

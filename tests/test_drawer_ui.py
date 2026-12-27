@@ -10,7 +10,6 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-BEERCULATOR_DATA = ROOT / "sites" / "beerculator" / "data" / "beers.json"
 BEWINE_DATA = ROOT / "sites" / "bewine" / "data" / "wines-supermarkets.json"
 
 

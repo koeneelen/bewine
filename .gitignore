@@ -13,7 +13,6 @@ build/
 .DS_Store
 node_modules/
 sites/bewine/data/
-sites/beerculator/data/
 .bewine-cache/
 data/.locks/
 incoming/_done/

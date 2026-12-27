@@ -1,6 +1,6 @@
 // Explore page: wires explore-core.js (pure, tested) to explore.html.
 
-import { STORES, STORE_MAP, WINE_TYPES, getAmsterdamToday, formatReviews } from "./core.js";
+import { STORES, STORE_MAP, WINE_TYPES, getBrusselsToday, formatReviews } from "./core.js";
 import {
   DEFAULT_FILTERS, EXPLORE_TYPES, parseQuery, toQuery, isPromoNow, shelfPer75, dealPer75, discountPct,
   filterRows, sortRows, toCsv, freshness, formatFreshLine, safeUrl, cleanFilters, wineWorkbook,
@@ -8,7 +8,7 @@ import {
 import { buildXlsx } from "./xlsx.js";
 
 const PAGE = 100;
-const today = getAmsterdamToday();
+const today = getBrusselsToday();
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const money = (n) => (n > 0 ? `€${n.toFixed(2)}` : "");

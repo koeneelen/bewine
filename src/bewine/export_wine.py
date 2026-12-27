@@ -147,7 +147,7 @@ def build_wine_site(
     out_dir: Path | None = None,
     today_nl: str | None = None,
 ) -> dict[str, Any]:
-    """Replay `data/listings` + `data/matches` and write Albert Wine static JSON."""
+    """Replay `data/listings` + `data/matches` and write the bewine static JSON."""
     data_dir = data_dir or default_data_dir()
     out_dir = out_dir or (default_repo_root() / "sites" / "bewine" / "data")
     today_nl = today_nl or brussels_today()

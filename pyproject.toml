@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "bewine"
 version = "0.1.0"
-description = "Pareto-frontier supermarket wine and beer price vs rating trackers (Albert Wine & Beerculator)"
+description = "Belgian supermarket wines rated on Vivino: price vs rating chart, explorer and data (fork of Albert Wine)"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.9"

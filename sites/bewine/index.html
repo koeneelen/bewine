@@ -185,7 +185,7 @@
 
     <!-- Inline retryable error notice for extra shops -->
     <aside class="inline-error-banner" id="extra-error-banner" hidden role="alert">
-      <span id="extra-error-text">Could not load wholesale and specialist shops.</span>
+      <span id="extra-error-text">Could not load more shops.</span>
       <button type="button" class="btn-quiet" id="extra-retry-btn">Retry</button>
     </aside>
 
@@ -212,25 +212,25 @@
         />
       </div>
 
-      <!-- Price range + Bonus controls beneath the chart X-axis -->
+      <!-- Price range + promo controls beneath the chart X-axis -->
       <div class="window-strip" id="window-strip">
         <div class="window-row-price" id="window-row-price">
           <div class="seg-group preset-group" id="preset-group" role="group" aria-label="Price range"></div>
         </div>
 
-        <div class="seg-group bonus-group" id="bonus-group" role="group" aria-label="Bonus week">
+        <div class="seg-group bonus-group" id="bonus-group" role="group" aria-label="Promo week">
           <button type="button" class="seg-btn active" id="bonus-this-week" data-bonus="current" aria-pressed="true">
             <span class="bonus-dot" aria-hidden="true"></span>
-            <span>This week's Bonus</span>
+            <span>This week's promos</span>
           </button>
           <button type="button" class="seg-btn" id="bonus-next-week" data-bonus="next_week" aria-pressed="false">
-            <span>Next week's Bonus</span>
+            <span>Next week's promos</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Explicit preview banner when viewing next week's Bonus offers -->
+    <!-- Explicit preview banner when viewing next week's promos -->
     <aside class="preview-banner" id="next-week-banner" hidden aria-live="polite">
       <span id="next-week-banner-text"></span>
       <button type="button" class="btn-quiet" id="next-week-exit-btn">Back to this week</button>
@@ -287,7 +287,7 @@
   </div>
 
   <!-- Quiet floating AH basket dock (hidden when 0 bottles picked) -->
-  <div class="basket-dock" id="basket-dock" hidden role="region" aria-label="Albert Heijn basket selection">
+  <div class="basket-dock" id="basket-dock" hidden role="region" aria-label="Basket selection">
     <div class="basket-dock-info">
       <strong id="basket-count-label">0 AH bottles</strong>
       <span id="basket-total-label">€0.00</span>

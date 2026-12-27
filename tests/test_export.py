@@ -1,4 +1,4 @@
-"""End-to-end exporter tests for Albert Wine and Beerculator."""
+"""End-to-end exporter tests for the bewine static JSON."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 /**
  * Shared interactive log-price SVG + HiDPI Canvas band chart
- * for Albert Wine and Beerculator.
+ * for the bewine site.
  *
  * Strictly zero raw colour / px literals: every colour and typographic token
  * is read via getComputedStyle() from sites/shared/base.css and the site's
@@ -385,7 +385,7 @@ export function createBandChart({
     const getOtherStores = opts.getOtherStores || ((w) => w.otherStores);
     const isNextWeekPreview = opts.isNextWeekPreview || ((w) => Boolean(w.is_next_week_preview));
     const getMultibuyDesc = opts.getMultibuyDesc || ((w) => w.multibuy_desc);
-    const offerWord = opts.getOfferWord ? opts.getOfferWord(vm) : "Bonus";
+    const offerWord = opts.getOfferWord ? opts.getOfferWord(vm) : "Promo";
 
     if (items.length === 1) {
       const it = items[0];

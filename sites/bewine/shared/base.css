@@ -1,5 +1,5 @@
 /* Shared layout, typography, spacing, radii, and component stylesheet
- * for Albert Wine and Beerculator.
+ * for the bewine site.
  *
  * Non-colour geometry tokens live here (strictly 5 font sizes, 3 box radii + pill,
  * 6 spacing steps, 1 control height). Colour/shadow tokens live in each site's
@@ -2480,7 +2480,7 @@ body.has-basket-dock .page {
   text-align: right;
 }
 
-/* Shared drawer comparison table (Beerculator packs / Albert Wine other shops) */
+/* Shared drawer comparison table (other shops for the same wine) */
 .drawer-shops-wrap[hidden] {
   display: none;
 }

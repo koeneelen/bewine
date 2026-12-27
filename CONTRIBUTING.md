@@ -1,29 +1,35 @@
 # Contributing
 
-Contributions are welcome, especially store collector fixes, new retailers, and frontend improvements.
+Contributions are welcome: store collector fixes, new Belgian retailers, better wine matching and frontend
+improvements.
 
 ## Local setup
 
 ```sh
-python3 -m venv .venv && . .venv/bin/activate
+python -m venv .venv
+.venv\Scripts\activate        # Windows; on Linux/macOS: . .venv/bin/activate
 pip install -e ".[dev]"
-bewine build --site all
+bewine build
+bewine serve --port 8000
 ```
 
 ## Before opening a pull request
 
-Run the full verification suite:
-
 ```sh
 pytest
-bewine build --site all
-python3 scripts/check_tokens.py
+bewine build
+python scripts/check_tokens.py
 node --test sites/bewine/test/core.test.mjs sites/bewine/test/explore.test.mjs sites/bewine/test/xlsx.test.mjs
 ```
 
-## Adding or fixing a store collector
+## Adding or fixing a store
 
-1. Keep core NL collectors on the Python standard library wherever possible.
-2. Return normalized listing dicts from your store module and wire it into `src/bewine/stores/nl/__init__.py` or `src/bewine/stores/gb/__init__.py`.
-3. Never commit built `sites/*/data/*.json`, SQLite caches, credentials, or raw HTML dumps.
-4. Keep frontend geometry tokens in `sites/shared/base.css`, per-site colours in `sites/<site>/styles/tokens.css`, and avoid middot (`·`) separators in UI source or generated metadata fields.
+1. Built-in collectors live in `src/bewine/stores/be/<store>.py`, use the Python standard library, and are
+   registered in `src/bewine/stores/registry.py`. See `docs/collectors.md`.
+2. A store whose website blocks automated requests is delivered as an external collector: write JSONL files to
+   `incoming/<store>/` and run `bewine ingest`. Never add code that disguises automation or gets past bot
+   protection.
+3. Never commit built `sites/*/data/*.json`, caches, credentials, personal paths or raw HTML dumps (small test
+   fixtures under `tests/fixtures/` are fine).
+4. Keep geometry tokens in `sites/bewine/shared/base.css`, colours in `sites/bewine/styles/tokens.css`, and
+   avoid middot (`·`) separators in UI source or generated metadata fields.

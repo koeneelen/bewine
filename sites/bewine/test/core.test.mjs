@@ -557,14 +557,14 @@ test("Saved wines track exact shop+SKU till price, separate Bonus from drops, an
 
   let st = makeStateWithWines([ahBonus, gallSameRegular, gallMultibuy, ahNextWeek]);
   // Save while on Bonus at €11.99 -> stores exact listing key "ah:101" and till price €11.99
-  st = reduce(st, { type: "TOGGLE_SAVED", wine: ahBonus, todayNl: "2026-12-03" });
+  st = reduce(st, { type: "TOGGLE_SAVED", wine: ahBonus, todayLocal: "2026-12-03" });
   const k1 = getListingKey(ahBonus);
   assert.equal(k1, "ah:101");
   assert.equal(st.savedWines.get(k1).saved_price_eur, 11.99);
   assert.equal(getSavedTillPrice(ahBonus), 11.99);
 
-  st = reduce(st, { type: "TOGGLE_SAVED", wine: gallMultibuy, todayNl: "2026-12-03" });
-  st = reduce(st, { type: "TOGGLE_SAVED", wine: ahNextWeek, todayNl: "2026-12-03" });
+  st = reduce(st, { type: "TOGGLE_SAVED", wine: gallMultibuy, todayLocal: "2026-12-03" });
+  st = reduce(st, { type: "TOGGLE_SAVED", wine: ahNextWeek, todayLocal: "2026-12-03" });
 
   // Active Bonus (€11.99 vs €15.99 regular) belongs in cheaper_now; next week & multibuy stay in Saved
   const sum = computeSavedSummary(st, "2026-12-03");

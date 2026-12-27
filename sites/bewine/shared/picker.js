@@ -1,5 +1,5 @@
 /**
- * Shared multi-select facet picker renderer (Country, Grape, etc.) for Albert Wine and Beerculator.
+ * Shared multi-select facet picker renderer (Country, Grape, etc.) for the bewine site.
  * Reuses the `.store-dropdown-panel` / `.store-dd-*` design system from `sites/shared/base.css`.
  */
 

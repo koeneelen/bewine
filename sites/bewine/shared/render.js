@@ -1,5 +1,5 @@
 /**
- * Shared typed DOM/HTML builders for Albert Wine and Beerculator.
+ * Shared typed DOM/HTML builders for the bewine site.
  * Owns bottle thumbnails, normalized price blocks, shop cells, desktop table rows,
  * mobile cards, cluster sheet items, search items, and drawer KV / alternative rows.
  * Single-field typed inputs make mixed-field labels and separator slop impossible by construction.
@@ -30,7 +30,7 @@ export function buildHeartBtnHtml({
 export function buildChartLegendHtml({
   topCount = 0,
   offerCount = 0,
-  offerLabel = "Bonus",
+  offerLabel = "Promo",
   notBestValueCount = 0,
   savedCount = 0,
   savedCheaperCount = 0,

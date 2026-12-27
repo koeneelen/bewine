@@ -6,7 +6,7 @@
  */
 
 import { formatFreshLine, freshness } from "./explore-core.js";
-import { getAmsterdamToday } from "./core.js";
+import { getBrusselsToday } from "./core.js";
 import {
   LOG_MIN_PRICE,
   PRICE_PRESETS,
@@ -169,7 +169,7 @@ async function ensureExtraWinesLoaded() {
       dispatch({
         type: "EXTRA_LOAD_STATE",
         status: "error",
-        error: `Could not load wholesale and specialist shops (${err.message || "network error"}).`,
+        error: `Could not load more shops (${err.message || "network error"}).`,
       });
     });
   await extraWinesPromise;
@@ -691,7 +691,7 @@ function renderStorePicker(vm) {
   const extraStatus = appState.catalog.extraStatus;
   if (extraStatus === "error" && needsExtraStores(appState.selectedStores)) {
     $("extra-error-text").textContent =
-      appState.catalog.extraError || "Could not load wholesale and specialist shops.";
+      appState.catalog.extraError || "Could not load more shops.";
     errBanner.hidden = false;
   } else {
     errBanner.hidden = true;
@@ -701,7 +701,7 @@ function renderStorePicker(vm) {
   if (statusBar) {
     if (extraStatus === "loading") {
       statusBar.hidden = false;
-      statusBar.innerHTML = `<span>Loading wholesale &amp; specialist shops...</span>`;
+      statusBar.innerHTML = `<span>Loading more shops...</span>`;
     } else if (extraStatus === "error") {
       statusBar.hidden = false;
       statusBar.innerHTML = `<span>Failed to load extra shops.</span>`;
@@ -773,7 +773,7 @@ function renderStorePicker(vm) {
 
   const foot = $("store-dd-foot");
   if (foot && summary?.total_matched_eligible) {
-    foot.textContent = `${summary.total_matched_eligible.toLocaleString("en-US")} rated wines across supermarkets, wholesale & specialists`;
+    foot.textContent = `${summary.total_matched_eligible.toLocaleString("en-US")} rated wines across Belgian supermarkets`;
   }
 }
 
@@ -799,7 +799,7 @@ function renderLegendAndSummary(vm) {
   legend.innerHTML = buildChartLegendHtml({
     topCount: vm.tableRows.length,
     offerCount: vm.listedBonusCount,
-    offerLabel: "Bonus",
+    offerLabel: "Promo",
     notBestValueCount: vm.lowerRatedCount,
     savedCount: savedInViewCount,
     savedCheaperCount: savedCheaperInViewCount,
@@ -836,7 +836,9 @@ function renderLegendAndSummary(vm) {
     summaryEl.appendChild(budgetSpan);
   }
 
-  if (exactSupersSelected && totalAllShops > vm.universe.length) {
+  // bewine: only offer the extra-shops link when the build has shops outside the supermarket group
+  const hasExtraShops = (appState.catalog.summary?.extra_skus || 0) > 0;
+  if (hasExtraShops && exactSupersSelected && totalAllShops > vm.universe.length) {
     const allLink = document.createElement("button");
     allLink.type = "button";
     allLink.className = "chart-scale-link";
@@ -913,7 +915,7 @@ function renderPriceAndBonusControls(vm) {
   if (appState.bonusMode === "next_week") {
     const startLabel = vm.nextWeekStartDate ? ` from ${formatShortDate(vm.nextWeekStartDate)}` : "";
     $("next-week-banner-text").textContent =
-      `Previewing next week's Bonus prices${startLabel} (Albert Heijn, Gall & Gall, and Dirk; regular prices elsewhere).`;
+      `Previewing next week's promo prices${startLabel} (where stores already publish them; regular prices elsewhere).`;
     previewBanner.hidden = false;
   } else {
     previewBanner.hidden = true;
@@ -941,15 +943,15 @@ function renderSortHeaders() {
 function formatCardOfferNote(w, cardPrice) {
   if (w?.promo_eligibility === "GALL_CARD") {
     return w.store === "ah"
-      ? `€${cardPrice.toFixed(2)} online at AH with linked Gall & Gall Premium card`
-      : `€${cardPrice.toFixed(2)} with Gall & Gall Premium card`;
+      ? `€${cardPrice.toFixed(2)} online with loyalty card`
+      : `€${cardPrice.toFixed(2)} with loyalty card`;
   }
   return `€${cardPrice.toFixed(2)} with loyalty card`;
 }
 
 function formatCardOfferBadge(w, cardPrice) {
   if (w?.promo_eligibility === "GALL_CARD") {
-    return `€${cardPrice.toFixed(2)} Gall card`;
+    return `€${cardPrice.toFixed(2)} card`;
   }
   return `€${cardPrice.toFixed(2)} card`;
 }
@@ -985,7 +987,7 @@ function winePriceModel(
     price,
     priceWas,
     unitSuffix: !useCheckoutPrice && w.is_non_standard_size ? "/750 ml" : "",
-    pillText: pct != null ? `Bonus −${pct}%` : null,
+    pillText: pct != null ? `Promo −${pct}%` : null,
     extraNote: compactDrawer
       ? null
       : promoWas && w.is_next_week_preview && w.upcoming_bonus?.start_date
@@ -1219,7 +1221,7 @@ function renderClusterSheet() {
     btn.type = "button";
     btn.className = "cluster-item";
     const pillText = w.price_was_eur
-      ? `Bonus −${Math.round((1 - w.price_eur / w.price_was_eur) * 100)}%`
+      ? `Promo −${Math.round((1 - w.price_eur / w.price_was_eur) * 100)}%`
       : null;
     const isSaved = isWineSaved(w, appState.savedWines, appState.catalog);
     btn.innerHTML = buildClusterItemInnerHtml({
@@ -1483,11 +1485,11 @@ function renderDetailDrawer(vm) {
     : "";
   const priceNote =
     (w.is_next_week_preview && tillWas && w.upcoming_bonus
-      ? `€${tillPrice.toFixed(2)} Bonus from ${formatShortWeekday(w.upcoming_bonus.start_date)} (regular €${tillWas.toFixed(2)})`
+      ? `€${tillPrice.toFixed(2)} promo from ${formatShortWeekday(w.upcoming_bonus.start_date)} (regular €${tillWas.toFixed(2)})`
       : tillWas
         ? w.is_online_only_offer
-          ? `€${tillPrice.toFixed(2)} Bonus (was €${tillWas.toFixed(2)}, online only)`
-          : `€${tillPrice.toFixed(2)} Bonus (was €${tillWas.toFixed(2)})`
+          ? `€${tillPrice.toFixed(2)} promo (was €${tillWas.toFixed(2)}, online only)`
+          : `€${tillPrice.toFixed(2)} promo (was €${tillWas.toFixed(2)})`
         : w.is_multibuy && w.multibuy_desc
           ? `€${tillPrice.toFixed(2)} single (${w.multibuy_desc}${tillMbEff && !String(w.multibuy_desc).includes("€") ? `, €${tillMbEff.toFixed(2)} each` : ""})`
           : tillCard
@@ -1573,7 +1575,7 @@ function renderDetailDrawer(vm) {
           sub.className = "price-sub";
           const pill = document.createElement("span");
           pill.className = "bonus-pill";
-          pill.textContent = pct >= 5 ? `Bonus −${pct}%` : "Bonus";
+          pill.textContent = pct >= 5 ? `Promo −${pct}%` : "Promo";
           sub.appendChild(pill);
           tdPrice.appendChild(sub);
           if (o.is_next_week_preview && o.upcoming_bonus?.start_date) {
@@ -2187,7 +2189,7 @@ async function init() {
   ]);
   const summary = summaryRes && summaryRes.ok ? await summaryRes.json() : null;
   const freshEl = document.getElementById("data-fresh");
-  if (freshEl) freshEl.innerHTML = formatFreshLine(freshness(summary?.stores, getAmsterdamToday()));
+  if (freshEl) freshEl.innerHTML = formatFreshLine(freshness(summary?.stores, getBrusselsToday()));
 
   if (frontierRes && frontierRes.ok) {
     const frontierJson = await frontierRes.json();
