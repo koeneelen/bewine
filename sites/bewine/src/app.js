@@ -1000,7 +1000,9 @@ function winePriceModel(
       w.is_multibuy &&
       multibuyEff &&
       !String(w.multibuy_desc || "").includes("€")
-        ? `€${multibuyEff.toFixed(2)} each`
+        ? Math.abs(multibuyEff - price) < 0.005 && w.checkout_price_eur > price + 0.005
+          ? `€${w.checkout_price_eur.toFixed(2)} single` // bewine: the deal price is already the big number
+          : `€${multibuyEff.toFixed(2)} each`
         : null,
     cardTag:
       dropFromPrice == null && !promoWas && !w.is_multibuy && cardPrice

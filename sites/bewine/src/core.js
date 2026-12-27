@@ -532,7 +532,14 @@ export function resolveActivePricing(w, todayNl = getAmsterdamToday(), bonusMode
 
   const checkout_price_eur = price_eur;
   const checkout_price_was_eur = price_was_eur;
-  const normalized_price_eur = norm(price_eur);
+  // bewine: Belgian wine promos are mostly multibuys ("1+1 gratis", "-25% vanaf 6"), so a multibuy is
+  // placed (chart, price bands, best value, cheapest shop) at its per-bottle deal price; the till
+  // price (checkout_price_eur) stays the single-bottle shelf price.
+  const comparePrice =
+    is_multibuy && multibuy_effective_unit_eur != null && multibuy_effective_unit_eur < price_eur
+      ? multibuy_effective_unit_eur
+      : price_eur;
+  const normalized_price_eur = norm(comparePrice);
   const normalized_was_eur = norm(price_was_eur);
   const normalized_card_eur = norm(card_price_eur);
   const normalized_upcoming = upcoming_bonus

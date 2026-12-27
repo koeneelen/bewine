@@ -882,3 +882,19 @@ test("Store list is the six Belgian supermarkets", () => {
   );
   assert.deepEqual(STORE_GROUPS.map((g) => g.id), ["supermarket"]);
 });
+
+test("bewine: an active multibuy is placed at its per-bottle deal price; the till price stays the shelf price", async () => {
+  const { resolveActivePricing, getSavedTillPrice } = await import("../src/core.js");
+  const w = resolveActivePricing({
+    title: "Chateau Rollan De By Médoc Cru Bourgeois 2016", store: "delhaize", sku: "1", is_standard_75cl: true, volume_ml: 750,
+    price_eur: 19.98, regular_price_eur: 19.98, is_offer: true, is_multibuy: true, multibuy_desc: "1+1 gratis",
+    discount_desc: "1+1 gratis", min_qualifying_qty: 2, multibuy_effective_unit_eur: 9.99,
+    bonus_start_date: "2026-12-17", bonus_end_date: "2027-01-01",
+  }, "2026-12-27");
+  assert.equal(w.price_eur, 9.99, "chart/bands/sorting use the deal price");
+  assert.equal(w.checkout_price_eur, 19.98, "till price unchanged");
+  assert.equal(getSavedTillPrice(w), 19.98);
+  assert.equal(w.is_multibuy, true);
+  const later = resolveActivePricing({ ...w, price_eur: 19.98, multibuy_effective_unit_eur: 9.99 }, "2027-01-05");
+  assert.equal(later.price_eur, 19.98, "after the promo ends it is back at the shelf price");
+});
