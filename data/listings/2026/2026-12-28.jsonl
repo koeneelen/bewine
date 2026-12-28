@@ -1,0 +1,67 @@
+{"store":"ah","drink":"wine","error":"HTTPError: HTTP Error 403: Forbidden"}
+{"store":"aldi","drink":"wine","seen":108}
+{"store":"carrefour","drink":"wine","error":"HTTPError: HTTP Error 403: Forbidden"}
+{"store":"colruyt","drink":"wine","error":"HTTPError: HTTP Error 456: Unknown Error"}
+{"store":"delhaize","drink":"wine","seen":1253}
+{"store":"lidl","drink":"wine","seen":4}
+{"store":"aldi","drink":"wine","sku":"1124","image_url":"https://prd.an-pcm.com/dam/products/01_alcoholic-beverages/01-03_wine/01-03-02_white-wine/be_lu/11240000/0/1124_pinot_blanc-wijnkanjer-prim_26-3.png"}
+{"store":"aldi","drink":"wine","sku":"1138","image_url":"https://prd.an-pcm.com/dam/products/01_alcoholic-beverages/01-03_wine/01-03-02_white-wine/be_lu/11380000/0/1138_pinot_gris-wijnkanjer-prim_26-3.png"}
+{"store":"aldi","drink":"wine","sku":"3000420","image_url":"https://prd.an-pcm.com/dam/products/01_alcoholic-beverages/01-03_wine/01-03-01_red-wine/be_lu/30004200000/0/3000420_baccolo_rosso_veneto_igt.all_belu.2026-m.png","price_eur":11.18,"promo_end":"2027-01-03","promo_label":"2e aan -40%","promo_start":"2026-12-28","promo_type":"amount","regular_price_eur":13.98,"size":"2 x 75 l","volume_ml":150000}
+{"store":"aldi","drink":"wine","sku":"3001670","price_eur":15.99,"promo_end":null,"promo_label":null,"promo_start":null,"promo_type":null,"regular_price_eur":15.99,"size":"75 cl","volume_ml":750}
+{"store":"aldi","drink":"wine","sku":"3012007","image_url":"https://prd.an-pcm.com/dam/products/01_alcoholic-beverages/01-02_sparkling-wine/01-02-01_sparkling-wine/be_lu/30120070000/0/w2653_loyaltyonly-3012007_sa_cap_classique_75cl_01.png","price_eur":14.98,"promo_end":"2027-01-03","promo_label":"2e aan -50%","promo_start":"2026-12-27","promo_type":"amount","regular_price_eur":19.98,"size":"2 x 75 cl","volume_ml":1500}
+{"store":"aldi","drink":"wine","sku":"3012010","price_eur":11.18,"promo_end":"2027-01-03","promo_label":"2e aan -40%","promo_start":"2026-12-28","promo_type":"amount","regular_price_eur":13.98,"size":"2 x 75 cl","volume_ml":1500}
+{"store":"aldi","drink":"wine","sku":"3012704","image_url":"https://prd.an-pcm.com/dam/products/01_alcoholic-beverages/01-02_sparkling-wine/01-02-01_sparkling-wine/be_lu/30127040000/0/3012704_alcoholvrije_schuimwijn-wijnkanjer-ta-bk-prim_26-1a.png","promo_end":null,"promo_label":null,"promo_start":null,"promo_type":null,"regular_price_eur":3.99,"size":"75 cl","volume_ml":750}
+{"store":"aldi","drink":"wine","sku":"4974","price_eur":17.99,"promo_end":null,"promo_label":null,"promo_start":null,"promo_type":null}
+{"store":"aldi","drink":"wine","sku":"8248","image_url":"https://prd.an-pcm.com/dam/products/01_alcoholic-beverages/01-02_sparkling-wine/01-02-01_sparkling-wine/be_lu/82480000/0/8248_prosecco_ballaturi_26-1.png","promo_end":null,"promo_label":null,"promo_start":null,"promo_type":null,"regular_price_eur":7.99,"size":"75 cl","volume_ml":750}
+{"store":"aldi","drink":"wine","sku":"8251","image_url":"https://prd.an-pcm.com/dam/products/01_alcoholic-beverages/01-03_wine/01-03-01_red-wine/be_lu/82510001/0/w2653_loyaltyonly-8251_ronco_di_sassi_75cl_01.png","price_eur":18.68,"promo_end":"2027-01-03","promo_label":"2e aan -30%","promo_start":"2026-12-27","promo_type":"amount","regular_price_eur":21.95,"size":"2 x 75 cl","volume_ml":1500}
+{"store":"delhaize","drink":"wine","sku":"S1994092900240390000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2010072900240350001","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2011021000230080000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2012041006232510006","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2014071100219590013","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2016012503621800000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2016030203635320000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2017112304192290000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2018072300086820000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2019062500266160000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2020070900445660000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2020111700471220000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2021030100521060000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2021092200578990000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2021110200585190000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2021122200596440000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2021122300192570000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2022060100630000000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2022062700634640000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2022072700642090000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2022080800644620000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2022081800646730000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2022122900669630000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2023030300687400000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2023031600689910000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2023033000692120000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2023041100694830000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2024031100757560000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2024031200757660000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2024031900758810000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2024052400770380000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2024102500794730000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2024120300808060000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2025012200820590000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2025022800827740000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2025031800831810000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2025040700841000000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2025060500868500000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2025071600880290000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2026011400922790000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2026021600936100000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2026022500939480000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2026041700957710000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2026052800968220000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2026063000976600000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2026071400978980000","in_stock":true}
+{"store":"lidl","sku":"10033423","title":"ARMILAR 10 jaar oude tawny porto","is_alcohol_free":false,"in_stock":true,"price_eur":9.99,"regular_price_eur":9.99,"wine_type":"fortified","volume_ml":750,"product_url":"https://www.lidl.be/p/nl-BE/armilar-10-jaar-oude-tawny-porto/p10033423","image_url":"https://imgproxy-retcat.assets.schwarz/w1fXjtuTiB9lOhUP72vn9Mch-w4B91F-xX-dbrFzW7g/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvaW50LzhGNDA3NjNEMzQ1RkU5NENEODgwNkNFRj/M1MThFNTg4ODQ0RTJBNEE3OTQ0NkM0OERFMEIwQTlENTQzOTlBQkMucG5n.png","drink":"wine"}
+{"store":"lidl","sku":"10033988","title":"Tawny porto","is_alcohol_free":false,"in_stock":true,"price_eur":7.99,"regular_price_eur":7.99,"wine_type":"fortified","volume_ml":750,"product_url":"https://www.lidl.be/p/nl-BE/tawny-porto/p10033988","image_url":"https://imgproxy-retcat.assets.schwarz/Gxb-a9HQboGWZreKqafwivwI7ykk82jdRNWUISUgJeo/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvaW50LzRGM0RFQjc2NzFFQzdGM0RERkJDNDA2M0/M0OTIxMzMxODBCQTI0QkNEQUZFQUNFRDE3RTQxRjEwN0U1RTI1QzAucG5n.png","drink":"wine"}
+{"store":"lidl","drink":"wine","sku":"10034338","gone":true}
+{"store":"lidl","drink":"wine","sku":"10034352","gone":true}
+{"store":"lidl","sku":"10034406","title":"Prosecco DOCG Valdobbiadene superiore","is_alcohol_free":false,"in_stock":true,"promo_type":"multibuy","promo_min_qty":2,"effective_unit_price_eur":4.25,"price_eur":8.49,"promo_label":"€ 8,49 voor 2 flessen","regular_price_eur":8.49,"vintage":2025,"wine_type":"sparkling","product_url":"https://www.lidl.be/p/nl-BE/prosecco-docg-valdobbiadene-superiore/p10034406","image_url":"https://imgproxy-retcat.assets.schwarz/kWsx4SuV7MrnhwpOcz_qFlO0trOOtE3SPMFTd2LEQ6k/sm:0/exar:1:ce/w:427/h:320/cz/M6Ly9wcm9kLWNhd/GFsb2ctbWVkaWEvaW50L0RBRTYwMERBQkEzNjk1QzZENjhBNzczRj/UxQkU5NzJDOTI1RTcyOEYzREM0QjFGQTgwRDRERDBFRjFDMTQ2M0MucG5n.png","promo_start":"2026-12-28","promo_end":"2027-01-02","drink":"wine"}
