@@ -971,7 +971,7 @@
 {"store":"colruyt","drink":"wine","sku":"3104958","vivino_country":"France"}
 {"store":"colruyt","drink":"wine","sku":"3156428","vivino_country":"France"}
 {"store":"colruyt","drink":"wine","sku":"3181464","vivino_country":"Italy"}
-{"store":"colruyt","drink":"wine","sku":"3187789","vivino_country":"Portugal","vivino_grapes":["Touriga Nacional","Tempranillo","Tinta Barroca"]}
+{"store":"colruyt","drink":"wine","sku":"3187789","vivino_country":"Portugal","vivino_grapes":["Tinta Barroca","Touriga Nacional","Tempranillo"]}
 {"store":"colruyt","drink":"wine","sku":"3190091","vivino_country":"Spain"}
 {"store":"colruyt","drink":"wine","sku":"3206977","vivino_country":"France"}
 {"store":"colruyt","drink":"wine","sku":"3252822","vivino_country":"Italy"}
@@ -1449,7 +1449,7 @@
 {"store":"delhaize","drink":"wine","sku":"S2021050300539820000","vivino_country":"Portugal","vivino_grapes":["Tempranillo","Castelao"]}
 {"store":"delhaize","drink":"wine","sku":"S2021053100548240000","vivino_country":"Australia"}
 {"store":"delhaize","drink":"wine","sku":"S2021060900554490000","vivino_country":"Uruguay"}
-{"store":"delhaize","drink":"wine","sku":"S2021061100554990000","vivino_country":"United States","vivino_grapes":["Grenache","Mourvedre","Petite Sirah","Shiraz/Syrah"]}
+{"store":"delhaize","drink":"wine","sku":"S2021061100554990000","vivino_country":"United States","vivino_grapes":["Shiraz/Syrah","Grenache","Mourvedre","Petite Sirah"]}
 {"store":"delhaize","drink":"wine","sku":"S2021062400416360096","vivino_country":"France"}
 {"store":"delhaize","drink":"wine","sku":"S2021071200567220000","vivino_country":"Greece"}
 {"store":"delhaize","drink":"wine","sku":"S2021072600443010096","vivino_country":"France"}
@@ -1816,7 +1816,7 @@
 {"store":"delhaize","drink":"wine","sku":"S2023121200471320092","vivino_country":"France","vivino_grapes":["Petit Verdot","Cabernet Sauvignon","Merlot"],"vivino_rating":4.1,"vivino_ratings_count":27765}
 {"store":"delhaize","drink":"wine","sku":"S2023121300736370000","vivino_country":"France"}
 {"store":"delhaize","drink":"wine","sku":"S2023121800737220000","vivino_country":"France","vivino_rating":3.6,"vivino_ratings_count":712}
-{"store":"delhaize","drink":"wine","sku":"S2023121900737610000","vivino_country":"France","vivino_grapes":["Sémillon","Sauvignon Blanc"],"vivino_rating":4.1,"vivino_ratings_count":26936}
+{"store":"delhaize","drink":"wine","sku":"S2023121900737610000","vivino_country":"France","vivino_rating":4.1,"vivino_ratings_count":26936}
 {"store":"delhaize","drink":"wine","sku":"S2023122000737830000","vivino_country":"Italy"}
 {"store":"delhaize","drink":"wine","sku":"S2023122200738420000","vivino_country":"France"}
 {"store":"delhaize","drink":"wine","sku":"S2023122600738730000","vivino_country":"United States"}
