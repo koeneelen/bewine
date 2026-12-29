@@ -1,0 +1,261 @@
+{"store":"ah","drink":"wine","seen":527}
+{"store":"aldi","drink":"wine","seen":108}
+{"store":"carrefour","drink":"wine","seen":756}
+{"store":"colruyt","drink":"wine","error":"HTTPError: HTTP Error 456: Unknown Error"}
+{"store":"delhaize","drink":"wine","seen":1249}
+{"store":"lidl","drink":"wine","seen":4}
+{"store":"ah","drink":"wine","sku":"106275","effective_unit_price_eur":null,"promo_end":null,"promo_label":null,"promo_min_qty":null,"promo_start":null,"promo_type":null}
+{"store":"ah","drink":"wine","sku":"135318","effective_unit_price_eur":null,"price_eur":3.99,"regular_price_eur":6.49}
+{"store":"ah","drink":"wine","sku":"139788","effective_unit_price_eur":null,"price_eur":3.99,"regular_price_eur":6.49}
+{"store":"ah","drink":"wine","sku":"171617","effective_unit_price_eur":null,"price_eur":5.99,"regular_price_eur":9.99}
+{"store":"ah","drink":"wine","sku":"192808","effective_unit_price_eur":null,"price_eur":5.99,"regular_price_eur":9.99}
+{"store":"ah","drink":"wine","sku":"199481","effective_unit_price_eur":null,"price_eur":5.99,"regular_price_eur":9.99}
+{"store":"ah","drink":"wine","sku":"30538","effective_unit_price_eur":null,"promo_end":null,"promo_label":null,"promo_min_qty":null,"promo_start":null,"promo_type":null}
+{"store":"ah","drink":"wine","sku":"30539","effective_unit_price_eur":null,"promo_end":null,"promo_label":null,"promo_min_qty":null,"promo_start":null,"promo_type":null}
+{"store":"ah","drink":"wine","sku":"34361","effective_unit_price_eur":null,"promo_end":null,"promo_label":null,"promo_min_qty":null,"promo_start":null,"promo_type":null}
+{"store":"ah","drink":"wine","sku":"419830","effective_unit_price_eur":null,"price_eur":3.99,"regular_price_eur":6.49}
+{"store":"ah","drink":"wine","sku":"440708","effective_unit_price_eur":null,"price_eur":3.99,"regular_price_eur":6.49}
+{"store":"ah","drink":"wine","sku":"52034","effective_unit_price_eur":null,"promo_end":null,"promo_label":null,"promo_min_qty":null,"promo_start":null,"promo_type":null}
+{"store":"ah","drink":"wine","sku":"55892","effective_unit_price_eur":null,"price_eur":3.99,"regular_price_eur":5.99}
+{"store":"ah","drink":"wine","sku":"576124","price_eur":30.19,"promo_counted":false,"promo_end":null,"promo_label":"10% volume voordeel","promo_start":"2026-12-29","promo_type":"volume_price","regular_price_eur":null}
+{"store":"ah","drink":"wine","sku":"576132","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"576134","price_eur":30.19,"promo_counted":false,"promo_end":null,"promo_label":"10% volume voordeel","promo_start":"2026-12-29","promo_type":"volume_price","regular_price_eur":null}
+{"store":"ah","drink":"wine","sku":"576142","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"576150","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"576151","price_eur":23.94,"promo_counted":null,"promo_end":"2027-01-03","promo_label":"pakketkorting","promo_start":"2026-12-29","promo_type":"amount","regular_price_eur":38.94}
+{"store":"ah","drink":"wine","sku":"577877","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"583515","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"583516","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"583517","price_eur":30.19,"promo_counted":false,"promo_end":null,"promo_label":"10% volume voordeel","promo_start":"2026-12-29","promo_type":"volume_price","regular_price_eur":null}
+{"store":"ah","drink":"wine","sku":"583524","price_eur":23.94,"promo_counted":null,"promo_end":"2027-01-03","promo_label":"pakketkorting","promo_start":"2026-12-29","promo_type":"amount","regular_price_eur":38.94}
+{"store":"ah","drink":"wine","sku":"583526","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"583527","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"583528","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"583543","effective_unit_price_eur":null,"price_eur":4.19,"regular_price_eur":6.99}
+{"store":"ah","drink":"wine","sku":"583960","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584456","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584457","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584460","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584462","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584608","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584613","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584739","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584741","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584742","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584744","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584745","price_eur":30.19,"promo_counted":false,"promo_end":null,"promo_label":"10% volume voordeel","promo_start":"2026-12-29","promo_type":"volume_price","regular_price_eur":null}
+{"store":"ah","drink":"wine","sku":"584746","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584884","price_eur":35.96,"promo_counted":null,"promo_end":"2027-01-03","promo_label":"pakketkorting","promo_start":"2026-12-29","promo_type":"amount","regular_price_eur":59.94}
+{"store":"ah","drink":"wine","sku":"584886","price_eur":30.19,"promo_counted":false,"promo_end":null,"promo_label":"10% volume voordeel","promo_start":"2026-12-29","promo_type":"volume_price","regular_price_eur":null}
+{"store":"ah","drink":"wine","sku":"584887","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584889","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584891","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584903","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584919","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"584928","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"585057","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"585736","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"585738","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"585741","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"585749","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"585750","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"585836","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"585839","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"585847","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"585855","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586337","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586343","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586344","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586369","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586371","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586376","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586386","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586388","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586708","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586711","price_eur":23.94,"promo_counted":null,"promo_end":"2027-01-03","promo_label":"pakketkorting","promo_start":"2026-12-29","promo_type":"amount","regular_price_eur":35.94}
+{"store":"ah","drink":"wine","sku":"586715","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586716","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586720","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586721","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586722","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586746","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586898","price_eur":23.94,"promo_counted":null,"promo_end":"2027-01-03","promo_label":"pakketkorting","promo_start":"2026-12-29","promo_type":"amount","regular_price_eur":38.94}
+{"store":"ah","drink":"wine","sku":"586902","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586908","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586909","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586910","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586912","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586915","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586917","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586920","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"586923","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"587030","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"587313","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"587380","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"587400","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"587723","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"587724","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"587725","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"587898","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"587900","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"587909","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"588137","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"588152","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"588191","price_eur":35.96,"promo_counted":null,"promo_end":"2027-01-03","promo_label":"pakketkorting","promo_start":"2026-12-29","promo_type":"amount","regular_price_eur":59.94}
+{"store":"ah","drink":"wine","sku":"588220","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"588222","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"588753","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"588755","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"588756","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"588758","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"588777","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"588981","promo_start":"2026-12-29"}
+{"store":"ah","drink":"wine","sku":"590889","price_eur":7.99,"promo_end":null,"promo_label":null,"promo_start":null,"promo_type":null,"regular_price_eur":null}
+{"store":"ah","drink":"wine","sku":"613058","effective_unit_price_eur":null,"promo_end":null,"promo_label":null,"promo_min_qty":null,"promo_start":null,"promo_type":null}
+{"store":"ah","drink":"wine","sku":"613059","effective_unit_price_eur":null,"promo_end":null,"promo_label":null,"promo_min_qty":null,"promo_start":null,"promo_type":null}
+{"store":"ah","drink":"wine","sku":"613060","effective_unit_price_eur":null,"promo_end":null,"promo_label":null,"promo_min_qty":null,"promo_start":null,"promo_type":null}
+{"store":"ah","drink":"wine","sku":"613472","effective_unit_price_eur":null,"price_eur":14.99,"regular_price_eur":19.99}
+{"store":"ah","drink":"wine","sku":"99197","effective_unit_price_eur":null,"promo_end":null,"promo_label":null,"promo_min_qty":null,"promo_start":null,"promo_type":null}
+{"store":"aldi","drink":"wine","sku":"3012721","image_url":"https://prd.an-pcm.com/dam/products/01_alcoholic-beverages/01-03_wine/01-03-02_white-wine/be_lu/30127210000/0/3012721_soave_doc-kanjer-prim_26-2.png"}
+{"store":"aldi","drink":"wine","sku":"6379","image_url":"https://prd.an-pcm.com/dam/products/01_alcoholic-beverages/01-03_wine/01-03-01_red-wine/be_lu/63790000/0/6379_rioja_doc_crianza_rivallana-wijnkanjer-prim_26-2.png"}
+{"store":"aldi","drink":"wine","sku":"7460","image_url":"https://prd.an-pcm.com/dam/products/01_alcoholic-beverages/01-03_wine/01-03-03_rose-wine/be_lu/74600000/0/7460_siciliaanse_rosewijn-kanjer_nb-gg_moustique-ggs-prim_26-4a.png"}
+{"store":"carrefour","drink":"wine","sku":"00161578","in_stock":true}
+{"store":"carrefour","drink":"wine","sku":"01217794","gone":true}
+{"store":"carrefour","drink":"wine","sku":"01708983","effective_unit_price_eur":null,"promo_counted":false,"promo_end":"2027-12-31","promo_label":"-10% voor 24","promo_min_qty":24,"promo_type":"percent"}
+{"store":"carrefour","sku":"04647816","title":"Bordeaux Graves La Cave d'Augustin Florent Rood 75cl","price_eur":6.99,"is_alcohol_free":false,"in_stock":true,"product_url":"https://www.carrefour.be/nl/bordeaux-graves-la-cave-daugustin-florent-rood-75cl/04647816.html","image_url":"https://cdn.carrefour.eu/420_04647816_T1.webp","volume_ml":750,"wine_type":"red","promo_label":"-10% voor 24","promo_type":"percent","promo_min_qty":24,"promo_counted":false,"promo_end":"2027-12-31","drink":"wine"}
+{"store":"carrefour","drink":"wine","sku":"04810267","in_stock":true}
+{"store":"carrefour","drink":"wine","sku":"04917056","in_stock":false}
+{"store":"carrefour","drink":"wine","sku":"04918631","in_stock":false}
+{"store":"carrefour","sku":"04939822","title":"Baron de la Varière Anjou 750 ml","price_eur":7.49,"is_alcohol_free":false,"in_stock":true,"product_url":"https://www.carrefour.be/nl/baron-de-la-variere-anjou-750-ml/04939822.html","image_url":"https://cdn.carrefour.eu/420_04939822_T1.webp","volume_ml":750,"wine_type":"red","promo_label":"-10% voor 24","promo_type":"percent","promo_min_qty":24,"promo_counted":false,"promo_end":"2027-12-31","drink":"wine"}
+{"store":"carrefour","sku":"04939854","title":"Grenache Cinsault Pays d'Oc 750 ml","price_eur":5.99,"is_alcohol_free":false,"in_stock":true,"brand":"J. P. Chenet","product_url":"https://www.carrefour.be/nl/grenache-cinsault-pays-doc-750-ml/04939854.html","image_url":"https://cdn.carrefour.eu/420_04939854_03263286301385_C1N1_s31_MPM.webp","volume_ml":750,"wine_type":"rose","promo_label":"-10% voor 24","promo_type":"percent","promo_min_qty":24,"promo_counted":false,"promo_end":"2027-12-31","drink":"wine"}
+{"store":"carrefour","drink":"wine","sku":"05056794","in_stock":true}
+{"store":"carrefour","drink":"wine","sku":"05110962","gone":true}
+{"store":"carrefour","drink":"wine","sku":"05276973","price_eur":17.99}
+{"store":"carrefour","sku":"05285836","title":"Languedoc Cersius Rood 75cl","price_eur":6.99,"is_alcohol_free":false,"in_stock":true,"product_url":"https://www.carrefour.be/nl/languedoc-cersius-rood-75cl/05285836.html","image_url":"https://cdn.carrefour.eu/420_05285836_M1_20210817.webp","volume_ml":750,"wine_type":"red","promo_label":"-10% voor 24","promo_type":"percent","promo_min_qty":24,"promo_counted":false,"promo_end":"2027-12-31","drink":"wine"}
+{"store":"carrefour","sku":"05304683","title":"La Cave d'Augustin Florent Tavel 75 cl","price_eur":8.99,"is_alcohol_free":false,"in_stock":true,"product_url":"https://www.carrefour.be/nl/la-cave-daugustin-florent-tavel-75-cl/05304683.html","image_url":"https://cdn.carrefour.eu/420_05304683_T1.webp","volume_ml":750,"wine_type":"rose","promo_label":"-10% voor 24","promo_type":"percent","promo_min_qty":24,"promo_counted":false,"promo_end":"2027-12-31","drink":"wine"}
+{"store":"carrefour","drink":"wine","sku":"05480909","gone":true}
+{"store":"carrefour","drink":"wine","sku":"05782319","gone":true}
+{"store":"carrefour","drink":"wine","sku":"05957128","price_eur":19.99}
+{"store":"carrefour","sku":"06001983","title":"Prosecco D.O.C. Extra Dry 75 cl","price_eur":12.99,"is_alcohol_free":false,"in_stock":true,"brand":"Borgo San Pietro","product_url":"https://www.carrefour.be/nl/prosecco-d.o.c.-extra-dry-75-cl/06001983.html","image_url":"https://cdn.carrefour.eu/420_06001983_T1.webp","volume_ml":750,"wine_type":"sparkling","drink":"wine"}
+{"store":"carrefour","drink":"wine","sku":"06024059","in_stock":true}
+{"store":"carrefour","drink":"wine","sku":"06189878","gone":true}
+{"store":"carrefour","sku":"06195773","title":"Namen Domaine Ry d'Argent Le Bon Goût des Belges Wit 75cl","price_eur":9.99,"is_alcohol_free":false,"in_stock":true,"product_url":"https://www.carrefour.be/nl/namen-domaine-ry-dargent-le-bon-gout-des-belges-wit-75cl/06195773.html","image_url":"https://cdn.carrefour.eu/420_06195773_T1.webp","volume_ml":750,"wine_type":"white","promo_label":"-10% voor 24","promo_type":"percent","promo_min_qty":24,"promo_counted":false,"promo_end":"2027-12-31","drink":"wine"}
+{"store":"carrefour","drink":"wine","sku":"06210323","gone":true}
+{"store":"carrefour","drink":"wine","sku":"06210683","gone":true}
+{"store":"carrefour","drink":"wine","sku":"06233010","price_eur":7.99}
+{"store":"carrefour","drink":"wine","sku":"06449817","gone":true}
+{"store":"carrefour","drink":"wine","sku":"06461976","in_stock":false}
+{"store":"carrefour","drink":"wine","sku":"06462039","in_stock":false}
+{"store":"carrefour","drink":"wine","sku":"06481677","gone":true}
+{"store":"carrefour","drink":"wine","sku":"06638013","price_eur":13.99}
+{"store":"carrefour","drink":"wine","sku":"06758554","gone":true}
+{"store":"carrefour","drink":"wine","sku":"06791706","price_eur":7.99}
+{"store":"carrefour","sku":"06831318","title":"Pelure d'Oignon Vin rosé 75 cl","price_eur":3.49,"is_alcohol_free":false,"in_stock":true,"product_url":"https://www.carrefour.be/nl/pelure-doignon-vin-rose-75-cl/06831318.html","image_url":"https://cdn.carrefour.eu/420_06831318_T1.webp","volume_ml":750,"wine_type":"rose","promo_label":"-10% voor 24","promo_type":"percent","promo_min_qty":24,"promo_counted":false,"promo_end":"2027-12-31","drink":"wine"}
+{"store":"carrefour","sku":"06980600","title":"Bordeaux L'entre Deux Mers Ephémère Wit 75cl","price_eur":8.98,"is_alcohol_free":false,"in_stock":true,"product_url":"https://www.carrefour.be/nl/bordeaux-lentre-deux-mers-ephemere-wit-75cl/06980600.html","image_url":"https://cdn.carrefour.eu/420_06980600_M1_20230613.webp","volume_ml":750,"wine_type":"white","promo_label":"-10% voor 24","promo_type":"percent","promo_min_qty":24,"promo_counted":false,"promo_end":"2027-12-31","drink":"wine"}
+{"store":"carrefour","drink":"wine","sku":"06980653","price_eur":15.99}
+{"store":"carrefour","drink":"wine","sku":"06980655","price_eur":15.99}
+{"store":"carrefour","drink":"wine","sku":"07034318","gone":true}
+{"store":"carrefour","sku":"07034350","title":"Pico Andino Merlot Rood 3L","price_eur":11.99,"is_alcohol_free":false,"in_stock":true,"product_url":"https://www.carrefour.be/nl/pico-andino-merlot-rood-3l/07034350.html","image_url":"https://cdn.carrefour.eu/420_07034350_main_20231114_01_PM.webp","volume_ml":3000,"wine_type":"red","promo_label":"-10% voor 24","promo_type":"percent","promo_min_qty":24,"promo_counted":false,"promo_end":"2027-12-31","drink":"wine"}
+{"store":"carrefour","drink":"wine","sku":"07074293","in_stock":false}
+{"store":"carrefour","drink":"wine","sku":"07105338","effective_unit_price_eur":null,"promo_counted":false,"promo_end":"2027-12-31","promo_label":"-10% voor 24","promo_min_qty":24,"promo_type":"percent"}
+{"store":"carrefour","drink":"wine","sku":"07108754","price_eur":12.99}
+{"store":"carrefour","drink":"wine","sku":"07123300","gone":true}
+{"store":"carrefour","sku":"07156050","title":"Ribera del Duero Moralinos Crianza Rood 75cl","price_eur":7.99,"is_alcohol_free":false,"in_stock":true,"product_url":"https://www.carrefour.be/nl/ribera-del-duero-moralinos-crianza-rood-75cl/07156050.html","image_url":"https://cdn.carrefour.eu/420_07156050_M1_20241016.webp","volume_ml":750,"wine_type":"red","promo_label":"-10% voor 24","promo_type":"percent","promo_min_qty":24,"promo_counted":false,"promo_end":"2027-12-31","drink":"wine"}
+{"store":"carrefour","drink":"wine","sku":"07190450","in_stock":true}
+{"store":"carrefour","sku":"07190779","title":"Poggio Scudieri Barbaresco Rood 75cl","price_eur":21.99,"is_alcohol_free":false,"in_stock":true,"product_url":"https://www.carrefour.be/nl/poggio-scudieri-barbaresco-rood-75cl/07190779.html","image_url":"https://cdn.carrefour.eu/420_07190779_M1_20250509.webp","volume_ml":750,"wine_type":"red","promo_label":"-10% voor 24","promo_type":"percent","promo_min_qty":24,"promo_counted":false,"promo_end":"2027-12-31","drink":"wine"}
+{"store":"carrefour","drink":"wine","sku":"07214151","in_stock":false}
+{"store":"carrefour","drink":"wine","sku":"07223928","effective_unit_price_eur":null,"promo_counted":false,"promo_end":"2027-12-31","promo_label":"-10% voor 24","promo_min_qty":24,"promo_type":"percent"}
+{"store":"carrefour","drink":"wine","sku":"07223931","effective_unit_price_eur":null,"promo_counted":false,"promo_end":"2027-12-31","promo_label":"-10% voor 24","promo_min_qty":24,"promo_type":"percent"}
+{"store":"carrefour","drink":"wine","sku":"07227654","gone":true}
+{"store":"carrefour","sku":"07304179","title":"Gros Plant Du Pays Nantais Vigneroy Wit 3L","price_eur":17.99,"is_alcohol_free":false,"in_stock":true,"product_url":"https://www.carrefour.be/nl/gros-plant-du-pays-nantais-vigneroy-wit-3l/07304179.html","image_url":"https://cdn.carrefour.eu/420_07304179_M1_20251128.webp","volume_ml":3000,"wine_type":"white","promo_label":"-10% voor 24","promo_type":"percent","promo_min_qty":24,"promo_counted":false,"promo_end":"2027-12-31","drink":"wine"}
+{"store":"carrefour","drink":"wine","sku":"07315644","effective_unit_price_eur":null,"promo_counted":false,"promo_end":"2027-12-31","promo_label":"-10% voor 24","promo_min_qty":24,"promo_type":"percent"}
+{"store":"carrefour","drink":"wine","sku":"07318684","effective_unit_price_eur":null,"promo_counted":false,"promo_end":"2027-12-31","promo_label":"-10% voor 24","promo_min_qty":24,"promo_type":"percent"}
+{"store":"carrefour","drink":"wine","sku":"07377280","gone":true}
+{"store":"carrefour","sku":"07383248","title":"Biberon Le Carré de Béa Blanc Chardonnay Wit 2,25L","price_eur":12.99,"is_alcohol_free":false,"in_stock":true,"product_url":"https://www.carrefour.be/nl/biberon-le-carre-de-bea-blanc-chardonnay-wit-225l/07383248.html","image_url":"https://cdn.carrefour.eu/420_07383248_M1_20260708.webp","volume_ml":2250,"wine_type":"white","promo_label":"-10% voor 24","promo_type":"percent","promo_min_qty":24,"promo_counted":false,"promo_end":"2027-12-31","drink":"wine"}
+{"store":"carrefour","drink":"wine","sku":"07384720","in_stock":false}
+{"store":"carrefour","drink":"wine","sku":"07385391","gone":true}
+{"store":"carrefour","drink":"wine","sku":"07386112","promo_end":"2027-01-05"}
+{"store":"carrefour","drink":"wine","sku":"07386751","promo_end":"2027-01-03"}
+{"store":"carrefour","drink":"wine","sku":"07388150","gone":true}
+{"store":"delhaize","drink":"wine","sku":"S1993060800239030000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2008012300230100010","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2010102000239800000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2011021000230080000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2011022500243180000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2013041800238390001","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2014041500223120013","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2015021800231130014","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2016060203653220000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2017112304192290000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2019010800147230000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2020040100415830000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2020050400425760000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2020100100466550000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2021021000507610000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2021022400517790000","in_stock":true}
+{"store":"delhaize","sku":"S2021030100521060000","title":"Benjamin Lux Mercurey 2020","wine_type":"red","price_eur":14.99,"in_stock":true,"is_alcohol_free":false,"brand":"Benjamin Lux","product_url":"https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Bourgogne/Mercurey-2020/p/S2021030100521060000","image_url":"https://www.delhaize.be/medias/sys_master/products/hed/hd5/13045922693150.jpg","country":"Frankrijk","volume_ml":750,"regular_price_eur":19.99,"promo_label":"-25%","promo_type":"percent","promo_start":"2026-11-12","promo_end":"2027-01-06","drink":"wine"}
+{"store":"delhaize","drink":"wine","sku":"S2021032200529120000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2021083100517800000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2021092200579110000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2021112400589350000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2021121400525910097","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2021122200596440000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2021122300192570000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2021122300192670000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2022012400515560096","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2022042600624090000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2022042600624490000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2022042700624590000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2022050900105100000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2022060100630000000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2022060900630880000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2022061700632710000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2022071400639910000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2022071900640520000","gone":true}
+{"store":"delhaize","drink":"wine","sku":"S2022072000641180000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2022072500008380000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2022072800642260000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2022072800642270000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2022072800642550000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2022080800644620000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2022081200645990000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2022090700650350000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2022122200668560000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2023022200683570000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2023022700686000000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2023050800700080000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2023061200706620000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2023061200706630000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2023080300631260096","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2023120700486250096","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2024022800671730096","in_stock":false}
+{"store":"delhaize","sku":"S2024031200757660000","title":"Domaine Matray Fleurie 2023","wine_type":"red","price_eur":8.99,"in_stock":true,"is_alcohol_free":false,"brand":"Domaine Matray","product_url":"https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Beaujolais/Fleurie-2023/p/S2024031200757660000","image_url":"https://www.delhaize.be/medias/sys_master/products/h9a/h83/13744712024094.jpg","country":"Frankrijk","volume_ml":750,"regular_price_eur":11.99,"promo_label":"-25%","promo_type":"percent","promo_start":"2026-11-12","promo_end":"2027-01-06","drink":"wine"}
+{"store":"delhaize","drink":"wine","sku":"S2024031200757680000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2024041600763380000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2024042900687590098","in_stock":false}
+{"store":"delhaize","sku":"S2024082100786190000","title":"Selection De La Famille Perrin Côtes du Rhône","wine_type":"red","price_eur":7.49,"in_stock":true,"is_alcohol_free":false,"brand":"Selection De La Famille Perrin","product_url":"https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Rhone/Cotes-du-Rhone/p/S2024082100786190000","image_url":"https://www.delhaize.be/medias/sys_master/products/h43/h1b/14113227079710.jpg","country":"Frankrijk","volume_ml":750,"regular_price_eur":9.99,"promo_label":"-25%","promo_type":"percent","promo_start":"2026-11-12","promo_end":"2027-01-06","drink":"wine"}
+{"store":"delhaize","drink":"wine","sku":"S2024121700813100000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2024121800813350000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2025012800821860000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2025030400828050000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2025031800831660000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2025031800831760000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2025031800831810000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2025052000119610000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2025060400868190000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2025060400868230000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2025061100869580000","gone":true}
+{"store":"delhaize","drink":"wine","sku":"S2025061700871590000","gone":true}
+{"store":"delhaize","drink":"wine","sku":"S2025071400700610094","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2025082000888650000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2025082000888710000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2025082100889100000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2025082100889210000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2026012800928510000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2026021600936100000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2026022500939450000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2026022500939550000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2026031600946090000","gone":true}
+{"store":"delhaize","drink":"wine","sku":"S2026050800962730000","in_stock":true}
+{"store":"delhaize","sku":"S2026070200977090000","title":"Braun Pfalz Spatburgunder Rood","wine_type":"red","price_eur":12.99,"in_stock":true,"is_alcohol_free":false,"brand":"Braun","product_url":"https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Online-exclusiviteiten/Rode-wijn/Duitsland-and-Oostenrijk/Pfalz-Spatburgunder-Rood/p/S2026070200977090000","image_url":"https://www.delhaize.be/medias/sys_master/products/h11/h2e/14127984377886.jpg","volume_ml":750,"drink":"wine"}
+{"store":"delhaize","drink":"wine","sku":"S2026070900978430000","in_stock":false}
