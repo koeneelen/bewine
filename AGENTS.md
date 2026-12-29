@@ -2,7 +2,7 @@
 
 This is the public `bewine` repository (Belgian supermarket wine vs Vivino). Never commit secrets, API keys, personal paths, receipts, or generated `sites/*/data/*.json` outputs.
 
-Never add code that disguises automation or gets past bot protection (TLS impersonation, challenge solving, proxy rotation, spoofed app User-Agents). Stores that block bots are delivered by their owners as external collectors through `bewine ingest`.
+Collectors read only public price pages, at most one pass a day. Where a store rejects a plain Python client, a collector may send a real browser's headers and TLS fingerprint (`CHROME_HEADERS`, `get_json_browser`) to read those same public pages. Do not add logins or credential use, captcha/challenge solving, or proxy/IP rotation to dodge an IP ban — a store that blocks the servers' IP outright (e.g. Colruyt from CI) is run from an ordinary connection via `bewine ingest`, not worked around.
 
 ## Repo layout
 

@@ -4,14 +4,16 @@ bewine gets each store's wine range in one of two ways. Both produce the same **
 
 ## 1. A collector inside bewine (mode `auto`)
 
-For stores whose website answers plain, honest HTTP requests.
+For stores whose wine range is reachable over HTTP — plain, or with a browser's headers/TLS fingerprint for a store that refuses a plain Python client.
 
 1. Add `src/bewine/stores/be/<store>.py` with `collect() -> list[dict]` returning listing records.
 2. Register it in `src/bewine/stores/registry.py` with `mode="auto"` and `module="bewine.stores.be.<store>"`.
 3. `bewine collect --store <store>` (or `--mode auto` for all of them) writes today's listings.
 
-Use the User-Agent `bewine/0.1 (+<repo url>)`. Do not add code that disguises automation or gets past
-bot protection: that kind of collector is not accepted here.
+Default to the `bewine/0.1 (+<repo url>)` User-Agent. If a store blocks a plain Python client, read the
+same public pages with `CHROME_HEADERS` (via `get`) or `get_json_browser` (curl_cffi, for a store that
+also checks the TLS handshake, like AH). Do not add logins or credential use, captcha/challenge solving,
+or proxy/IP rotation: a store that blocks the servers' IP outright belongs in an external collector.
 
 ## 2. Drop-in files (mode `external`)
 

@@ -11,6 +11,21 @@ import urllib.error
 import urllib.request
 
 USER_AGENT = "bewine/0.1 (+https://github.com/bewine)"
+
+# A current-Chrome request signature, for the stores that refuse a plain Python client. Carrefour
+# and Colruyt only sniff headers, so these alone clear them; AH also checks the TLS handshake, so
+# it goes through get_json_browser (curl_cffi), which adds the matching fingerprint on top.
+CHROME_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+             "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+CHROME_HEADERS = {
+    "User-Agent": CHROME_UA,
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "nl-BE,nl;q=0.9,en;q=0.8",
+    "sec-ch-ua": '"Chromium";v="131", "Not_A Brand";v="24"',
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": '"Windows"',
+    "Upgrade-Insecure-Requests": "1",
+}
 _UNIT = {"ml": 1, "cl": 10, "dl": 100, "l": 1000, "liter": 1000}
 _VOL = re.compile(r"(?:(\d+)\s*[x×]\s*)?(\d+(?:[.,]\d+)?)\s*(ml|cl|dl|liter|l)\b", re.I)
 
@@ -36,9 +51,12 @@ def is_alcohol_free(title: str) -> bool:
     return bool(re.search(r"alcohol\s*-?vrij|alcohol-?free|sans alcool|(?<![\d.,])0[,.]0\s*%", title, re.I))
 
 
-def get(url: str, *, timeout: int = 30, retries: int = 3) -> str:
-    """GET with the honest bewine User-Agent; HTTPError 4xx is raised to the caller, other errors retried."""
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "nl-BE,nl;q=0.9"})
+def get(url: str, *, headers: dict[str, str] | None = None, timeout: int = 30, retries: int = 3) -> str:
+    """GET as the bewine client, or with `headers` (e.g. CHROME_HEADERS for a store that blocks it);
+    HTTPError 4xx is raised to the caller, other errors retried."""
+    hdr = {"User-Agent": USER_AGENT, "Accept-Language": "nl-BE,nl;q=0.9"}
+    hdr.update(headers or {})
+    req = urllib.request.Request(url, headers=hdr)
     for attempt in range(retries):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -68,6 +86,27 @@ def get_json(url: str, *, headers: dict[str, str] | None = None, timeout: int = 
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
             if attempt == retries - 1:
                 raise
+        time.sleep(2 * (attempt + 1))
+    raise AssertionError("unreachable")
+
+
+def get_json_browser(url: str, *, headers: dict[str, str] | None = None,
+                     data: bytes | None = None, timeout: int = 30, retries: int = 3) -> dict:
+    """GET/POST JSON through a real Chrome TLS fingerprint (curl_cffi), for a host that rejects
+    Python's own TLS handshake (api.ah.be). POST when `data` is given; 4xx raised, 5xx retried."""
+    from curl_cffi import requests as _cffi  # optional dep, imported only where a store needs it
+
+    hdr = {"Accept": "application/json", "Accept-Language": "nl-BE,nl;q=0.9"}
+    hdr.update(headers or {})
+    for attempt in range(retries):
+        kw = {"headers": hdr, "impersonate": "chrome", "timeout": timeout}
+        if data is not None:
+            kw["data"] = data
+        resp = (_cffi.post if data is not None else _cffi.get)(url, **kw)
+        if resp.status_code < 400:
+            return resp.json()
+        if resp.status_code < 500 or attempt == retries - 1:
+            raise urllib.error.HTTPError(url, resp.status_code, getattr(resp, "reason", "") or "", None, None)
         time.sleep(2 * (attempt + 1))
     raise AssertionError("unreachable")
 

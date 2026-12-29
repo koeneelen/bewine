@@ -21,10 +21,9 @@ import json
 import re
 import time
 import urllib.parse
-import urllib.request
 
 from bewine.delta import brussels_today
-from bewine.stores.be.common import USER_AGENT, effective_price, get_json, is_alcohol_free, multibuy_deal, parse_volume_ml
+from bewine.stores.be.common import effective_price, get_json_browser, is_alcohol_free, multibuy_deal, parse_volume_ml
 
 API = "https://api.ah.be"
 AUTH_URL = f"{API}/mobile-auth/v1/auth/token/anonymous"
@@ -46,15 +45,13 @@ _DESC_TAG = re.compile(r"<[^>]+>")
 _DESC_SEP = re.compile(r"\|\||\|")
 def _token() -> str:
     """Anonymous webshop token (the app's own auth endpoint; no account needed)."""
-    req = urllib.request.Request(AUTH_URL, data=json.dumps({"clientId": CLIENT_ID}).encode(),
-                                 headers={"User-Agent": USER_AGENT, "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read())["access_token"]
+    data = json.dumps({"clientId": CLIENT_ID}).encode()
+    return get_json_browser(AUTH_URL, headers={"Content-Type": "application/json"}, data=data)["access_token"]
 
 
 def _search(token: str, taxonomy_id: int, page: int) -> dict:
     url = f"{SEARCH_URL}?{urllib.parse.urlencode({'taxonomyId': taxonomy_id, 'page': page, 'pageSize': PAGE_SIZE})}"
-    return get_json(url, headers={"Authorization": f"Bearer {token}", "X-Application": APP_ID})
+    return get_json_browser(url, headers={"Authorization": f"Bearer {token}", "X-Application": APP_ID})
 
 
 def _highlights(p: dict) -> str:

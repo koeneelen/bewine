@@ -9,7 +9,7 @@ description = "Belgian supermarket wines rated on Vivino: price vs rating chart,
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.9"
-dependencies = ["tzdata; sys_platform == 'win32'"]
+dependencies = ["tzdata; sys_platform == 'win32'", "curl_cffi>=0.7"]
 
 [project.optional-dependencies]
 pdf = ["pypdf>=4.0"]

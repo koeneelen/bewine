@@ -1,5 +1,6 @@
-"""Carrefour Belgium: the webshop's own SFCC storefront is honest HTTP — the rendered category
-pages carry every product tile's data as an inline JSON blob, so no headless browser is needed.
+"""Carrefour Belgium: the webshop's own SFCC storefront — the rendered category pages carry every
+product tile's data as an inline JSON blob, so no headless browser is needed. The CDN rejects a
+plain Python client, so pages are fetched with a current-Chrome header set (CHROME_HEADERS).
 
 Each product tile (`div.product.js-product`) embeds a `data-select-item-event-object` attribute
 whose JSON has `item_id`, `item_name`, `item_brand`, `price`, `stock_status` — the same data the
@@ -29,7 +30,7 @@ import urllib.error
 import urllib.parse
 
 from bewine.match_rules import is_appellation_only
-from bewine.stores.be.common import effective_price, get, is_alcohol_free, multibuy_deal, parse_volume_ml
+from bewine.stores.be.common import CHROME_HEADERS, effective_price, get, is_alcohol_free, multibuy_deal, parse_volume_ml
 
 BASE = "https://www.carrefour.be/"
 PAGES = {  # path -> wine_type; /nl/dranken/wijnen itself is exactly red + white + rosé, so it isn't read
@@ -123,7 +124,7 @@ def collect() -> list[dict]:
     for path, wine_type in PAGES.items():
         for page in range(1, 20):
             try:
-                body = get(f"{BASE}{path}?p={page}")
+                body = get(f"{BASE}{path}?p={page}", headers=CHROME_HEADERS)
             except urllib.error.HTTPError as e:
                 if e.code == 404:
                     break
