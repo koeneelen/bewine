@@ -1,6 +1,7 @@
 {"store":"ah","drink":"wine","seen":527}
 {"store":"aldi","drink":"wine","seen":108}
 {"store":"carrefour","drink":"wine","seen":756}
+{"store":"carrefour","drink":"wine","error":"HTTPError: HTTP Error 403: Forbidden"}
 {"store":"colruyt","drink":"wine","error":"HTTPError: HTTP Error 456: Unknown Error"}
 {"store":"delhaize","drink":"wine","seen":1249}
 {"store":"lidl","drink":"wine","seen":4}
@@ -179,15 +180,19 @@
 {"store":"carrefour","drink":"wine","sku":"07388150","gone":true}
 {"store":"delhaize","drink":"wine","sku":"S1993060800239030000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2008012300230100010","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2010072900240350001","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2010102000239800000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2011021000230080000","in_stock":true}
-{"store":"delhaize","drink":"wine","sku":"S2011022500243180000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2013041800238390001","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2014041500223120013","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2015021800231130014","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2016012503621800000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2016060203653220000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2017081104172160000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2017112304192290000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2019010800147230000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2019021300168520000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2019102800317970000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2020040100415830000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2020050400425760000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2020100100466550000","in_stock":false}
@@ -196,16 +201,19 @@
 {"store":"delhaize","sku":"S2021030100521060000","title":"Benjamin Lux Mercurey 2020","wine_type":"red","price_eur":14.99,"in_stock":true,"is_alcohol_free":false,"brand":"Benjamin Lux","product_url":"https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Bourgogne/Mercurey-2020/p/S2021030100521060000","image_url":"https://www.delhaize.be/medias/sys_master/products/hed/hd5/13045922693150.jpg","country":"Frankrijk","volume_ml":750,"regular_price_eur":19.99,"promo_label":"-25%","promo_type":"percent","promo_start":"2026-11-12","promo_end":"2027-01-06","drink":"wine"}
 {"store":"delhaize","drink":"wine","sku":"S2021032200529120000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2021083100517800000","in_stock":true}
-{"store":"delhaize","drink":"wine","sku":"S2021092200579110000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2021112400589350000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2021112400589360000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2021121400525910097","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2021121700594890000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2021122200596440000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2021122300192570000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2021122300192670000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2022012400515560096","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2022042500623290000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2022042600624090000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2022042600624490000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2022042700624590000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2022042800625050000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2022050900105100000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2022060100630000000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2022060900630880000","in_stock":false}
@@ -219,27 +227,34 @@
 {"store":"delhaize","drink":"wine","sku":"S2022072800642550000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2022080800644620000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2022081200645990000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2022090200649420000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2022090700650350000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2022122200668560000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2023020100678530000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2023022200683570000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2023022200683850000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2023022700686000000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2023031400639800000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2023050800700080000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2023061200706620000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2023061200706630000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2023080300631260096","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2023120700486250096","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2024022800671730096","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2024022800755670000","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2024022900676340098","in_stock":false}
 {"store":"delhaize","sku":"S2024031200757660000","title":"Domaine Matray Fleurie 2023","wine_type":"red","price_eur":8.99,"in_stock":true,"is_alcohol_free":false,"brand":"Domaine Matray","product_url":"https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Beaujolais/Fleurie-2023/p/S2024031200757660000","image_url":"https://www.delhaize.be/medias/sys_master/products/h9a/h83/13744712024094.jpg","country":"Frankrijk","volume_ml":750,"regular_price_eur":11.99,"promo_label":"-25%","promo_type":"percent","promo_start":"2026-11-12","promo_end":"2027-01-06","drink":"wine"}
 {"store":"delhaize","drink":"wine","sku":"S2024031200757680000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2024041600763380000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2024042900687590098","in_stock":false}
+{"store":"delhaize","drink":"wine","sku":"S2024070200777070000","in_stock":false}
 {"store":"delhaize","sku":"S2024082100786190000","title":"Selection De La Famille Perrin Côtes du Rhône","wine_type":"red","price_eur":7.49,"in_stock":true,"is_alcohol_free":false,"brand":"Selection De La Famille Perrin","product_url":"https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Rode-wijn/Frankrijk/Rhone/Cotes-du-Rhone/p/S2024082100786190000","image_url":"https://www.delhaize.be/medias/sys_master/products/h43/h1b/14113227079710.jpg","country":"Frankrijk","volume_ml":750,"regular_price_eur":9.99,"promo_label":"-25%","promo_type":"percent","promo_start":"2026-11-12","promo_end":"2027-01-06","drink":"wine"}
+{"store":"delhaize","drink":"wine","sku":"S2024112500804190000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2024121700813100000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2024121800813350000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2025012800821860000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2025030400828050000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2025031800831660000","in_stock":true}
-{"store":"delhaize","drink":"wine","sku":"S2025031800831760000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2025031800831810000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2025052000119610000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2025060400868190000","in_stock":true}
@@ -251,11 +266,14 @@
 {"store":"delhaize","drink":"wine","sku":"S2025082000888710000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2025082100889100000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2025082100889210000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2026010500918730000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2026012800928510000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2026021600936100000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2026022500939450000","in_stock":false}
 {"store":"delhaize","drink":"wine","sku":"S2026022500939550000","in_stock":true}
 {"store":"delhaize","drink":"wine","sku":"S2026031600946090000","gone":true}
 {"store":"delhaize","drink":"wine","sku":"S2026050800962730000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2026052800968220000","in_stock":true}
+{"store":"delhaize","drink":"wine","sku":"S2026061100972820000","in_stock":false}
 {"store":"delhaize","sku":"S2026070200977090000","title":"Braun Pfalz Spatburgunder Rood","wine_type":"red","price_eur":12.99,"in_stock":true,"is_alcohol_free":false,"brand":"Braun","product_url":"https://www.delhaize.be/nl/shop/Wijn-and-bubbels/Online-exclusiviteiten/Rode-wijn/Duitsland-and-Oostenrijk/Pfalz-Spatburgunder-Rood/p/S2026070200977090000","image_url":"https://www.delhaize.be/medias/sys_master/products/h11/h2e/14127984377886.jpg","volume_ml":750,"drink":"wine"}
 {"store":"delhaize","drink":"wine","sku":"S2026070900978430000","in_stock":false}
