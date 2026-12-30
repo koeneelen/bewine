@@ -201,7 +201,7 @@ test("Deduplicates Gall & Gall (AH-sold + gall.nl) preserving ah_sku and keeps d
   const gallViaAh = makeWine({
     sku: 69279,
     ah_sku: 69279,
-    store: "colruyt",
+    store: "carrefour",
     vivino_wine_id: 777,
     price_eur: 29.99,
     regular_price_eur: 29.99,
@@ -211,7 +211,7 @@ test("Deduplicates Gall & Gall (AH-sold + gall.nl) preserving ah_sku and keeps d
   const gallSite = makeWine({
     sku: "gall:282049",
     ah_sku: null,
-    store: "colruyt",
+    store: "carrefour",
     vivino_wine_id: 777,
     price_eur: 29.99,
     regular_price_eur: 29.99,
@@ -220,7 +220,7 @@ test("Deduplicates Gall & Gall (AH-sold + gall.nl) preserving ah_sku and keeps d
   });
   const halfBottle = makeWine({
     sku: "gall:half",
-    store: "colruyt",
+    store: "carrefour",
     vivino_wine_id: 777,
     price_eur: 16.0,
     regular_price_eur: 16.0,
@@ -229,7 +229,7 @@ test("Deduplicates Gall & Gall (AH-sold + gall.nl) preserving ah_sku and keeps d
   });
   const magnum = makeWine({
     sku: "gall:mag",
-    store: "colruyt",
+    store: "carrefour",
     vivino_wine_id: 777,
     price_eur: 62.0,
     regular_price_eur: 62.0,
@@ -523,7 +523,7 @@ test("Saved wines track exact shop+SKU till price, separate Bonus from drops, an
   });
   const gallSameRegular = makeWine({
     sku: 201,
-    store: "colruyt",
+    store: "carrefour",
     vivino_wine_id: 91001,
     price_eur: 16.99,
     regular_price_eur: 16.99,
@@ -531,7 +531,7 @@ test("Saved wines track exact shop+SKU till price, separate Bonus from drops, an
   });
   const gallMultibuy = makeWine({
     sku: 202,
-    store: "colruyt",
+    store: "carrefour",
     vivino_wine_id: 91002,
     price_eur: 7.99,
     regular_price_eur: 7.99,
@@ -583,7 +583,7 @@ test("Saved wines track exact shop+SKU till price, separate Bonus from drops, an
   assert.equal(sumNext.items.filter((i) => i.dealKind === "bonus_next").length, 1);
 
   // Narrowing Shops to Gall only moves AH wines into other_shop
-  st = reduce(st, { type: "SELECT_ONLY_STORE", storeId: "colruyt" });
+  st = reduce(st, { type: "SELECT_ONLY_STORE", storeId: "carrefour" });
   const sumGall = computeSavedSummary(st, "2026-12-03");
   assert.equal(sumGall.cheaperNowCount, 0);
   assert.equal(sumGall.items.filter((i) => i.dealKind === "multibuy").length, 1);
@@ -605,7 +605,7 @@ test("Country -> Region tree filter supports Spain > Rioja, whole country, mixed
   });
   const riberaRed = makeWine({
     sku: "gall:ribera",
-    store: "colruyt",
+    store: "carrefour",
     wine_type: "red",
     vivino_wine_id: 92002,
     country: "Spain",
@@ -722,7 +722,7 @@ test("Country -> Region tree filter supports Spain > Rioja, whole country, mixed
 test("Cross-store SKU collisions are not dropped and single-bottle ties preserve multibuy deals", () => {
   const dekaMultibuy = makeWine({
     sku: 6553,
-    store: "colruyt",
+    store: "carrefour",
     title: "I Am Cabernet Sauvignon",
     vivino_wine_id: 2141114,
     price_eur: 5.29,
@@ -757,7 +757,7 @@ test("Cross-store SKU collisions are not dropped and single-bottle ties preserve
   st = reduce(st, { type: "SET_PRICE_PRESET", presetId: "all" });
   const vm = computeViewModel(st, "2026-12-04");
   assert.equal(vm.universe.length, 1);
-  assert.equal(vm.universe[0].store, "colruyt");
+  assert.equal(vm.universe[0].store, "carrefour");
   assert.equal(vm.universe[0].is_multibuy, true);
   assert.equal(vm.universe[0].multibuy_desc, "2 voor 7,99");
 });
@@ -875,10 +875,10 @@ test("HEMA card multibuy keeps its conditions and the single-bottle shelf price"
   assert.equal(price.multibuy_desc, wine.multibuy_desc);
 });
 
-test("Store list is the six Belgian supermarkets", () => {
+test("Store list is the five Belgian supermarkets", () => {
   assert.deepEqual(
     STORES.map((s) => s.id).sort(),
-    ["ah", "aldi", "carrefour", "colruyt", "delhaize", "lidl"],
+    ["ah", "aldi", "carrefour", "delhaize", "lidl"],
   );
   assert.deepEqual(STORE_GROUPS.map((g) => g.id), ["supermarket"]);
 });

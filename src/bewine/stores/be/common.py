@@ -13,8 +13,8 @@ import urllib.request
 USER_AGENT = "bewine/0.1 (+https://github.com/bewine)"
 
 # A current-Chrome request signature, for the stores that refuse a plain Python client. Carrefour
-# and Colruyt only sniff headers, so these alone clear them; AH also checks the TLS handshake, so
-# it goes through get_json_browser (curl_cffi), which adds the matching fingerprint on top.
+# takes these headers (most days, see carrefour.py); AH also checks the TLS handshake, so it goes
+# through get_json_browser (curl_cffi), which adds the matching fingerprint on top.
 CHROME_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
              "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 CHROME_HEADERS = {
@@ -65,25 +65,6 @@ def get(url: str, *, headers: dict[str, str] | None = None, timeout: int = 30, r
             if e.code < 500 or attempt == retries - 1:
                 raise
         except (urllib.error.URLError, TimeoutError):
-            if attempt == retries - 1:
-                raise
-        time.sleep(2 * (attempt + 1))
-    raise AssertionError("unreachable")
-
-
-def get_json(url: str, *, headers: dict[str, str] | None = None, timeout: int = 30, retries: int = 3) -> dict:
-    """GET JSON with the honest bewine User-Agent plus `headers`; 4xx is raised, other errors retried."""
-    hdr = {"User-Agent": USER_AGENT, "Accept": "application/json", "Accept-Language": "nl-BE,nl;q=0.9"}
-    hdr.update(headers or {})
-    req = urllib.request.Request(url, headers=hdr)
-    for attempt in range(retries):
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return json.loads(resp.read().decode("utf-8", "replace"))
-        except urllib.error.HTTPError as e:
-            if e.code < 500 or attempt == retries - 1:
-                raise
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
             if attempt == retries - 1:
                 raise
         time.sleep(2 * (attempt + 1))

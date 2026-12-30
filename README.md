@@ -7,7 +7,7 @@
 bewine collects the wine ranges of Belgian supermarkets, matches each bottle to its Vivino rating, and shows
 price against rating so the best value stands out. Prices are refreshed every morning.
 
-Stores: Delhaize, Colruyt, Carrefour, Albert Heijn (Belgium), Aldi, Lidl.
+Stores: Delhaize, Carrefour, Albert Heijn (Belgium), Aldi, Lidl.
 
 ## What you can do
 

@@ -29,7 +29,6 @@ export const STORE_GROUPS = [
 
 export const STORES = [
   { id: "delhaize", group: "supermarket", shortLabel: "Delhaize", label: "Delhaize", buyLabel: "Delhaize ↗", priority: 1 },
-  { id: "colruyt", group: "supermarket", shortLabel: "Colruyt", label: "Colruyt", buyLabel: "Colruyt ↗", priority: 2 },
   { id: "carrefour", group: "supermarket", shortLabel: "Carrefour", label: "Carrefour", buyLabel: "Carrefour ↗", priority: 3 },
   { id: "ah", group: "supermarket", shortLabel: "AH", label: "Albert Heijn", buyLabel: "AH ↗", priority: 4 },
   { id: "aldi", group: "supermarket", shortLabel: "Aldi", label: "Aldi", buyLabel: "Aldi ↗", priority: 5 },

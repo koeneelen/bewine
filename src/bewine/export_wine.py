@@ -10,8 +10,9 @@ from pathlib import Path
 from typing import Any
 
 from bewine.delta import brussels_today, default_data_dir, default_repo_root, replay_deltas
+from bewine.stores.registry import KNOWN_STORES
 
-SUPERMARKETS = {"aldi", "lidl", "ah", "colruyt", "delhaize", "carrefour"}
+SUPERMARKETS = KNOWN_STORES
 VALID_CHART_TYPES = {"red", "white", "rose", "sparkling"}
 MIN_REVIEWS = 100
 BAND_DELTA = 0.15
@@ -154,6 +155,9 @@ def build_wine_site(
 
     listings, store_freshness = replay_deltas(data_dir / "listings", drink="wine")
     matches, _ = replay_deltas(data_dir / "matches", drink="wine")
+    # a store taken out of the registry keeps its history on disk but is not published
+    listings = {k: v for k, v in listings.items() if k[0] in KNOWN_STORES}
+    store_freshness = {k: v for k, v in store_freshness.items() if k[0] in KNOWN_STORES}
 
     raw_rows: list[dict[str, Any]] = []
     unclassified_count = 0

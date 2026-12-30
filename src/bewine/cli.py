@@ -228,6 +228,7 @@ def cmd_classify_grapes(args: argparse.Namespace) -> int:
 
 def _refresh_one_drink(data_dir: Path, day: str, drink: str) -> tuple[str, dict[str, int]]:
     matches, _ = replay_deltas(data_dir / "matches", drink=drink)
+    matches = {k: v for k, v in matches.items() if k[0] in STORES}
     updated = {k: dict(v) for k, v in matches.items()}
     touched_scopes: set[tuple[str, str]] = set()
     changed = 0

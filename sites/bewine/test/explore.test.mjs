@@ -14,7 +14,7 @@ const ROWS = [
   { title: "Undurraga Merlot", store: "ah", wine_type: "red", volume_ml: 750, price_eur: 5.59, is_multibuy: true,
     multibuy_effective_unit_eur: 2.8, min_qualifying_qty: 2, bonus_start_date: "2026-12-21", bonus_end_date: "2026-12-27",
     rating: 3.6, ratings_count: 4000, country: "Chile", in_stock: true },
-  { title: "Côtes du Rhône Villages", store: "colruyt", wine_type: "red", volume_ml: 750, price_eur: 7.49,
+  { title: "Côtes du Rhône Villages", store: "carrefour", wine_type: "red", volume_ml: 750, price_eur: 7.49,
     rating: 3.9, ratings_count: 300, country: "France", in_stock: false },
   { title: "Unknown red", store: "aldi", wine_type: "red", volume_ml: 750, price_eur: 3.99, in_stock: true },
   { title: "Fantini Primitivo", store: "ah", wine_type: "red", volume_ml: 750, price_eur: 3.99, regular_price_eur: 6.49,
@@ -85,8 +85,8 @@ test("toCsv is Excel-ready for Belgium", () => {
 });
 
 test("freshness marks stores older than 2 days", () => {
-  const f = freshness({ delhaize: { last_updated: "2026-12-25" }, colruyt: { last_updated: "2026-12-24" } }, TODAY);
-  assert.deepEqual(f.map((x) => [x.id, x.stale]), [["delhaize", false], ["colruyt", true]]);
+  const f = freshness({ delhaize: { last_updated: "2026-12-25" }, carrefour: { last_updated: "2026-12-24" } }, TODAY);
+  assert.deepEqual(f.map((x) => [x.id, x.stale]), [["delhaize", false], ["carrefour", true]]);
   assert.deepEqual(freshness(undefined, TODAY), []);
 });
 
@@ -107,9 +107,9 @@ test("explore page wiring", () => {
 test("formatFreshLine", () => {
   const line = formatFreshLine([
     { id: "delhaize", name: "Delhaize", date: "2026-12-26", stale: false },
-    { id: "colruyt", name: "Colruyt", date: "2026-12-23", stale: true },
+    { id: "carrefour", name: "Carrefour", date: "2026-12-23", stale: true },
   ]);
-  assert.equal(line, 'Prices from: Delhaize 26/12 / <span class="fresh-stale">Colruyt 23/12</span>');
+  assert.equal(line, 'Prices from: Delhaize 26/12 / <span class="fresh-stale">Carrefour 23/12</span>');
   assert.equal(formatFreshLine([]), "");
 });
 

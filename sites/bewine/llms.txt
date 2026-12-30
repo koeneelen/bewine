@@ -1,6 +1,6 @@
 # bewine
 
-> Wines sold by Belgian supermarkets (Delhaize, Colruyt, Carrefour, Albert Heijn, Aldi, Lidl), matched to their Vivino rating, so you can find the best wine for the money. Prices and stock come from each store's website; a local shop's shelf may differ. Everything is static JSON next to this file; no API key needed.
+> Wines sold by Belgian supermarkets (Delhaize, Carrefour, Albert Heijn, Aldi, Lidl), matched to their Vivino rating, so you can find the best wine for the money. Prices and stock come from each store's website; a local shop's shelf may differ. Everything is static JSON next to this file; no API key needed.
 
 ## Data
 

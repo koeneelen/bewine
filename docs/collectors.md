@@ -39,7 +39,7 @@ Required: `store`, `sku`, `title`, `price_eur`. Everything else is optional; sen
 
 | Field | Type | Meaning |
 |---|---|---|
-| `store` | registry id | `aldi`, `lidl`, `ah`, `colruyt`, `delhaize`, `carrefour` |
+| `store` | registry id | `aldi`, `lidl`, `ah`, `delhaize`, `carrefour` |
 | `sku` | string | the store's own product id, stable across days |
 | `title` | string | product name as shown |
 | `brand` | string | |
@@ -50,7 +50,7 @@ Required: `store`, `sku`, `title`, `price_eur`. Everything else is optional; sen
 | `price_eur` | number > 0 | price of one unit as sold, promo included when it applies to one unit |
 | `regular_price_eur` | number > 0 | price without any promo |
 | `in_stock` | bool | |
-| `branch_id`, `branch_name` | string | when the data is for one shop (Colruyt) |
+| `branch_id`, `branch_name` | string | when the data is for one shop |
 | `vintage` | int 1900-2100 | year on the bottle, when the store says |
 | `country`, `region`, `grape` | string | as the store says |
 | `abv` | number | |

@@ -29,6 +29,7 @@ from bewine.delta import (
 )
 from bewine.match_rules import is_appellation_only, rule_violation
 from bewine.ratings import vivino
+from bewine.stores.registry import KNOWN_STORES
 
 SYSTEM_PROMPT = """You are classifying Belgian supermarket wine listings for a wine value-for-money site. A wrong match is worse than no match.
 For each input item (which includes top Vivino search candidates), determine what the product actually is and which exact Vivino wine ID (if any) it matches.
@@ -157,7 +158,7 @@ def classify_pending_wines(
     pending: list[tuple[tuple[str, str, str], dict[str, Any], str]] = []
     for key, listing in sorted(listings.items()):
         store, _drink, sku = key
-        if stores and store not in stores:
+        if store not in KNOWN_STORES or (stores and store not in stores):
             continue
         lhash = listing_identity_hash(listing)
         prev = matches.get(key)

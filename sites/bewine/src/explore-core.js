@@ -180,7 +180,7 @@ export function freshness(stores, today) {
   });
 }
 
-// "Prices from: Delhaize 26/12 / Colruyt 25/12" (HTML; stale stores in the warning style).
+// "Prices from: Delhaize 26/12 / Carrefour 25/12" (HTML; stale stores in the warning style).
 export function formatFreshLine(entries) {
   if (!entries?.length) return "";
   const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);

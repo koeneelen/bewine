@@ -19,17 +19,16 @@ def _args(tmp_path: Path, **kw) -> argparse.Namespace:
 
 
 def test_registry_ids():
-    assert set(STORES) == {"aldi", "lidl", "ah", "colruyt", "delhaize", "carrefour"}
-    assert {k for k, s in STORES.items() if s.mode == "auto"} == {"aldi", "lidl", "ah", "carrefour", "colruyt", "delhaize"}
-    assert STORES["colruyt"].branch_aware
-    assert stores_for_drink("wine") == ("aldi", "lidl", "ah", "carrefour", "colruyt", "delhaize")
+    assert set(STORES) == {"aldi", "lidl", "ah", "delhaize", "carrefour"}
+    assert {k for k, s in STORES.items() if s.mode == "auto"} == {"aldi", "lidl", "ah", "carrefour", "delhaize"}
+    assert stores_for_drink("wine") == ("aldi", "lidl", "ah", "carrefour", "delhaize")
 
 
 def test_collect_external_raises(monkeypatch):
     # every store is built-in now; an owner-fed store would be registered like this
-    monkeypatch.setitem(STORES, "colruyt", dataclasses.replace(STORES["colruyt"], mode="external", module=None))
-    with pytest.raises(ValueError, match="external: deliver files to incoming/colruyt/"):
-        collect_store("colruyt")
+    monkeypatch.setitem(STORES, "delhaize", dataclasses.replace(STORES["delhaize"], mode="external", module=None))
+    with pytest.raises(ValueError, match="external: deliver files to incoming/delhaize/"):
+        collect_store("delhaize")
 
 
 def _fake_module(monkeypatch, recs):
@@ -65,7 +64,7 @@ def test_collect_mode_auto_skips_external(monkeypatch, tmp_path):
     seen = []
     monkeypatch.setattr(cli, "collect_store", lambda store, drink="wine", **kw: seen.append(store) or [])
     cli.cmd_collect(_args(tmp_path, mode="auto", no_shrink_guard=True))
-    assert sorted(seen) == ["ah", "aldi", "carrefour", "colruyt", "delhaize", "lidl"]
+    assert sorted(seen) == ["ah", "aldi", "carrefour", "delhaize", "lidl"]
 
 
 def test_collect_all_invalid_rows_fails(monkeypatch, tmp_path):

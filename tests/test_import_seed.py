@@ -18,33 +18,6 @@ def _rows(name, store=None):
     return {r["p"]["technicalArticleNumber"]: r for r in d["enriched"]}, set(d["wrong"])
 
 
-def test_colruyt_listing_and_match():
-    rows, wrong = _rows("colruyt")
-    listing, match = seed.from_store_enriched(rows["1458767"], "colruyt", wrong)
-    assert validate_listing(listing) == []
-    assert listing["sku"] == "1458767" and listing["branch_id"] == "901"
-    assert (listing["price_eur"], listing["effective_unit_price_eur"], listing["promo_min_qty"]) == (7.99, 5.99, 6)
-    assert listing["promo_type"] == "percent" and listing["promo_end"] == "2026-12-31"
-    assert match["vivino_wine_id"] == 1408608 and match["vivino_ratings_count"] == 5214
-    assert match["vivino_rating"] == 3.3 and match["confidence"] == "medium"
-
-
-def test_volume_price_qty_from_label():
-    rows, wrong = _rows("colruyt")
-    listing, _ = seed.from_store_enriched(rows["4948292"], "colruyt", wrong)
-    assert "promo_type" not in listing
-    vp, _ = seed.from_store_enriched(rows["1008277"], "colruyt", set())
-    assert vp["promo_type"] == "volume_price" and vp["promo_min_qty"] == 6 and vp["effective_unit_price_eur"] == 5.33
-
-
-def test_wrong_listed_sku_gives_override_not_match():
-    rows, wrong = _rows("colruyt")
-    listing, match = seed.from_store_enriched(rows["1008277"], "colruyt", wrong)
-    assert match is None
-    assert seed.override_for(listing) == {"store": "colruyt", "sku": "1008277", "vivino_id": None,
-                                          "reason": "hand-checked wrong match 2026-12"}
-
-
 def test_ah_future_promo_and_multibuy():
     rows, wrong = _rows("ah")
     fut, _ = seed.from_store_enriched(rows["AH139788"], "ah", wrong)

@@ -20,7 +20,7 @@ from bewine.schema import normalize_listing, validate_listing
 from bewine.stores.be.common import is_alcohol_free, parse_volume_ml
 
 STORE_OF = {"Aldi": "aldi", "Lidl": "lidl", "Albert Heijn": "ah", "Carrefour": "carrefour"}
-PREFIX = {"aldi": "A", "lidl": "L", "ah": "AH", "carrefour": "CF", "colruyt": ""}
+PREFIX = {"aldi": "A", "lidl": "L", "ah": "AH", "carrefour": "CF"}
 TYPE_OF = {"Red": "red", "White": "white", "Rosé": "rose", "Sparkling": "sparkling", "Sweet": "sweet",
            "Fortified": "fortified", "Other": "other"}
 MIN_RATINGS = 25
@@ -108,7 +108,7 @@ def _match(listing: dict, vid: Any, name: str, rating: Any, count: Any, *, type_
 
 
 def from_store_enriched(row: dict, store: str | None, wrong: set[str]) -> tuple[dict, dict | None]:
-    """Colruyt/Aldi/Lidl/AH/Carrefour enriched row -> (listing, match or None)."""
+    """Aldi/Lidl/AH/Carrefour enriched row -> (listing, match or None)."""
     store = store or STORE_OF[row["store"]]
     p, v = row["p"], row.get("v") or {}
     raw = str(p["technicalArticleNumber"])
@@ -127,10 +127,7 @@ def from_store_enriched(row: dict, store: str | None, wrong: set[str]) -> tuple[
         rec["wine_type"] = TYPE_OF[v["type"]]
     if end := _iso(row.get("ends")):
         rec["promo_end"] = end
-    if store == "colruyt":
-        rec.update(in_stock=bool(p.get("isAvailable", True)), branch_id="901", branch_name="Colruyt (placeId 901)")
-    else:
-        rec["in_stock"] = row.get("stock", "available") == "available"
+    rec["in_stock"] = row.get("stock", "available") == "available"
     if img := row.get("img") or p.get("fullImage"):
         rec["image_url"] = img
     if row.get("url"):
@@ -213,8 +210,7 @@ def main() -> None:
     ap.add_argument("--delhaize-day", default="2026-12-20")
     a = ap.parse_args()
 
-    sources = [("colruyt/colruyt_enriched.json", "colruyt/wrong.json", "colruyt"),
-               ("lidlaldi/la_enriched.json", "lidlaldi/wrong.json", None),
+    sources = [("lidlaldi/la_enriched.json", "lidlaldi/wrong.json", None),
                ("ahcf/ah_enriched.json", "ahcf/ah_wrong.json", "ah"),
                ("ahcf/cf_enriched.json", "ahcf/cf_wrong.json", "carrefour")]
     listings, matches, overrides = [], [], []

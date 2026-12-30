@@ -98,15 +98,15 @@ def test_appellation_only_never_matches(tmp_path, monkeypatch):
 
 # 5 rejected line keeps the previous record
 def test_rejected_line_does_not_delist(tmp_path):
-    _seed_listings(tmp_path / "data", "colruyt", 12)
-    inc = tmp_path / "incoming" / "colruyt"
+    _seed_listings(tmp_path / "data", "delhaize", 12)
+    inc = tmp_path / "incoming" / "delhaize"
     inc.mkdir(parents=True)
-    lines = [{"store": "colruyt", "sku": str(i), "title": f"W{i}", "price_eur": 5.0} for i in range(11)]
-    lines.append({"store": "colruyt", "sku": "11", "title": "W11", "price_eur": "4,99"})
+    lines = [{"store": "delhaize", "sku": str(i), "title": f"W{i}", "price_eur": 5.0} for i in range(11)]
+    lines.append({"store": "delhaize", "sku": "11", "title": "W11", "price_eur": "4,99"})
     (inc / "2026-12-25.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines), encoding="utf-8")
     rep = ingest_dir(tmp_path / "incoming", tmp_path / "data")
     state = replay_deltas(tmp_path / "data" / "listings")[0]
-    assert ("colruyt", "wine", "11") in state and state[("colruyt", "wine", "11")]["price_eur"] == 5.0
+    assert ("delhaize", "wine", "11") in state and state[("delhaize", "wine", "11")]["price_eur"] == 5.0
     assert rep.accepted == 11 and len(rep.rejected) == 1
 
 
@@ -118,9 +118,9 @@ def test_nan_and_infinite_prices_rejected():
 
 # 7 file-name date
 def test_ingest_uses_file_date_and_refuses_stale(tmp_path):
-    inc = tmp_path / "incoming" / "colruyt"
+    inc = tmp_path / "incoming" / "delhaize"
     inc.mkdir(parents=True)
-    rows = "".join(json.dumps({"store": "colruyt", "sku": str(i), "title": f"W{i}", "price_eur": 5.0}) + "\n" for i in range(12))
+    rows = "".join(json.dumps({"store": "delhaize", "sku": str(i), "title": f"W{i}", "price_eur": 5.0}) + "\n" for i in range(12))
     (inc / "2026-12-19.jsonl").write_text(rows, encoding="utf-8")
     ingest_dir(tmp_path / "incoming", tmp_path / "data", day="2026-12-21")
     assert (tmp_path / "data" / "listings" / "2026" / "2026-12-19.jsonl").exists()

@@ -98,3 +98,12 @@ def test_wines_all_includes_unrated(tmp_path):
     rows = {str(r["sku"]): r for r in json.loads((tmp_path / "out" / "wines-all.json").read_text(encoding="utf-8"))["wines"]}
     assert set(rows) == {"1", "2"} and rows["1"]["rating"] == 3.9 and "rating" not in rows["2"]
     assert summary["all_skus"] == 2
+
+
+def test_dropped_store_history_is_not_published(tmp_path):
+    # a store taken out of the registry keeps its old data lines, but the site must not show them
+    _w(tmp_path / "data" / "listings", "2026-12-20", [{"store": "gone", "sku": "1", "title": "Old", "price_eur": 5.0}])
+    summary, rows = _build(tmp_path, [{"store": "aldi", "sku": "1", "title": "Primitivo", "price_eur": 7.99}],
+                           [_match("aldi", "1", 5)])
+    assert {st for st, _ in rows} == {"aldi"}
+    assert "gone" not in summary["by_store"] and "gone" not in summary["store_freshness"]
