@@ -1,4 +1,7 @@
+import urllib.error
 from pathlib import Path
+
+import pytest
 
 from bewine.schema import validate_listing
 from bewine.stores.be import carrefour
@@ -88,3 +91,30 @@ def test_carrefour_collect_reads_sparkling_and_all_pages(monkeypatch):
     recs = {r["sku"]: r for r in carrefour.collect()}
     assert recs["301"]["wine_type"] == "sparkling" and recs["401"]["wine_type"] == "red"
     assert len(recs) == 38
+
+
+def _blocked_times(monkeypatch, n):
+    calls = []
+
+    def fake_get(url, **k):
+        calls.append(url)
+        if len(calls) <= n:
+            raise urllib.error.HTTPError(url, 403, "Forbidden", None, None)
+        return _tile("1", "Wine 75cl", 5.0)
+    monkeypatch.setattr(carrefour, "get", fake_get)
+    monkeypatch.setattr(carrefour, "_SLEEP", 0)
+    monkeypatch.setattr(carrefour, "_BLOCK_WAITS", (0, 0))
+    return calls
+
+
+def test_carrefour_waits_out_a_short_block(monkeypatch):
+    calls = _blocked_times(monkeypatch, 2)
+    assert [r["sku"] for r in carrefour.collect()] == ["1"]
+    assert calls[0] == calls[1] == calls[2]
+
+
+def test_carrefour_gives_up_on_a_lasting_block(monkeypatch):
+    calls = _blocked_times(monkeypatch, 99)
+    with pytest.raises(urllib.error.HTTPError):
+        carrefour.collect()
+    assert len(calls) == 3

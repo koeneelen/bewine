@@ -28,6 +28,7 @@ import re
 import time
 import urllib.error
 import urllib.parse
+from collections.abc import Iterator
 
 from bewine.match_rules import is_appellation_only
 from bewine.stores.be.common import CHROME_HEADERS, effective_price, get, is_alcohol_free, multibuy_deal, parse_volume_ml
@@ -41,6 +42,7 @@ PAGES = {  # path -> wine_type; /nl/dranken/wijnen itself is exactly red + white
 }
 _PAGE_SIZE = 36
 _SLEEP = 1.0
+_BLOCK_WAITS = (30, 90)  # seconds; the CDN answers 403 on some runs, so wait and ask again, twice per run
 
 # a product tile is one `div.product.js-product` block; the JSON we need is in its attributes
 _TILE = re.compile(r'<div class="product js-product" data-pid="(\d+)">(.*?)(?=<div class="product js-product" |$)', re.S)
@@ -118,13 +120,25 @@ def parse_tiles(page: str, wine_type: str | None) -> list[dict]:
     return out
 
 
+def _fetch(url: str, waits: Iterator[float]) -> str:
+    while True:
+        try:
+            return get(url, headers=CHROME_HEADERS)
+        except urllib.error.HTTPError as e:
+            wait = next(waits, None) if e.code == 403 else None
+            if wait is None:
+                raise
+            time.sleep(wait)
+
+
 def collect() -> list[dict]:
     """The whole Belgian Carrefour wine assortment across the wine category pages."""
     out: dict[str, dict] = {}
+    waits = iter(_BLOCK_WAITS)
     for path, wine_type in PAGES.items():
         for page in range(1, 20):
             try:
-                body = get(f"{BASE}{path}?p={page}", headers=CHROME_HEADERS)
+                body = _fetch(f"{BASE}{path}?p={page}", waits)
             except urllib.error.HTTPError as e:
                 if e.code == 404:
                     break
