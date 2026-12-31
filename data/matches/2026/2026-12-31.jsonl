@@ -1,0 +1,33 @@
+{"store":"ah","drink":"wine","seen":219}
+{"store":"carrefour","drink":"wine","seen":554}
+{"store":"delhaize","drink":"wine","seen":728}
+{"store":"ah","drink":"wine","sku":"160409","vivino_grapes":["Cabernet Sauvignon","Carménère"]}
+{"store":"ah","drink":"wine","sku":"183481","vivino_grapes":["Cabernet Sauvignon","Cabernet Franc","Malbec","Merlot","Petit Verdot"]}
+{"store":"ah","drink":"wine","sku":"61130","vivino_grapes":["Pinot Meunier","Chardonnay","Pinot Noir"]}
+{"store":"ah","drink":"wine","sku":"625400","vivino_rating":3.6,"vivino_ratings_count":68}
+{"store":"ah","drink":"wine","sku":"93723","vivino_grapes":["Cabernet Sauvignon","Shiraz/Syrah"]}
+{"store":"carrefour","drink":"wine","sku":"01049742","vivino_grapes":["Cabernet Sauvignon","Cabernet Franc","Tannat","Pinenc"]}
+{"store":"carrefour","drink":"wine","sku":"01651630","vivino_grapes":["Grenache","Mourvedre","Cinsault","Shiraz/Syrah"]}
+{"store":"carrefour","drink":"wine","sku":"01651816","vivino_grapes":["Merlot","Cabernet Sauvignon","Cabernet Franc"]}
+{"store":"carrefour","drink":"wine","sku":"01651820","vivino_grapes":["Merlot","Petit Verdot","Cabernet Sauvignon","Cabernet Franc","Malbec"]}
+{"store":"carrefour","drink":"wine","sku":"04446235","vivino_grapes":["Pinot Meunier","Chardonnay","Pinot Noir"]}
+{"store":"carrefour","drink":"wine","sku":"04576827","vivino_grapes":["Merlot","Cabernet Sauvignon","Cabernet Franc"]}
+{"store":"carrefour","drink":"wine","sku":"04939872","vivino_grapes":["Petit Verdot","Cabernet Sauvignon","Cabernet Franc","Malbec","Merlot"]}
+{"store":"carrefour","drink":"wine","sku":"05325048","vivino_grapes":["Pinot Meunier","Chardonnay","Pinot Noir"]}
+{"store":"carrefour","drink":"wine","sku":"06475802","vivino_grapes":["Petit Verdot","Cabernet Sauvignon","Cabernet Franc","Malbec","Merlot"]}
+{"store":"carrefour","drink":"wine","sku":"06805399","vivino_grapes":["Pinot Meunier","Chardonnay","Pinot Noir"]}
+{"store":"carrefour","drink":"wine","sku":"07001069","vivino_grapes":["Muscadelle","Sauvignon Blanc","Sémillon"]}
+{"store":"carrefour","drink":"wine","sku":"07007627","vivino_grapes":["Cabernet Sauvignon","Merlot"]}
+{"store":"carrefour","drink":"wine","sku":"07109180","vivino_grapes":["Sangiovese","Shiraz/Syrah","Cabernet Sauvignon","Merlot"]}
+{"store":"delhaize","drink":"wine","sku":"S1979010400240660000","vivino_grapes":["Pinot Meunier","Chardonnay","Pinot Noir"]}
+{"store":"delhaize","drink":"wine","sku":"S2011092100240540000","vivino_grapes":["Xarel-lo","Parellada","Chardonnay","Macabeo"]}
+{"store":"delhaize","drink":"wine","sku":"S2016080803662350000","vivino_grapes":["Pinot Meunier","Chardonnay","Pinot Noir"]}
+{"store":"delhaize","drink":"wine","sku":"S2021082500575730000","vivino_grapes":["Pinot Meunier","Chardonnay","Pinot Noir"]}
+{"store":"delhaize","drink":"wine","sku":"S2021102800486090096","vivino_grapes":["Cabernet Sauvignon","Cabernet Franc","Merlot"]}
+{"store":"delhaize","drink":"wine","sku":"S2022012500600260000","vivino_grapes":["Cabernet Sauvignon","Cabernet Franc","Merlot"]}
+{"store":"delhaize","drink":"wine","sku":"S2022071400639910000","vivino_grapes":["Macabeo","Parellada","Chardonnay"]}
+{"store":"delhaize","drink":"wine","sku":"S2022082500647960000","vivino_grapes":["Cabernet Sauvignon","Cabernet Franc","Merlot"]}
+{"store":"delhaize","drink":"wine","sku":"S2023041800696270000","vivino_grapes":["Grenache","Cinsault","Vermentino"]}
+{"store":"delhaize","drink":"wine","sku":"S2023112200730730000","vivino_grapes":["Primitivo","Negroamaro"]}
+{"store":"delhaize","drink":"wine","sku":"S2024012200745580000","vivino_grapes":["Grenache","Mourvedre","Shiraz/Syrah"]}
+{"store":"delhaize","drink":"wine","sku":"S2025030400828370000","vivino_grapes":["Sauvignon Blanc","Sémillon","Muscadelle"]}
