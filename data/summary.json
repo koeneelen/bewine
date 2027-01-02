@@ -1,0 +1,113 @@
+{
+  "generated_at": "2027-01-02T11:31:24Z",
+  "stores": {
+    "ah": {
+      "count": 506,
+      "rated": 144,
+      "last_updated": "2027-01-02"
+    },
+    "aldi": {
+      "count": 70,
+      "rated": 17,
+      "last_updated": "2027-01-02"
+    },
+    "carrefour": {
+      "count": 746,
+      "rated": 394,
+      "last_updated": "2027-01-02"
+    },
+    "delhaize": {
+      "count": 1218,
+      "rated": 715,
+      "last_updated": "2027-01-02"
+    },
+    "lidl": {
+      "count": 4,
+      "rated": 1,
+      "last_updated": "2027-01-02"
+    }
+  },
+  "total_active_skus": 2544,
+  "unclassified_skus": 1047,
+  "total_matched_eligible": 1096,
+  "total_distinct_rated": 1030,
+  "by_store": {
+    "ah": 506,
+    "aldi": 70,
+    "carrefour": 746,
+    "delhaize": 1218,
+    "lidl": 4
+  },
+  "supermarket_type_totals": {
+    "red": 489,
+    "rose": 61,
+    "sparkling": 138,
+    "white": 342
+  },
+  "store_eligible_counts": {
+    "red": {
+      "ah": 52,
+      "aldi": 7,
+      "carrefour": 159,
+      "delhaize": 303
+    },
+    "rose": {
+      "aldi": 1,
+      "carrefour": 34,
+      "delhaize": 28
+    },
+    "sparkling": {
+      "ah": 21,
+      "aldi": 3,
+      "carrefour": 57,
+      "delhaize": 77
+    },
+    "white": {
+      "ah": 64,
+      "aldi": 4,
+      "carrefour": 97,
+      "delhaize": 188,
+      "lidl": 1
+    }
+  },
+  "extra_store_counts": {
+    "red": {},
+    "rose": {},
+    "sparkling": {},
+    "white": {}
+  },
+  "store_freshness": {
+    "ah": {
+      "last_attempt": "2027-01-02",
+      "last_ok": "2027-01-02",
+      "seen": 527,
+      "last_error_date": "2026-12-28"
+    },
+    "aldi": {
+      "last_attempt": "2027-01-02",
+      "last_ok": "2027-01-02",
+      "seen": 74
+    },
+    "carrefour": {
+      "last_attempt": "2027-01-02",
+      "last_ok": "2027-01-02",
+      "seen": 763,
+      "last_error_date": "2027-01-01"
+    },
+    "delhaize": {
+      "last_attempt": "2027-01-02",
+      "last_ok": "2027-01-02",
+      "seen": 1242,
+      "last_error_date": "2026-12-31"
+    },
+    "lidl": {
+      "last_attempt": "2027-01-02",
+      "last_ok": "2027-01-02",
+      "seen": 4
+    }
+  },
+  "frontier_skus": 133,
+  "supermarket_skus": 1138,
+  "extra_skus": 0,
+  "all_skus": 2544
+}

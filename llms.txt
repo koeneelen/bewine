@@ -1,0 +1,16 @@
+# bewine
+
+> Wines sold by Belgian supermarkets (Delhaize, Carrefour, Albert Heijn, Aldi, Lidl), matched to their Vivino rating, so you can find the best wine for the money. Prices and stock come from each store's website; a local shop's shelf may differ. Everything is static JSON next to this file; no API key needed.
+
+## Data
+
+- [wines-all.json](data/wines-all.json): every listing at every store, rated or not (the Explore page uses it).
+- [wines-frontier.json](data/wines-frontier.json): the best-value wines only, the ones on the chart's frontier.
+- [wines-supermarkets.json](data/wines-supermarkets.json): every other rated listing.
+- [summary.json](data/summary.json): counts per store and when each store was last collected (`stores`).
+
+A human-friendly view with filters and a CSV download is at explore.html.
+
+Each file is `{"generated_at": ..., "wines": [...]}`. One row is one listing at one store. Useful fields: `title`, `store`, `product_url`, `price_eur` (shelf price), `price_per_75cl_eur` (for comparing sizes; uses the multibuy price when one applies), `regular_price_eur`, `discount_desc`, `bonus_start_date`, `bonus_end_date`, `min_qualifying_qty` (multibuys), `multibuy_effective_unit_eur`, `in_stock`, `rating` and `ratings_count` (Vivino), `vivino_wine_id`, `wine_type`, `country`, `region`, `main_grape`, `volume_ml`.
+
+Source code: a Belgian fork of Albert Wine (github.com/joshp123/albertwine, MIT).
